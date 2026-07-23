@@ -39,13 +39,16 @@ auf verschiedenen Rechnern und niemand weiss mehr genau, was wo installiert ist.
 
 Das Framework verfolgt bewusst einen einfachen Ansatz: Es gibt keinen zentralen
 Serverdienst, keine Datenbank und keinen komplexen Agent-Stack. Die Pakete liegen
-auf einem SMB-Share. Die Windows-Clients pruefen regelmaessig selbst, welche
-Pakete fuer sie freigegeben sind, und installieren neue Versionen automatisch.
+auf einem Share oder in einer lokal synchronisierten Paketablage. Die
+Windows-Clients pruefen regelmaessig selbst, welche Pakete fuer sie freigegeben
+sind, und installieren neue Versionen automatisch.
 
 Das passt sehr gut zu kleinen Umgebungen, weil die vorhandene Infrastruktur
 genutzt wird:
 
 - ein Dateiserver oder NAS als Paketablage
+- alternativ ein lokal synchronisierter Ordner aus OneDrive, pCloud, Google
+  Drive for Desktop oder einer vergleichbaren Loesung
 - PowerShell auf den Windows-Clients
 - geplante Aufgaben fuer den regelmaessigen Lauf
 - PSAppDeployToolkit als bewaehrter Installationsrahmen
@@ -54,6 +57,15 @@ Die Clients arbeiten pull-basiert. Das bedeutet: Nicht ein Server drueckt
 Software auf die Systeme, sondern jeder Client schaut nach, was fuer ihn gilt.
 Das reduziert Komplexitaet und macht das System robuster, besonders in
 Umgebungen, in denen Geraete nicht dauerhaft online sind.
+
+Das ist gerade fuer Vereinslaptops interessant, die nicht regelmaessig im
+lokalen Netzwerk sind. Wenn die Paketablage ueber OneDrive, pCloud, Google Drive
+oder eine aehnliche Sync-Loesung lokal auf dem Geraet bereitsteht, kann der
+Client auch ausserhalb des Vereinsnetzes neue freigegebene Pakete erkennen und
+installieren. Wichtig ist dabei, dass der Sync abgeschlossen ist, bevor die
+Installation startet, und dass Paketmanifest sowie Hashpruefung genutzt werden.
+So wird vermieden, dass unvollstaendig synchronisierte Installer verarbeitet
+werden.
 
 ## Warum PSAppDeployToolkit?
 
