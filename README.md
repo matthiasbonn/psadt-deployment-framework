@@ -1,8 +1,8 @@
 # Windows Software Packages
 
-Share-basierte Windows-Softwarepakete und PSADT-Deployment-Frameworks fuer kleine Umgebungen.
+Share-basierte Windows-Softwarepakete und PSADT-Deployment-Frameworks für kleine Umgebungen.
 
-Dieses Repository enthaelt Paketdefinitionen, PSAppDeployToolkit-Skripte,
+Dieses Repository enthält Paketdefinitionen, PSAppDeployToolkit-Skripte,
 Deployment-Metadaten, Dokumentation und Hilfswerkzeuge. Installer-Binaries
 werden bewusst nicht versioniert und bleiben auf dem Deployment-Share.
 
@@ -14,8 +14,8 @@ Der aktuell ausgebaute Bereich ist:
 12-Tierheim
 ```
 
-Darin liegt ein serverloses PSADT-Deployment-Framework fuer ca. 10 Windows-Clients.
-Es arbeitet pull-basiert vom Share und unterstuetzt:
+Darin liegt ein serverloses PSADT-Deployment-Framework für ca. 10 Windows-Clients.
+Es arbeitet pull-basiert vom Share und unterstützt:
 
 - PSAppDeployToolkit-Pakete
 - zentrales PSADT-Bootstrap-Toolkit fuer alle Paketbereiche
