@@ -201,3 +201,8 @@ Wer eine kleine Organisation betreut und Windows-Software strukturiert verteilen
 moechte, findet das Projekt hier:
 
 [https://github.com/matthiasbonn/psadt-deployment-framework](https://github.com/matthiasbonn/psadt-deployment-framework)
+
+Bei Interesse, Fragen zur Einfuehrung oder Unterstuetzung bei der Anpassung an
+die eigene Organisation kann Matthias Bonn kontaktiert werden:
+
+[matthias.bonn@team-bonn.de](mailto:matthias.bonn@team-bonn.de)
