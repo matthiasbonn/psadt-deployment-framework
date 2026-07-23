@@ -40,6 +40,8 @@ ist die Quelle fuer Konfiguration, Paketversionen und Statusdaten.
       Stop-AdminWeb.ps1
       api
       www
+    Bootstrap
+      PackageScaffold
     Clients
       <ClientId>.json
     Config
@@ -57,32 +59,50 @@ ist die Quelle fuer Konfiguration, Paketversionen und Statusdaten.
       Validate-Catalog.ps1
   GIMP
     1.0.0
-      Invoke-AppDeployToolkit.exe
       Invoke-AppDeployToolkit.ps1
       detection.ps1
       package-manifest.json
       Files
-      PSAppDeployToolkit
 ```
 
 ## Komponenten
 
 ### PSADT-Pakete
 
-Jedes Softwarepaket bleibt ein normales PSAppDeployToolkit-Paket. Das Framework
-veraendert die eigentliche Installationslogik nicht. Es startet nur den
-PSADT-Einstiegspunkt.
+Jedes Softwarepaket bleibt fachlich ein PSAppDeployToolkit-Paket. Die
+paketspezifische Installationslogik liegt weiterhin in
+`Invoke-AppDeployToolkit.ps1`. Das generische PSADT-Toolkit wird jedoch nicht
+mehr pro Paket dupliziert, sondern zentral gebootstrapped.
 
 Erwartete Dateien pro Paketversion:
 
 ```text
-Invoke-AppDeployToolkit.exe
 Invoke-AppDeployToolkit.ps1
 detection.ps1
 package-manifest.json
 Files\<Installerdatei>
-PSAppDeployToolkit\
 ```
+
+Zentraler Bootstrap-Scaffold:
+
+```text
+Framework\Bootstrap\PackageScaffold
+```
+
+Dieser Scaffold enthaelt:
+
+```text
+Invoke-AppDeployToolkit.exe
+Assets
+Config
+Strings
+PSAppDeployToolkit
+PSAppDeployToolkit.Extensions
+```
+
+Der Agent kopiert den Scaffold nach dem lokalen Cache-Aufbau in das Paket. So
+bleiben Paketordner klein, sind zur Laufzeit aber weiterhin vollstaendige
+PSADT-Pakete.
 
 Standardaufruf:
 
@@ -227,11 +247,12 @@ Der Agent arbeitet in dieser Reihenfolge:
 15. Retry/Cooldown pruefen
 16. Paket lokal cachen
 17. Cache erneut per Hash pruefen
-18. Supersedence ausfuehren
-19. PSADT-Paket starten
-20. Exit Code und Detection bewerten
-21. Reboot-State schreiben
-22. Status lokal und optional auf Share schreiben
+18. PSADT-Bootstrap-Scaffold in Cache kopieren
+19. Supersedence ausfuehren
+20. PSADT-Paket starten
+21. Exit Code und Detection bewerten
+22. Reboot-State schreiben
+23. Status lokal und optional auf Share schreiben
 
 ## Paketintegritaet
 
@@ -251,6 +272,9 @@ Der Agent prueft:
 
 - Paket auf dem Share
 - Paket nach dem Kopieren im lokalen Cache
+
+Bootstrap-Dateien werden bewusst nicht in Paketmanifesten aufgenommen. Sie
+werden ueber den zentralen Scaffold validiert und bereitgestellt.
 
 Geprueft werden:
 
@@ -586,7 +610,7 @@ powershell.exe -ExecutionPolicy Bypass -File ".\Framework\Tools\New-DeploymentSt
 ### Neue Paketversion vorbereiten
 
 1. Neuen Versionsordner anlegen, z. B. `GIMP\1.1.0`
-2. PSADT-Paket vollstaendig ablegen
+2. Paketspezifische PSADT-Dateien ablegen
 3. Installer in `Files` ablegen
 4. `detection.ps1` testen
 5. Hash-Manifest erzeugen
@@ -674,4 +698,3 @@ Das Framework ist bewusst klein und serverlos. Es bietet keine:
 
 Fuer ca. 10 Clients ist diese Einfachheit ein Vorteil. Fuer groessere Umgebungen
 waere ein vollwertiges Endpoint-Management-System sinnvoller.
-

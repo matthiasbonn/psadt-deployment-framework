@@ -30,15 +30,16 @@ Framework\DOCUMENTATION.md
       Caddyfile
       Start-AdminWeb.ps1
       Stop-AdminWeb.ps1
+    Bootstrap
+      PackageScaffold
     Logs
     State
   GIMP
     1.0.0
-      Invoke-AppDeployToolkit.exe
       Invoke-AppDeployToolkit.ps1
       detection.ps1
+      package-manifest.json
       Files
-      PSAppDeployToolkit
 ```
 
 Die bestehenden Paketordner bleiben PSADT-Pakete. Das Framework entscheidet nur,
@@ -63,6 +64,7 @@ Der Agent unterstuetzt:
 - Client-Inventar im Status
 - HTML-Statusdashboard
 - lokale Admin-Weboberflaeche mit Caddy
+- zentrales PSADT-Bootstrap-Toolkit
 
 ## Ringe
 
@@ -283,12 +285,20 @@ zusaetzlich nach:
 Jedes Paket braucht:
 
 ```text
-Invoke-AppDeployToolkit.exe
 Invoke-AppDeployToolkit.ps1
 detection.ps1
 Files\<Installerdatei>
-PSAppDeployToolkit\
+package-manifest.json
 ```
+
+Das generische PSADT-Toolkit liegt zentral unter:
+
+```text
+Framework\Bootstrap\PackageScaffold
+```
+
+Der Agent kopiert diesen Scaffold beim lokalen Cache-Aufbau in das Paket. Im
+Paketordner selbst bleiben nur paketbezogene Dateien.
 
 Der Agent startet standardmaessig:
 

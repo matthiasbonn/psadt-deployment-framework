@@ -26,6 +26,8 @@
 # Runtime output
 **/Framework/AdminWeb/Runtime/*
 !**/Framework/AdminWeb/Runtime/.gitkeep
+**/Framework/Runtime/*
+!**/Framework/Runtime/.gitkeep
 **/Framework/Logs/*
 !**/Framework/Logs/.gitkeep
 **/Framework/Reports/*.html
@@ -42,3 +44,12 @@
 
 # Root-level generation scripts are local helpers and are not part of the repo.
 /*.ps1
+
+# 12-Tierheim uses a central PSADT bootstrap scaffold. Do not re-add per-package
+# toolkit copies there.
+12-Tierheim/*/*/Assets/
+12-Tierheim/*/*/Config/
+12-Tierheim/*/*/Strings/
+12-Tierheim/*/*/PSAppDeployToolkit/
+12-Tierheim/*/*/PSAppDeployToolkit.Extensions/
+12-Tierheim/*/*/Invoke-AppDeployToolkit.exe

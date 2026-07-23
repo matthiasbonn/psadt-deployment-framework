@@ -39,6 +39,30 @@ function Get-PropertyValue
     return $Default
 }
 
+function Get-EffectivePackageValue
+{
+    param(
+        [Parameter(Mandatory = $true)]$Catalog,
+        [Parameter(Mandatory = $true)]$Package,
+        [Parameter(Mandatory = $true)][string]$Name,
+        $Default = $null
+    )
+
+    $packageValue = Get-PropertyValue -Object $Package -Name $Name -Default $null
+    if ($null -ne $packageValue)
+    {
+        return $packageValue
+    }
+
+    $defaultValue = Get-PropertyValue -Object $Catalog.defaults -Name $Name -Default $null
+    if ($null -ne $defaultValue)
+    {
+        return $defaultValue
+    }
+
+    return $Default
+}
+
 function Add-Issue
 {
     param(
@@ -54,6 +78,28 @@ function Add-Issue
 
 $script:Issues = @()
 $catalog = Read-JsonFile -Path $CatalogPath
+$useBootstrapDefault = [bool](Get-PropertyValue -Object $catalog.defaults -Name 'useBootstrap' -Default $false)
+$bootstrapPathDefault = [string](Get-PropertyValue -Object $catalog.defaults -Name 'bootstrapPath' -Default 'Framework\Bootstrap\PackageScaffold')
+
+if ($useBootstrapDefault)
+{
+    $bootstrapPath = Join-Path -Path $ShareRoot -ChildPath $bootstrapPathDefault
+    if (-not (Test-Path -LiteralPath $bootstrapPath -PathType Container))
+    {
+        Add-Issue -Level 'ERROR' -Message "Bootstrap scaffold path is missing: $bootstrapPath"
+    }
+    else
+    {
+        foreach ($requiredBootstrapItem in @('Invoke-AppDeployToolkit.exe', 'Assets', 'Config', 'Strings', 'PSAppDeployToolkit', 'PSAppDeployToolkit.Extensions'))
+        {
+            $requiredBootstrapPath = Join-Path -Path $bootstrapPath -ChildPath $requiredBootstrapItem
+            if (-not (Test-Path -LiteralPath $requiredBootstrapPath))
+            {
+                Add-Issue -Level 'ERROR' -Message "Bootstrap scaffold is missing $requiredBootstrapItem."
+            }
+        }
+    }
+}
 
 if (-not (Get-PropertyValue -Object $catalog -Name 'schemaVersion' -Default $null))
 {
@@ -113,7 +159,20 @@ foreach ($package in @($catalog.packages))
             continue
         }
 
-        foreach ($requiredFile in @('Invoke-AppDeployToolkit.exe', 'Invoke-AppDeployToolkit.ps1', 'detection.ps1', 'package-manifest.json'))
+        $useBootstrap = [bool](Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'useBootstrap' -Default $false)
+        $copyToLocalCache = [bool](Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'copyToLocalCache' -Default $true)
+        if ($useBootstrap -and -not $copyToLocalCache)
+        {
+            Add-Issue -Level 'ERROR' -Message "$id uses bootstrap but copyToLocalCache is disabled."
+        }
+
+        $requiredFiles = @('Invoke-AppDeployToolkit.ps1', 'detection.ps1', 'package-manifest.json')
+        if (-not $useBootstrap)
+        {
+            $requiredFiles += 'Invoke-AppDeployToolkit.exe'
+        }
+
+        foreach ($requiredFile in $requiredFiles)
         {
             $requiredPath = Join-Path -Path $packagePath -ChildPath $requiredFile
             if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf))

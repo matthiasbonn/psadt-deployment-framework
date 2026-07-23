@@ -410,6 +410,32 @@ function Copy-PackageToCache
     Get-ChildItem -LiteralPath $SourcePath -Force | Copy-Item -Destination $TargetPath -Recurse -Force
 }
 
+function Copy-BootstrapScaffold
+{
+    param(
+        [Parameter(Mandatory = $true)][string]$ShareRoot,
+        [Parameter(Mandatory = $true)][string]$PackagePath,
+        [Parameter(Mandatory = $true)][string]$BootstrapPath
+    )
+
+    $scaffoldPath = Join-Path -Path $ShareRoot -ChildPath $BootstrapPath
+    if (-not (Test-Path -LiteralPath $scaffoldPath -PathType Container))
+    {
+        throw "Bootstrap scaffold not found: $scaffoldPath"
+    }
+
+    foreach ($item in Get-ChildItem -LiteralPath $scaffoldPath -Force)
+    {
+        $targetPath = Join-Path -Path $PackagePath -ChildPath $item.Name
+        if (Test-Path -LiteralPath $targetPath)
+        {
+            continue
+        }
+
+        Copy-Item -LiteralPath $item.FullName -Destination $targetPath -Recurse -Force
+    }
+}
+
 function Test-PackageManifest
 {
     param(
@@ -537,6 +563,7 @@ function Invoke-Supersedence
         [Parameter(Mandatory = $true)]$Catalog,
         [Parameter(Mandatory = $true)]$Package,
         [Parameter(Mandatory = $true)][string]$ShareRoot,
+        [Parameter(Mandatory = $true)][string]$LocalRoot,
         [Parameter(Mandatory = $true)][string]$Ring,
         [Parameter(Mandatory = $true)][bool]$WhatIfOnly
     )
@@ -574,10 +601,19 @@ function Invoke-Supersedence
 
         $uninstallArguments = [string](Get-PropertyValue -Object $item -Name 'uninstallArguments' -Default '-DeploymentType Uninstall -DeployMode Silent -SuppressRebootPassThru')
         $entryPoint = Get-EffectivePackageValue -Catalog $Catalog -Package $oldPackage -Name 'entryPoint' -Default 'Invoke-AppDeployToolkit.exe'
+        $oldRunPath = $oldPath
+        $oldUsesBootstrap = [bool](Get-EffectivePackageValue -Catalog $Catalog -Package $oldPackage -Name 'useBootstrap' -Default $false)
+        if ($oldUsesBootstrap)
+        {
+            $oldRunPath = Join-Path -Path (Join-Path $LocalRoot 'Cache') -ChildPath (Join-Path -Path '_superseded' -ChildPath (Join-Path -Path $oldId -ChildPath $oldVersion))
+            Copy-PackageToCache -SourcePath $oldPath -TargetPath $oldRunPath
+            Copy-BootstrapScaffold -ShareRoot $ShareRoot -PackagePath $oldRunPath -BootstrapPath (Get-EffectivePackageValue -Catalog $Catalog -Package $oldPackage -Name 'bootstrapPath' -Default 'Framework\Bootstrap\PackageScaffold')
+        }
+
         Write-AgentLog -Message "Uninstalling superseded package $oldId $oldVersion."
         if (-not $WhatIfOnly)
         {
-            [void](Invoke-PsadtPackage -PackagePath $oldPath -EntryPoint $entryPoint -Arguments $uninstallArguments)
+            [void](Invoke-PsadtPackage -PackagePath $oldRunPath -EntryPoint $entryPoint -Arguments $uninstallArguments)
         }
     }
 }
@@ -907,6 +943,20 @@ try
         $copyToLocalCache = [bool](Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'copyToLocalCache' -Default $true)
         $requireHashManifest = [bool](Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'requireHashManifest' -Default $true)
         $manifestFile = Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'manifestFile' -Default 'package-manifest.json'
+        $useBootstrap = [bool](Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'useBootstrap' -Default $false)
+        $bootstrapPath = Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'bootstrapPath' -Default 'Framework\Bootstrap\PackageScaffold'
+
+        if ($useBootstrap -and -not $copyToLocalCache)
+        {
+            Write-AgentLog -Level 'ERROR' -Message "Skipping ${packageId}: bootstrap requires copyToLocalCache."
+            $state.packages += [ordered]@{
+                id = $packageId
+                version = $targetVersion
+                status = 'failed-bootstrap-config'
+                exitCode = $null
+            }
+            continue
+        }
 
         if ($requireHashManifest -and -not (Test-PackageManifest -PackagePath $sourcePath -ManifestFile $manifestFile))
         {
@@ -1033,7 +1083,13 @@ try
             }
         }
 
-        Invoke-Supersedence -Catalog $catalog -Package $package -ShareRoot $ShareRoot -Ring $ring -WhatIfOnly ([bool]$WhatIfOnly)
+        if ($useBootstrap)
+        {
+            Write-AgentLog -Message "Applying PSADT bootstrap scaffold to $packageId $targetVersion."
+            Copy-BootstrapScaffold -ShareRoot $ShareRoot -PackagePath $runPath -BootstrapPath $bootstrapPath
+        }
+
+        Invoke-Supersedence -Catalog $catalog -Package $package -ShareRoot $ShareRoot -LocalRoot $localRoot -Ring $ring -WhatIfOnly ([bool]$WhatIfOnly)
 
         $exitCode = Invoke-PsadtPackage -PackagePath $runPath -EntryPoint $entryPoint -Arguments $installArguments
         $successExitCodes = ConvertTo-StringArray -Value (Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'successExitCodes' -Default @(0))

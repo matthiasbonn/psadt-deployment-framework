@@ -18,6 +18,7 @@ Darin liegt ein serverloses PSADT-Deployment-Framework fuer ca. 10 Windows-Clien
 Es arbeitet pull-basiert vom Share und unterstuetzt:
 
 - PSAppDeployToolkit-Pakete
+- zentrales PSADT-Bootstrap-Toolkit fuer Tierheim-Pakete
 - Deployment Groups
 - Rollout-Ringe wie `dev`, `pilot`, `broad`
 - lokale Paket-Caches
@@ -61,6 +62,7 @@ Der Bereich `12-Tierheim` enthaelt das Framework:
   Framework
     Agent
     AdminWeb
+    Bootstrap
     Clients
     Config
     Logs
@@ -115,6 +117,16 @@ Repository. Versioniert werden sollen dagegen:
 - Konfigurationen
 - Dokumentation
 - Admin- und Reporting-Tools
+
+Im Bereich `12-Tierheim` wird das generische PSADT-Toolkit nicht mehr pro Paket
+dupliziert. Es liegt zentral unter:
+
+```text
+12-Tierheim\Framework\Bootstrap\PackageScaffold
+```
+
+Der Agent kopiert diesen Scaffold beim lokalen Cache-Aufbau in das Paket, bevor
+`Invoke-AppDeployToolkit.exe` gestartet wird.
 
 ## Typischer Arbeitsablauf
 
@@ -173,4 +185,3 @@ Produktionsumgebungen sollten mindestens folgende Punkte geprueft werden:
 Das Framework ist fuer kleine, kontrollierte Windows-Umgebungen gedacht. Es ist
 kein Ersatz fuer Enterprise Endpoint Management, bietet aber eine robuste,
 serverlose Grundlage fuer PSADT-basierte Paketverteilung.
-

@@ -13,6 +13,8 @@
     "copyToLocalCache": true,
     "requireHashManifest": true,
     "manifestFile": "package-manifest.json",
+    "useBootstrap": true,
+    "bootstrapPath": "Framework\\Bootstrap\\PackageScaffold",
     "uninstallArguments": "-DeploymentType Uninstall -DeployMode Silent -SuppressRebootPassThru",
     "preflight": {
       "minimumDiskSpaceMb": 1024,
