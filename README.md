@@ -83,6 +83,10 @@ Ausfuehrliche Dokumentation:
 
 [12-Tierheim/Framework/DOCUMENTATION.md](12-Tierheim/Framework/DOCUMENTATION.md)
 
+Einsatzanleitung:
+
+[EINSATZ.md](EINSATZ.md)
+
 Schnellstart:
 
 [12-Tierheim/Framework/README.md](12-Tierheim/Framework/README.md)
