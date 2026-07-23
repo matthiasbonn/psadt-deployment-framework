@@ -87,6 +87,10 @@ Einsatzanleitung:
 
 [EINSATZ.md](EINSATZ.md)
 
+Blogartikel zur Vorstellung des Frameworks:
+
+[BLOG-ARTIKEL.md](BLOG-ARTIKEL.md)
+
 Schnellstart:
 
 [12-Tierheim/Framework/README.md](12-Tierheim/Framework/README.md)
