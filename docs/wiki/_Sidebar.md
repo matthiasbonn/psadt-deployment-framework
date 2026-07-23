@@ -1,16 +1,16 @@
 # Wiki Navigation
 
-- [Home](Home.md)
-- [Schnellstart fuer Vereine](Schnellstart-fuer-Vereine.md)
-- [Paketablage vorbereiten](Paketablage-vorbereiten.md)
-- [Cloud Sync](Cloud-Sync.md)
-- [Ersten Client einrichten](Ersten-Client-einrichten.md)
-- [Pakete aktualisieren](Pakete-aktualisieren.md)
-- [Deployment Ringe](Deployment-Ringe.md)
-- [Gruppen und Laptop Typen](Gruppen-und-Laptop-Typen.md)
-- [Status pruefen](Status-pruefen.md)
-- [Fehlerbehebung](Fehlerbehebung.md)
-- [Sicherheit und Berechtigungen](Sicherheit-und-Berechtigungen.md)
-- [Begriffe](Begriffe.md)
-- [FAQ](FAQ.md)
-- [GitHub Wiki veroeffentlichen](GitHub-Wiki-veroeffentlichen.md)
+- [[Home|Home]]
+- [[Schnellstart fuer Vereine|Schnellstart-fuer-Vereine]]
+- [[Paketablage vorbereiten|Paketablage-vorbereiten]]
+- [[Cloud Sync|Cloud-Sync]]
+- [[Ersten Client einrichten|Ersten-Client-einrichten]]
+- [[Pakete aktualisieren|Pakete-aktualisieren]]
+- [[Deployment Ringe|Deployment-Ringe]]
+- [[Gruppen und Laptop Typen|Gruppen-und-Laptop-Typen]]
+- [[Status pruefen|Status-pruefen]]
+- [[Fehlerbehebung|Fehlerbehebung]]
+- [[Sicherheit und Berechtigungen|Sicherheit-und-Berechtigungen]]
+- [[Begriffe|Begriffe]]
+- [[FAQ|FAQ]]
+- [[GitHub Wiki veroeffentlichen|GitHub-Wiki-veroeffentlichen]]
