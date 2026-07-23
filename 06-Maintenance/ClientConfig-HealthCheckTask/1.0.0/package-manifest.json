@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-HealthCheckTask",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:04.2438764+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 260,
+      "sha256": "b160ba990ac7b1cbd5b333a3df40244d9af11b844e94dd1387ef7da314ed2f3b"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4900,
+      "sha256": "3eac254b6ab2b1afcf451c0f53dbdbedec974d10d18cf59f95bd164e61728a94"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 543,
+      "sha256": "43308ec6f8ed05844a11f8da24018f6cb21137b93d91cb3104f04ec5d0e525ce"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/healthcheck.config.json",
+      "length": 158,
+      "sha256": "a32999a8b8a6b884d1a7d208789509a63b53e8ad64f5c55925c7fdbd7a23dc19"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 1597,
+      "sha256": "aed8b47d5653963b004dd5b1f0b79d79d936691932b003abaf8eaf3cd7309cc0"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 264,
+      "sha256": "2f329b09738b474f1f7b065708b31c77fb80a3826f7f8e7d207e630125031022"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "Role-PhotoWorkstation",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:06.8585614+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 246,
+      "sha256": "94f81679138dcb709ee6a7758973e0eccf00783399592aab48dfec437712048d"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4882,
+      "sha256": "830bcfcbed3de46347e847e07328a389047bfbe6a9bc29d3d4c90791dc778109"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 903,
+      "sha256": "88be69b266d0fed69d253c02aa5024d6470e213cc6d884e057ead4e8102fcbff"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 220,
+      "sha256": "d796e7fae6e0a00694d46e2a5a446de0d13285f68909be234888f485bc518a6f"
+    },
+    {
+      "path": "SupportFiles/role-definition.json",
+      "length": 921,
+      "sha256": "0c0b58bfa67ff1cad0b4a46c1073d3ad5687f2611700b90a55f7fe5ee1007130"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 190,
+      "sha256": "0e77801c492db129e3ef16b458119ee46738ede67590582a2763c6b94b27a5c9"
+    }
+  ]
+}

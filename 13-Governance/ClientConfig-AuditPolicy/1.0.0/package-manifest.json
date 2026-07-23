@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-AuditPolicy",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:39.6462981+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 252,
+      "sha256": "2e2eb1f999e79fdd3abcb6224f509100d60099d689cd7bec7e77de57de0ccb34"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4877,
+      "sha256": "f96f523341a3c50e84411a2554d8c7b57e86200d77aa777e9325861edc3f2e0a"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 536,
+      "sha256": "0dd0e563da2e28dd6be29226e5824da35e328bbba2d43df0abcd2a95b960a61a"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/audit-policy.config.json",
+      "length": 516,
+      "sha256": "b796e11f20e66d921e5d030592291e0a0b5aabb6760089c7634e17f843e1aef6"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 670,
+      "sha256": "e59f8378c800ec942ccb34cc88534a1d4bf120432e39e320132b33ae18124015"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 179,
+      "sha256": "c9bb54d3ffb565ae10e45bf6b560f789c307c7b2b5cdf92084b52b5c790015d4"
+    }
+  ]
+}

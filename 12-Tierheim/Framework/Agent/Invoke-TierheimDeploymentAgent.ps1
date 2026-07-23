@@ -415,10 +415,11 @@ function Copy-BootstrapScaffold
     param(
         [Parameter(Mandatory = $true)][string]$ShareRoot,
         [Parameter(Mandatory = $true)][string]$PackagePath,
-        [Parameter(Mandatory = $true)][string]$BootstrapPath
+        [Parameter(Mandatory = $true)][string]$BootstrapPath,
+        [Parameter(Mandatory = $false)][string]$RepositoryRoot = ''
     )
 
-    $scaffoldPath = Join-Path -Path $ShareRoot -ChildPath $BootstrapPath
+    $scaffoldPath = Resolve-BootstrapScaffoldPath -ShareRoot $ShareRoot -BootstrapPath $BootstrapPath -RepositoryRoot $RepositoryRoot
     if (-not (Test-Path -LiteralPath $scaffoldPath -PathType Container))
     {
         throw "Bootstrap scaffold not found: $scaffoldPath"
@@ -434,6 +435,44 @@ function Copy-BootstrapScaffold
 
         Copy-Item -LiteralPath $item.FullName -Destination $targetPath -Recurse -Force
     }
+}
+
+function Resolve-BootstrapScaffoldPath
+{
+    param(
+        [Parameter(Mandatory = $true)][string]$ShareRoot,
+        [Parameter(Mandatory = $true)][string]$BootstrapPath,
+        [Parameter(Mandatory = $false)][string]$RepositoryRoot = ''
+    )
+
+    if ([System.IO.Path]::IsPathRooted($BootstrapPath))
+    {
+        return $BootstrapPath
+    }
+
+    $candidates = New-Object System.Collections.Generic.List[string]
+    $candidates.Add((Join-Path -Path $ShareRoot -ChildPath $BootstrapPath))
+
+    if (-not [string]::IsNullOrWhiteSpace($RepositoryRoot))
+    {
+        $candidates.Add((Join-Path -Path $RepositoryRoot -ChildPath $BootstrapPath))
+    }
+
+    $parentOfShareRoot = Split-Path -Parent $ShareRoot
+    if (-not [string]::IsNullOrWhiteSpace($parentOfShareRoot))
+    {
+        $candidates.Add((Join-Path -Path $parentOfShareRoot -ChildPath $BootstrapPath))
+    }
+
+    foreach ($candidate in $candidates)
+    {
+        if (Test-Path -LiteralPath $candidate -PathType Container)
+        {
+            return (Resolve-Path -LiteralPath $candidate).Path
+        }
+    }
+
+    return $candidates[0]
 }
 
 function Test-PackageManifest
@@ -603,11 +642,12 @@ function Invoke-Supersedence
         $entryPoint = Get-EffectivePackageValue -Catalog $Catalog -Package $oldPackage -Name 'entryPoint' -Default 'Invoke-AppDeployToolkit.exe'
         $oldRunPath = $oldPath
         $oldUsesBootstrap = [bool](Get-EffectivePackageValue -Catalog $Catalog -Package $oldPackage -Name 'useBootstrap' -Default $false)
+        $repositoryRoot = Get-EffectivePackageValue -Catalog $Catalog -Package $oldPackage -Name 'repositoryRoot' -Default (Split-Path -Parent $ShareRoot)
         if ($oldUsesBootstrap)
         {
             $oldRunPath = Join-Path -Path (Join-Path $LocalRoot 'Cache') -ChildPath (Join-Path -Path '_superseded' -ChildPath (Join-Path -Path $oldId -ChildPath $oldVersion))
             Copy-PackageToCache -SourcePath $oldPath -TargetPath $oldRunPath
-            Copy-BootstrapScaffold -ShareRoot $ShareRoot -PackagePath $oldRunPath -BootstrapPath (Get-EffectivePackageValue -Catalog $Catalog -Package $oldPackage -Name 'bootstrapPath' -Default 'Framework\Bootstrap\PackageScaffold')
+            Copy-BootstrapScaffold -ShareRoot $ShareRoot -PackagePath $oldRunPath -BootstrapPath (Get-EffectivePackageValue -Catalog $Catalog -Package $oldPackage -Name 'bootstrapPath' -Default 'Framework\Bootstrap\PackageScaffold') -RepositoryRoot $repositoryRoot
         }
 
         Write-AgentLog -Message "Uninstalling superseded package $oldId $oldVersion."
@@ -945,6 +985,7 @@ try
         $manifestFile = Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'manifestFile' -Default 'package-manifest.json'
         $useBootstrap = [bool](Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'useBootstrap' -Default $false)
         $bootstrapPath = Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'bootstrapPath' -Default 'Framework\Bootstrap\PackageScaffold'
+        $repositoryRoot = Get-EffectivePackageValue -Catalog $catalog -Package $package -Name 'repositoryRoot' -Default (Split-Path -Parent $ShareRoot)
 
         if ($useBootstrap -and -not $copyToLocalCache)
         {
@@ -1086,7 +1127,7 @@ try
         if ($useBootstrap)
         {
             Write-AgentLog -Message "Applying PSADT bootstrap scaffold to $packageId $targetVersion."
-            Copy-BootstrapScaffold -ShareRoot $ShareRoot -PackagePath $runPath -BootstrapPath $bootstrapPath
+            Copy-BootstrapScaffold -ShareRoot $ShareRoot -PackagePath $runPath -BootstrapPath $bootstrapPath -RepositoryRoot $repositoryRoot
         }
 
         Invoke-Supersedence -Catalog $catalog -Package $package -ShareRoot $ShareRoot -LocalRoot $localRoot -Ring $ring -WhatIfOnly ([bool]$WhatIfOnly)

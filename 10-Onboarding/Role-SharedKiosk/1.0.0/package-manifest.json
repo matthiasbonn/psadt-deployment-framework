@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "Role-SharedKiosk",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:06.9410636+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 236,
+      "sha256": "0bc8e4c1c36aabe12debb4e595c5a146d04001de571019973d58b51c47862858"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4867,
+      "sha256": "074baab27fe2694e9618c558b6dce06521c3c5e721a4c9fd9ed831f8316a42e2"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 923,
+      "sha256": "1012a556219085ccb1aecc645563797e6fb6a6109ade7b4f12792d86ef6b8130"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 215,
+      "sha256": "716cfbc578d684f20bf2b7baeb71a57a093ae99f5e74e0effd7660775070f106"
+    },
+    {
+      "path": "SupportFiles/role-definition.json",
+      "length": 869,
+      "sha256": "b3aa7b20133caf3e748be73cbb5d8f503a197937439be2b5b9adf7d031127d07"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 185,
+      "sha256": "f143defb554ad147f023cb798ec2e1f7e518c3e59b0765865dda8a75d11f1b9f"
+    }
+  ]
+}

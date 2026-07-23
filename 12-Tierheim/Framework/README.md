@@ -30,8 +30,6 @@ Framework\DOCUMENTATION.md
       Caddyfile
       Start-AdminWeb.ps1
       Stop-AdminWeb.ps1
-    Bootstrap
-      PackageScaffold
     Logs
     State
   GIMP
@@ -291,14 +289,22 @@ Files\<Installerdatei>
 package-manifest.json
 ```
 
-Das generische PSADT-Toolkit liegt zentral unter:
+Das generische PSADT-Toolkit liegt zentral auf Repository-Ebene unter:
 
 ```text
-Framework\Bootstrap\PackageScaffold
+..\Framework\Bootstrap\PackageScaffold
 ```
 
 Der Agent kopiert diesen Scaffold beim lokalen Cache-Aufbau in das Paket. Im
 Paketordner selbst bleiben nur paketbezogene Dateien.
+
+Der Deployment-Share muss dafuer die Repository-Wurzel enthalten, nicht nur
+einen isolierten Klon des Ordners `12-Tierheim`.
+
+Der Scaffold ist ueber `..\Framework\Bootstrap\PackageScaffold\bootstrap.json`
+versioniert. Gemeinsame Paket-Tools liegen auf Repository-Ebene unter
+`..\Framework\Tools`; die Toolskripte in `12-Tierheim\Framework\Tools` sind
+Kompatibilitaets-Wrapper.
 
 Der Agent startet standardmaessig:
 

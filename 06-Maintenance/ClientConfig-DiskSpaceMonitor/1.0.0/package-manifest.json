@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-DiskSpaceMonitor",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:03.7642603+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 262,
+      "sha256": "0f1a20e297bb19aeabfc1e8a06fa50730ce7dae53e0530e7a0328c0237118425"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4913,
+      "sha256": "b9bc86010e1c67288266b5427f87b1107431cb0692ad35999b6a8d4757259ab6"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 558,
+      "sha256": "b7b884a6f4ac30eaf56d1cb4adb0bb637d3a4852d461c680581144771fe78888"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/diskspace-monitor.config.json",
+      "length": 215,
+      "sha256": "d60a0575444b3c09ded337730a67998135636c2872d4168267428416dc729b9b"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 1649,
+      "sha256": "58fcbb53a4f4d5e67307bdbc3e68e6839315075c4eb329fc677632c69856e439"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 380,
+      "sha256": "0b63ba60121d0ae3fc297042b379e7f5cfa10e9184ada17b2ecb7540a58ec462"
+    }
+  ]
+}

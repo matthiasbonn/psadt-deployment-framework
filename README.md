@@ -18,7 +18,7 @@ Darin liegt ein serverloses PSADT-Deployment-Framework fuer ca. 10 Windows-Clien
 Es arbeitet pull-basiert vom Share und unterstuetzt:
 
 - PSAppDeployToolkit-Pakete
-- zentrales PSADT-Bootstrap-Toolkit fuer Tierheim-Pakete
+- zentrales PSADT-Bootstrap-Toolkit fuer alle Paketbereiche
 - Deployment Groups
 - Rollout-Ringe wie `dev`, `pilot`, `broad`
 - lokale Paket-Caches
@@ -58,11 +58,15 @@ Es arbeitet pull-basiert vom Share und unterstuetzt:
 Der Bereich `12-Tierheim` enthaelt das Framework:
 
 ```text
+Framework
+  Bootstrap
+    PackageScaffold
+  Tools
+
 12-Tierheim
   Framework
     Agent
     AdminWeb
-    Bootstrap
     Clients
     Config
     Logs
@@ -118,15 +122,23 @@ Repository. Versioniert werden sollen dagegen:
 - Dokumentation
 - Admin- und Reporting-Tools
 
-Im Bereich `12-Tierheim` wird das generische PSADT-Toolkit nicht mehr pro Paket
-dupliziert. Es liegt zentral unter:
+Das generische PSADT-Toolkit wird nicht mehr pro Paket dupliziert. Es liegt
+zentral unter:
 
 ```text
-12-Tierheim\Framework\Bootstrap\PackageScaffold
+Framework\Bootstrap\PackageScaffold
 ```
+
+Die Datei `Framework\Bootstrap\PackageScaffold\bootstrap.json` versioniert den
+Scaffold und die verwendete PSADT-Version.
 
 Der Agent kopiert diesen Scaffold beim lokalen Cache-Aufbau in das Paket, bevor
 `Invoke-AppDeployToolkit.exe` gestartet wird.
+
+Wichtig: Der Deployment-Share sollte die Repository-Wurzel bereitstellen, damit
+`Framework` neben `12-Tierheim` erreichbar ist. Der Tierheim-Agent kann weiter
+mit `-ShareRoot ".\12-Tierheim"` arbeiten; der Bootstrap-Pfad zeigt dann relativ
+auf `..\Framework\Bootstrap\PackageScaffold`.
 
 ## Typischer Arbeitsablauf
 
@@ -141,8 +153,9 @@ Der Agent kopiert diesen Scaffold beim lokalen Cache-Aufbau in das Paket, bevor
 Beispiel:
 
 ```powershell
-powershell.exe -ExecutionPolicy Bypass -File ".\12-Tierheim\Framework\Tools\New-PackageManifest.ps1" -PackagePath ".\12-Tierheim\GIMP\1.0.0"
+powershell.exe -ExecutionPolicy Bypass -File ".\Framework\Tools\New-PackageManifest.ps1" -PackagePath ".\12-Tierheim\GIMP\1.0.0"
 powershell.exe -ExecutionPolicy Bypass -File ".\12-Tierheim\Framework\Tools\Validate-Catalog.ps1" -ShareRoot ".\12-Tierheim"
+powershell.exe -ExecutionPolicy Bypass -File ".\Framework\Tools\Test-PackageRepository.ps1"
 ```
 
 ## AdminWeb

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "Role-AdminClient",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:06.2044211+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 236,
+      "sha256": "09493c4b7eb7e83a356b429e6e60c35f7ec864fb04fd1f3128314a9a849f727e"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4855,
+      "sha256": "4e511ab9aa460fc5092018cca3082f5ec0fa2e06bbfead651aca241c14ad35a4"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 948,
+      "sha256": "a5e47ddada463c1261de8b70034c83d8d29b358f58f51b6035b082cc09974d4a"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 215,
+      "sha256": "93f873b876e5f59f6565c196d9a1985a179cb88a7af86c1035b7b5898ce2577d"
+    },
+    {
+      "path": "SupportFiles/role-definition.json",
+      "length": 966,
+      "sha256": "52574f1c07c600b08bcd5a394345728a68310e58b4fab44db6f1aacec0be7665"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 185,
+      "sha256": "b99023da7a6ea0c03328cb5f0e0ab14abf7d81403df5afd329e5788c715ca6dc"
+    }
+  ]
+}

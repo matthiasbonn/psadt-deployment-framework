@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-PolicyBackup",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:40.1787040+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 254,
+      "sha256": "a0d703351befd40dc2f575c43b49a2070ca5594a290b9286e5498f6640958910"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4910,
+      "sha256": "dc7748c6a8d07aebbbeccfdeaa2cb022719d4b75b18365339c4c5f37bb9ee285"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 589,
+      "sha256": "526076753beb6974e722e9aa0262b54ffeb9750791e0b036c28e9721160b68bd"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 566,
+      "sha256": "ed582d9700b0476bb562c1652e4e8bf319fe4392ce2af44d381bbeb7e6e757b1"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 114,
+      "sha256": "ecdbc2ac1a3fd6ecee38f89f4a54fa8467f54bfd67bbd5ff2bbd4c0ff951c703"
+    }
+  ]
+}

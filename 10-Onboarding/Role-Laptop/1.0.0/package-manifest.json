@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "Role-Laptop",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:06.6319915+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 226,
+      "sha256": "54426fa9a9f851fe746dc869cba71b5d5d12b279c3879a4b2d530df1f57373ce"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4828,
+      "sha256": "1e44a05a67cd0bf97d1b4fb2e3def82e7e3fcd3176deaaf45556030f6da6e658"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 975,
+      "sha256": "0814d73e05846ff60a0ab2948f1431a65d91e853d2fd7e330de61c1dfd71baad"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 210,
+      "sha256": "2c5cc5e1c5178dda49c7b4c1f41c65de6d77ef7cd9fb0a5e0218066ee2825cae"
+    },
+    {
+      "path": "SupportFiles/role-definition.json",
+      "length": 993,
+      "sha256": "cb06f822c102456f912335bce6feb9d35be0f9a6c31c73391005a881cfb75de5"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 180,
+      "sha256": "d79d7b45070bff5312c4ce84cb555ab4b550243ab4a258395a84fb03d5701732"
+    }
+  ]
+}

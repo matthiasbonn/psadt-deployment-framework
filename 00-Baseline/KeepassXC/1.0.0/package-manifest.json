@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "packageId": "KeepassXC",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:53:57.1370956+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 928,
+      "sha256": "24e28fe065afc7093dc1faa0ed66518b03efc95f826e809a36433916bcd90c6e"
+    },
+    {
+      "path": "Files/Add Setup Files Here.txt",
+      "length": 128,
+      "sha256": "a839abc6ab592745c90cec060b3353c9c276342103f823de4b7d90007b8ceda7"
+    },
+    {
+      "path": "Files/KeePassXC-2.7.10-Win64.msi",
+      "length": 34897920,
+      "sha256": "57781a64392d55c950fe734d084b500b836ef5a8029995ae4dfd8d911aba4b44"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 5300,
+      "sha256": "09655fe270c626a6d2228cb39a8f85280ae339d8317001a0c320bcefb71f67ca"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 611,
+      "sha256": "44405e6ef1adbb11a60d88e4bd0baefe8da5d00811fb790cc96b7cc316787543"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

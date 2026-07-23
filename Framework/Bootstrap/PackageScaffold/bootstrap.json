@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "scaffoldVersion": "1.0.0",
+  "psadtVersion": "4.1.7",
+  "description": "Central PSADT bootstrap scaffold used to complete package folders in the local client cache."
+}

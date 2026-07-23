@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-LockScreen",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:03.3309667+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 250,
+      "sha256": "ea292866260c9f99a7d278ebee9f015066a200f5e523fb41dd829071b37f4734"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4904,
+      "sha256": "10773f5ce4f3ee388af90c291ab8b81d015b416db307c0ba989f46beeb8c49f7"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 622,
+      "sha256": "74770eb58c01e350e675d4f5e7555844acd504881fc14c3e7c77cf2f817103be"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 1300,
+      "sha256": "84bfb3a9c576f13909e96ac7753f6aa8d6c36cb28096dd24955de16c9cb624f4"
+    },
+    {
+      "path": "SupportFiles/lockscreen.config.json",
+      "length": 185,
+      "sha256": "45867ea50c9e5ef30bd548cdfe44227fca9a9797f9d2211aa89ce7ec44c734b2"
+    },
+    {
+      "path": "SupportFiles/lockscreen.jpg.txt",
+      "length": 166,
+      "sha256": "6ee43762b1ebc43854b15048e211b4490022218124d7436bbf337b76bbb2d7d5"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 195,
+      "sha256": "9b9bc3e8e0dd9e091357d1f83c08c3d1d7f311a3fc2a0ef13f521b595cacbfa5"
+    }
+  ]
+}

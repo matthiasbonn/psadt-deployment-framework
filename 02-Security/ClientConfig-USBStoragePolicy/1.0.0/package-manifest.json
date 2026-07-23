@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-USBStoragePolicy",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:53:59.7820298+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 262,
+      "sha256": "a9f9bed443d41e3d9458b025c0a34126cd24f120d3a320f36d1df38bdeced7a4"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4903,
+      "sha256": "56a6304c0c3c97419bdfe03b5b3fa8059255a66036171b50486a0a645f1e948f"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 572,
+      "sha256": "6de6e96e13ea13018c86d266592a75291c938ef2569bf04891c92ac8d2b5dfaf"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 1115,
+      "sha256": "449937e1e93df22a7cbd022784c231e5d080e80d5f15f0e47f14eebad26d5473"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 359,
+      "sha256": "a53b2d215fb95383668f7618ba6a8134cc8b3a8915d1c904865c9268f4a7df19"
+    },
+    {
+      "path": "SupportFiles/usb-storage-policy.config.json",
+      "length": 103,
+      "sha256": "cf35b63a5a11f2f5cfc364f976ba0a8ab4d094eab5cb41ac15aa748aa3604034"
+    }
+  ]
+}

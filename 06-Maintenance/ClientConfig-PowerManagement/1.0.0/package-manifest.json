@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-PowerManagement",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:04.4570519+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 286,
+      "sha256": "861bee249a8992ec378e6d04281779ed03aca72896f294aa52f028e824f5fead"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 5373,
+      "sha256": "dead13fd42aac2bfa90c9d7630036dcbc03621d03fec159b0b0a768e94e82614"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 541,
+      "sha256": "220b2906c7ec838fd856d5e009644fa55194b3b1d286566075c1b297924e5a06"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/power-management.config.json",
+      "length": 243,
+      "sha256": "4fd15e597ccca41e809802ddc5554370f66aa14f087f9ae6012b2d0e2ad12387"
+    }
+  ]
+}

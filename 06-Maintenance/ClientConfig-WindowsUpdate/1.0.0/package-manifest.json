@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-WindowsUpdate",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:04.7456292+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 282,
+      "sha256": "7d7f3aaf8a4f93e3667fa1128bfc0dee38f72c26d29307f3b3c063f2e88d3da8"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 6001,
+      "sha256": "85f06610086ed3003a9cc46cac87b45e82770429f485a5edae31572e932bfd1a"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 570,
+      "sha256": "b3d7058cacf092fcc20142bc0b6a224e5a173321affdbb39b6fc9a702f5a05d1"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/windows-update.config.json",
+      "length": 172,
+      "sha256": "2f71954f688ee74f1a9799b6139cbb8821080e358054048a0e35ab455b8f1b10"
+    }
+  ]
+}

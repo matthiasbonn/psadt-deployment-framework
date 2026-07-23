@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-DesktopWallpaper",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:03.1252260+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 262,
+      "sha256": "ebf5d2fa70791c4a44e4a58d4fbb209250b2d479d9d80f06095cb84dd02e4ffc"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4918,
+      "sha256": "dc104206755e2ddad9d0a04e6fb4f69bce86000a284e497f1ebbd4f7eae5df81"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 602,
+      "sha256": "e14145ce89a11745477d01f3251d4faa3e1f7ead1c370dfca695ad7542c7eddb"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/desktop-wallpaper.config.json",
+      "length": 191,
+      "sha256": "ed81af99773a6c2ccfe201d0dfc2499b2c09ee4623e86c5df9c3c74719cf7659"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 1061,
+      "sha256": "960212d756475764d3fdf82e82512c50a0d91123ab2f6c2f667ce5170923a5ff"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 312,
+      "sha256": "23263d82cec2dfc8d320a157ccaae702b15b410f38a54333ac9c42545d039f66"
+    },
+    {
+      "path": "SupportFiles/wallpaper.jpg.txt",
+      "length": 133,
+      "sha256": "297ed9fcace4f8d1145e2cc2321a0ed77ef806209dcca37bb8da4e0814566a42"
+    }
+  ]
+}

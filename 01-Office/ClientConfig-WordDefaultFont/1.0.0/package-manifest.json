@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-WordDefaultFont",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:53:58.4325592+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 260,
+      "sha256": "4894f77d68b60777c118d8e370f4020e6bff847ccab39d4f067cfc7fbcb8ce85"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4948,
+      "sha256": "ca726dca996c50ab43d95f4a3bb14e2faf0ca5418e9078ca27e42978ecf52bf1"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 689,
+      "sha256": "56262a419cf5e22c4f63dba963268dda0acc3fc5acc49b43fbafd0d181ebd54e"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 2761,
+      "sha256": "62e4c3b832e5aa9efc192fec2a730b2bd1e68d5f9bab16e0685d7016eb6bc122"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 386,
+      "sha256": "3e1575b80f88a49bd46794287cf40a6859f8403305760361aa7524a2ee469cb5"
+    },
+    {
+      "path": "SupportFiles/word-default-font.config.json",
+      "length": 225,
+      "sha256": "d13bec676ece2f7c827183adbafa625a54e3e1d4d3c81b9cbcdfbf3a0b6791e6"
+    }
+  ]
+}

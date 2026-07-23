@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "Role-OfficeClient",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:06.7296561+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 238,
+      "sha256": "b81f4eea25508a14a081a67c6842768d71803c6e03e5f0852fa09e4c134c0806"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4861,
+      "sha256": "e8d66c124c1464b849addf97bd5a6fd2a255d526e4003f0a323020bc64964ce5"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 1089,
+      "sha256": "db12265627fca3694c7b07eb7ad4db0514d5ab004e4dc0d9f984a5361e0487c0"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 216,
+      "sha256": "f7be25da593087079648ee3c6dd445677ec9320ec9ff202e34e08f19452e1741"
+    },
+    {
+      "path": "SupportFiles/role-definition.json",
+      "length": 1251,
+      "sha256": "26c2ceab3b75138d88c1463a7bfa20ab415ddef56a33e0618adfd6bc475e84f5"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 186,
+      "sha256": "606e5124ad7c63c034b2e847d86d7156c90037c7c1294f79010492082f6f666e"
+    }
+  ]
+}

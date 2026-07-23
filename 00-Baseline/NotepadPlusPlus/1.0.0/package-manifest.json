@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "packageId": "NotepadPlusPlus",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:53:57.7570869+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 540,
+      "sha256": "bc560045bb5527b3e9c53acabaf69879e212d4bd833db3737469b3e9427a3818"
+    },
+    {
+      "path": "Files/Add Setup Files Here.txt",
+      "length": 113,
+      "sha256": "beeeeac76d443fa227083249fb84040026ea10b13bd709665659d3be06fd3ffe"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4834,
+      "sha256": "a49bfe11a8c8314d3522be50adeca551214306a53f7449abc501b14b7c2ec1a3"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 690,
+      "sha256": "1c8c3f8198226faa32a45250734779d5e79d08fd7190ffcfb83837920576f687"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

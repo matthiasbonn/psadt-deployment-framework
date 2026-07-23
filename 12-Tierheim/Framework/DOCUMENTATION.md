@@ -40,8 +40,6 @@ ist die Quelle fuer Konfiguration, Paketversionen und Statusdaten.
       Stop-AdminWeb.ps1
       api
       www
-    Bootstrap
-      PackageScaffold
     Clients
       <ClientId>.json
     Config
@@ -86,8 +84,15 @@ Files\<Installerdatei>
 Zentraler Bootstrap-Scaffold:
 
 ```text
-Framework\Bootstrap\PackageScaffold
+..\Framework\Bootstrap\PackageScaffold
 ```
+
+Der Deployment-Share muss die Repository-Wurzel enthalten, damit dieser relative
+Pfad vom Tierheim-ShareRoot aus erreichbar ist.
+
+Der Scaffold wird ueber `bootstrap.json` versioniert. Repo-weite Hilfswerkzeuge
+liegen unter `..\Framework\Tools`; die alten Tierheim-Toolpfade bleiben als
+Wrapper erhalten.
 
 Dieser Scaffold enthaelt:
 

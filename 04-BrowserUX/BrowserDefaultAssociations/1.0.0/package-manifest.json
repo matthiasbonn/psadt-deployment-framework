@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "packageId": "BrowserDefaultAssociations",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:01.3158752+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 282,
+      "sha256": "95d557960cb9f1517a7797034284a5f035ea1b06e23617da6aa0bd6b09d2f572"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 7306,
+      "sha256": "b31aef4b5a166cf3d06ea6a8dd9776fb406ffb447c6448d611e65974754e38a0"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 607,
+      "sha256": "87a17c8064ddae708e4954bc6d01e32d5e67a469c3076df21bb254c4b69621b6"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/BrowserDefaultAssociations.xml",
+      "length": 530,
+      "sha256": "ba3dfb80c2704770b2d8ff84aa962870f03844f56b3219686c4245b124508ad8"
+    },
+    {
+      "path": "SupportFiles/default-associations.config.json",
+      "length": 139,
+      "sha256": "bfc98ab9784d753291ce16655f4eaa417939b540e5534c59ed69a770ff4dbea3"
+    }
+  ]
+}

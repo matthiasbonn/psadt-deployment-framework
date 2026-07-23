@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-CleanupTasks",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:03.6625040+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 254,
+      "sha256": "9f2c37edd2fdb03953fb249b0e6caacd6d643b6eb000a073bf8b6c56e97c9d3d"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4915,
+      "sha256": "a53ab6357d02f7080d7dcaf4766b68a14ef140caa0e8e75813109417ec89efab"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 574,
+      "sha256": "d1602ae1704850726859af4ee98b87b4eadb53bb689e89e25ff41949d3abc37e"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/cleanup.config.json",
+      "length": 112,
+      "sha256": "552091aeb38f26413b3713f6d6976960aaa16cc427824c6255d2c6ae426a2722"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 1767,
+      "sha256": "4dbc61f80cdc689f44c737860c489e1854ceecb6b77b9b01d53fbfa2dfd53542"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 368,
+      "sha256": "143eb4858fd80875244a5477dba4457aa9e56e4138b48725d3b63e99a9dff4bf"
+    }
+  ]
+}

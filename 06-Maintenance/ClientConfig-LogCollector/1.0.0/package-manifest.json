@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-LogCollector",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:54:04.3442210+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 254,
+      "sha256": "e662d3c80cccd3024c150886464680013ece6dc6d99a2bac56d3a89e4cb6883c"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4900,
+      "sha256": "8b0e160f7c392856513a1135921374ced068623462e72121762d5ba19701c7d1"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 562,
+      "sha256": "5e3ffa0e359e56ddbf72811e9c9a8c587364ebf1dedf7b63121ca6066116ac3d"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 1223,
+      "sha256": "cf7b760eff27ecabcb0580ebb75d92c42c1d2f9b273c61505209bdac6a8d7e3e"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 168,
+      "sha256": "a05fcb7cbb1be2067a503570fd3240426c9a29619e624af1586caf9f69c35278"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ClientConfig-AttackSurfaceReduction",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-23T10:53:58.5712449+02:00",
+  "excludesBootstrapContent": true,
+  "files": [
+    {
+      "path": "detection.ps1",
+      "length": 274,
+      "sha256": "90355acde0d0a2b7398856ab41b10bea55a11eaa4152baa2cbc8ae284f9f2055"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 4961,
+      "sha256": "1218134b5859f9797527fe21267556063f4147e9e994d2303628bf4e78ff09d3"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 633,
+      "sha256": "48d69e3c4b18944ae23abb6b93767de2d140bacd07b18bef31c360f958fb869e"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SupportFiles/asr-rules.config.json",
+      "length": 809,
+      "sha256": "4c8a96be8200aeec270dcde0821da8cc6e208c3e322745ca348874893ea311aa"
+    },
+    {
+      "path": "SupportFiles/Install.ps1",
+      "length": 761,
+      "sha256": "45c09004a3e61149ceb96bbc794244e10f36eba79022e07829f18e932bac4930"
+    },
+    {
+      "path": "SupportFiles/Uninstall.ps1",
+      "length": 179,
+      "sha256": "c9bb54d3ffb565ae10e45bf6b560f789c307c7b2b5cdf92084b52b5c790015d4"
+    }
+  ]
+}
