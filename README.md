@@ -91,6 +91,10 @@ Blogartikel zur Vorstellung des Frameworks:
 
 [BLOG-ARTIKEL.md](BLOG-ARTIKEL.md)
 
+Wiki-Vorlagen fuer Vereine:
+
+[docs/wiki/Home.md](docs/wiki/Home.md)
+
 Schnellstart:
 
 [12-Tierheim/Framework/README.md](12-Tierheim/Framework/README.md)
