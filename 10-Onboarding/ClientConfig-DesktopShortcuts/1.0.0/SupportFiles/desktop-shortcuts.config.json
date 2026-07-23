@@ -1,0 +1,8 @@
+﻿{
+  "ShortcutFolder": "C:\\Users\\Public\\Desktop",
+  "Shortcuts": [
+    { "Name": "Support", "Target": "https://support.example.local/" },
+    { "Name": "Microsoft 365", "Target": "https://www.office.com/" },
+    { "Name": "pCloud", "Target": "https://my.pcloud.com/" }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿{
+  "PUAProtection": 1,
+  "MAPSReporting": 2,
+  "SubmitSamplesConsent": 1,
+  "ScanScheduleDay": 0,
+  "ScanScheduleTime": 120,
+  "DisableRealtimeMonitoring": false,
+  "DisableBehaviorMonitoring": false,
+  "DisableIOAVProtection": false,
+  "DisableEmailScanning": false
+}

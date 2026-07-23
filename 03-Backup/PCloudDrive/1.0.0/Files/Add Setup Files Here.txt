@@ -1,0 +1,7 @@
+﻿Place installer source here:
+
+pCloudDriveSetup.exe
+
+Source:
+https://www.pcloud.com/download-free-online-cloud-file-storage.html
+

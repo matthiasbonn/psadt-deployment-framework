@@ -1,0 +1,9 @@
+﻿Place this installer here before packaging:
+
+Thunderbird Setup 153.0.msi
+
+Source:
+https://www.thunderbird.net/
+
+Silent install:
+/qn /norestart

@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "WindowsTerminal",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "Current",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "MSIX",
+    "InstallerFile":  "Microsoft.WindowsTerminal.msixbundle",
+    "SilentArgs":  "",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Modern terminal for PowerShell, Command Prompt, and administrative shell work.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "https://github.com/microsoft/terminal/releases",
+    "Notes":  "Place the installer source in Files before packaging. Installer filename is intentionally version-neutral where practical."
+}

@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-DefenderBaseline",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  {
+
+                     },
+    "Description":  "Microsoft Defender baseline with cloud protection, PUA protection, and scheduled scans.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Uses Set-MpPreference and does not install third-party AV."
+}

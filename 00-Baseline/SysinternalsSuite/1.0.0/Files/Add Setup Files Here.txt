@@ -1,0 +1,7 @@
+﻿Place installer source here:
+
+SysinternalsSuite.zip
+
+Source:
+https://learn.microsoft.com/sysinternals/downloads/sysinternals-suite
+

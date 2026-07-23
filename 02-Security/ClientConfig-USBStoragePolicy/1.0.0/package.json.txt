@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-USBStoragePolicy",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  {
+
+                     },
+    "Description":  "Configures USB storage audit or block policy.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Default mode is AuditOnly. Set Mode=Block to deny USB storage installation/use."
+}

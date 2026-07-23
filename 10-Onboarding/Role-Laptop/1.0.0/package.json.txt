@@ -1,0 +1,22 @@
+﻿{
+    "PackageName":  "Role-Laptop",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+                         "02-Security\\ClientConfig-BitLocker-Local",
+                         "06-Maintenance\\ClientConfig-PowerManagement",
+                         "02-Security\\ClientConfig-WindowsHelloPolicy",
+                         "03-Backup\\PCloudDrive",
+                         "03-Backup\\ClientConfig-PCloud",
+                         "13-Governance\\ClientConfig-EntraReadinessReport"
+                     ],
+    "Description":  "Role bundle definition for laptop clients.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Role bundle metadata only. Use role-definition.json to map dependencies in the deployment system."
+}

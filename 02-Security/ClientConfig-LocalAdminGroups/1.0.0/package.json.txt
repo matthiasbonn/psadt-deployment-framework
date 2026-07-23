@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-LocalAdminGroups",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Audits and optionally enforces local Administrators group membership.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Default is AuditOnly=true. Set AuditOnly=false only after AllowedMembers has been reviewed."
+}

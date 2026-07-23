@@ -1,0 +1,5 @@
+﻿{
+  "InactivityTimeoutSeconds": 900,
+  "RequirePasswordOnWakeAc": true,
+  "RequirePasswordOnWakeDc": true
+}

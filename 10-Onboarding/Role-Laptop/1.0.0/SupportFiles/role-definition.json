@@ -1,0 +1,24 @@
+﻿{
+    "Role":  "Role-Laptop",
+    "Description":  "Role bundle definition for laptop clients.",
+    "Dependencies":  [
+                         {
+                             "Package":  "02-Security\\ClientConfig-BitLocker-Local"
+                         },
+                         {
+                             "Package":  "06-Maintenance\\ClientConfig-PowerManagement"
+                         },
+                         {
+                             "Package":  "02-Security\\ClientConfig-WindowsHelloPolicy"
+                         },
+                         {
+                             "Package":  "03-Backup\\PCloudDrive"
+                         },
+                         {
+                             "Package":  "03-Backup\\ClientConfig-PCloud"
+                         },
+                         {
+                             "Package":  "13-Governance\\ClientConfig-EntraReadinessReport"
+                         }
+                     ]
+}

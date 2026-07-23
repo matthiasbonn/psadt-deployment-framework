@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": 1,
+  "packageId": "GIMP",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-22T20:50:29.4264053+02:00",
+  "files": [
+    {
+      "path": "Assets/AppIcon.png",
+      "length": 378783,
+      "sha256": "76188486017bcb8594d23ccc6309c655361941b603122d523975d9d44b3dbff8"
+    },
+    {
+      "path": "Assets/Banner.Classic.png",
+      "length": 28325,
+      "sha256": "bcb556d5310a924083869bf79172f2d95a6a3efac6dd4c9dbeebc8c7e46b63f3"
+    },
+    {
+      "path": "Config/config.psd1",
+      "length": 7033,
+      "sha256": "32aeddf00c3b30ff3efbe56c56eccf0d94739d386db84d99f20be7a1f1d48f7e"
+    },
+    {
+      "path": "detection.ps1",
+      "length": 926,
+      "sha256": "28fe0adade2c369f8bb96982680258f7663042730c7e077102adb720a2278c56"
+    },
+    {
+      "path": "Files/Add Setup Files Here.txt",
+      "length": 151,
+      "sha256": "3325f01230dd2a7ee546df6711baa6a51a9354b0ae092a29e0042235f8c8907c"
+    },
+    {
+      "path": "Files/gimp-3.2.4-setup.exe",
+      "length": 188132312,
+      "sha256": "ec31d757dd82831d201ffcf47ffeac4175df739e0c02d5122e89aeeadfb988cc"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.exe",
+      "length": 216152,
+      "sha256": "f36c52bfdb14918b6acc55c5d0cf13e0ab28aaea913d244110c05fdeb1844e5c"
+    },
+    {
+      "path": "Invoke-AppDeployToolkit.ps1",
+      "length": 5313,
+      "sha256": "dc8636345b292c970f1a1fcac437598bc38c1bd64bd95d428453885227a75e66"
+    },
+    {
+      "path": "package.json.txt",
+      "length": 738,
+      "sha256": "e21a977a858a82f5270270523a91693b063cbe392c77f931a3d763e0fe48d192"
+    },
+    {
+      "path": "PSAppDeployToolkit.Extensions/PSAppDeployToolkit.Extensions.psd1",
+      "length": 4322,
+      "sha256": "3f254c1cac618ccb696390b89eb7afc467282b99f53b0e99dbaabdc7e981f984"
+    },
+    {
+      "path": "PSAppDeployToolkit.Extensions/PSAppDeployToolkit.Extensions.psm1",
+      "length": 2670,
+      "sha256": "56e168a99b5f83874de42b98f631ecf96a062830ce2b65368c507f4f2f11a2d3"
+    },
+    {
+      "path": "PSAppDeployToolkit/!README.txt",
+      "length": 591,
+      "sha256": "d7d8f0088e6ed09078c68db4eafa213491f8ea68368d029e9d4ae6483b8c0ece"
+    },
+    {
+      "path": "PSAppDeployToolkit/ADMX/en-US/PSAppDeployToolkit.adml",
+      "length": 15142,
+      "sha256": "85a067a96dc7e26c51cd051fd2f2e5d810c2bf2599819321e59d82ab252d2ec6"
+    },
+    {
+      "path": "PSAppDeployToolkit/ADMX/PSAppDeployToolkit.admx",
+      "length": 25276,
+      "sha256": "07480bea80406b48a290def4cd320bf09bf7fbc4741d3be9f0bea9f2868c9f93"
+    },
+    {
+      "path": "PSAppDeployToolkit/Assets/AppIcon.png",
+      "length": 378783,
+      "sha256": "76188486017bcb8594d23ccc6309c655361941b603122d523975d9d44b3dbff8"
+    },
+    {
+      "path": "PSAppDeployToolkit/Assets/Banner.Classic.png",
+      "length": 28325,
+      "sha256": "bcb556d5310a924083869bf79172f2d95a6a3efac6dd4c9dbeebc8c7e46b63f3"
+    },
+    {
+      "path": "PSAppDeployToolkit/Config/config.psd1",
+      "length": 23938,
+      "sha256": "5bf099a2fbffab082ebef8724832649a46be861227bdf8e84c6a0a3a16940c0a"
+    },
+    {
+      "path": "PSAppDeployToolkit/COPYING.Lesser",
+      "length": 7817,
+      "sha256": "7d3a95e5e06978064ed3f8e2b7c8f845e7fd8a405294727cc708f94cb83b8059"
+    },
+    {
+      "path": "PSAppDeployToolkit/Frontend/v3/AppDeployToolkit/AppDeployToolkitExtensions.ps1",
+      "length": 18298,
+      "sha256": "9f02a514c8bef262701983bcf989f5881b0bff559a07006b51b5cc01ff0b2e27"
+    },
+    {
+      "path": "PSAppDeployToolkit/Frontend/v3/AppDeployToolkit/AppDeployToolkitMain.ps1",
+      "length": 206373,
+      "sha256": "21a213dd9691086158f2cba0925e71cda9ffe207ac8b639f64eabd720ea0156f"
+    },
+    {
+      "path": "PSAppDeployToolkit/Frontend/v3/AppDeployToolkit/COPYING.Lesser",
+      "length": 7817,
+      "sha256": "7d3a95e5e06978064ed3f8e2b7c8f845e7fd8a405294727cc708f94cb83b8059"
+    },
+    {
+      "path": "PSAppDeployToolkit/Frontend/v3/Deploy-Application.exe",
+      "length": 216152,
+      "sha256": "be19a9f9f338e38f74ca482b84271ecd455885099ac2f8ff789a54a7e8afe31d"
+    },
+    {
+      "path": "PSAppDeployToolkit/Frontend/v4/Invoke-AppDeployToolkit.exe",
+      "length": 216152,
+      "sha256": "f36c52bfdb14918b6acc55c5d0cf13e0ab28aaea913d244110c05fdeb1844e5c"
+    },
+    {
+      "path": "PSAppDeployToolkit/Frontend/v4/Invoke-AppDeployToolkit.ps1",
+      "length": 29985,
+      "sha256": "1045d0b68da2c7d579a1a4a8bf14cb7568ce859883227d06965167322c2ab252"
+    },
+    {
+      "path": "PSAppDeployToolkit/Frontend/v4/PSAppDeployToolkit.Extensions/PSAppDeployToolkit.Extensions.psd1",
+      "length": 21227,
+      "sha256": "e91f0435380a5f34b19609dcbf35b0f43d6d38dabcf3399682de5b29a1bcd1e1"
+    },
+    {
+      "path": "PSAppDeployToolkit/Frontend/v4/PSAppDeployToolkit.Extensions/PSAppDeployToolkit.Extensions.psm1",
+      "length": 19575,
+      "sha256": "9c69c5bb5880abb9e57b178985cd4c1ed6891f349b1a06c150a059e0b5fe44ee"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/af-ZA/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "f852398c258df49228ccb2cc5e7accb0a84f6de6ba03a79f2e9eadf2298ae5c6"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/am-ET/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "b2b852d63a4199fef6394d09680475733adb903abb06510db37453b3dfa22040"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ar-SA/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "a8c5a29537690378ca6497dab86192296bab4a5485e759ded939dfe79e4c3ed6"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/as-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "ab3d221563cce4958f7b0fc877b9ce17bf31afeec063a4ea5f9f2e784e561004"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/az-Latn-AZ/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "b5c60417121f5bd1bf0d240c4d98ebcf62f79afe98fffe9c202c1c78629e7871"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/be-BY/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 20568,
+      "sha256": "10d0c48081d5cf406b557524759873268637724d888d7f1ffddf9eb19047c34e"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/bg-BG/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24664,
+      "sha256": "66977c0196be5c6349cea8004f10ea17f3997527cfb24ab80e703d5f39060f68"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/bn-BD/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 20568,
+      "sha256": "7a8d06014b2d22f6998c0ac8fe3e120e3afc44170e37198d2c5eb3788d4de4a4"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/bn-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "0c5979bf39dcb2955899d33f53eee79c5eae0237fdd3b3cb42b4d7e34a81ea6c"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/bs-Latn-BA/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "e3a6a312ac5a6052ebbccf2367f1d4eb8a0a64e23cf1751d6f98d7dd4eb05cf3"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ca-Es-VALENCIA/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19032,
+      "sha256": "d488657326ff7af5c5b6799ab750cdd4d838ca28861cbd7989d4c8d1cda77eec"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ca-ES/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "40be4b8fb17bae7a7634d45f7660b5da742d3beed745cf49e299f2dc5d1da25b"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/cs-CZ/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "342a5bb67a6788b667fb090743a797d731349a76304b9ec796739cf9318ad3a8"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/cs-CZ/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "d9c48d6bfd867037c2537ee2337f8a83af862b15593a1f92ec40e72af89cf876"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/cs/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "cf7c633e02ab509e09f48fa10971d3c697d5a852337cc1ca311ae26091b4694d"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/cy-GB/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19032,
+      "sha256": "2ce07ec8a9288f89ede3bb3c090df172fdfe11b62379530dd8dd7d96b2c07626"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/da-DK/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "849ad27b081a9abf82af067bdecb913666ce958f36ce4330c4a083ec3ff6be93"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/de-DE/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "b3124e3b58aa243d2230a12c02cc9cc7c794ccf0afda9fbcd842482eb96a162f"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/de-DE/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "b2a4888be264bee3989280da1aa96da9c879ad396753d347304389147b1fce8c"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/de/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "aba6dda67ed6fc59126660d82f49ab689077376ae04d82afbf63403ee4886b26"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/el-GR/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24664,
+      "sha256": "e258ca36354a108c60bd6c4cbf818246dd12841fb8038f1e44f30ca2d76052e4"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/en-GB/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "3f95c11e2f53e6cbf1babfcbd42de847d4f58390d316d4ff830525ab4c172464"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/es-ES/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "2294a648e08e08e67279bd9443d289995d7a4d62ff5b9d36d56800ff45f94ab0"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/es-ES/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "f0b84710ee19250c90066dcaef2347b3d6df6fd9d0c9281ef8d19a9452e231cc"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/es-MX/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "00a67b01a4c769a318830c26600cee5e71b0cacd381d321d0607df795723013d"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/es-MX/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "066f29ffe3a66624553ca68ff20bcd00105ca3d5ee2cd8f354cbed5d14bf8d9a"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/es/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "e80a240a410226d6c2717ae2435d9a59e89c2ed4c7f89261b5ce963bfc561934"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/et-EE/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "77061dda9561d183214b8581e794d5f8303038091aa5bb26aee1112d34944f7f"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/eu-ES/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "a6825839c693a2139a8fdf9b093d861d596ca320ebeefea7856ccb13ff9f91c0"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fa-IR/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "bb5b5b99279b8ef569a38d8a093e110662630372c4fcc26f199f639300031f81"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fa-IR/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "9345b07a2eaa74c7e2b65d49fa739897de64bab418348b564affc9a46658c8be"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fa/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "8e44cfe522b3a13eda6a857c07f39ed4a57c619e53293b277beec901c59bcf5f"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fi-FI/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "0a1cf15c01ae0e28acf976cabec456272e8196beebbcbe24c8a28d9bdba1627e"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fil-PH/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "4dd98302beed9cf85a9395da062718b7db6a7e24fdde3c93d27f0b58bb0473ef"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fr-CA/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "f7e3f707be278e91ecd52b54537244d009a95c5e132030e2e904e0c97416875a"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fr-CA/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "e6499f1f54da3d03229060ae536a6c5f9512e9aac307a22a0608a47bcb2a9bed"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fr-FR/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "7d646f8481ad50308f9b2b1e6cafae4352fb26f7801a61f217d7b37ea9185eca"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fr-FR/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "c5a4e88d6501933a66848481a1eac443c4e7946a7b3ce6f5d0becde0661562d3"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/fr/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "43f4a8833440e53d2c11b342f7de159107cf564e99e08bee742dde2c08e2ebfc"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ga-IE/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19032,
+      "sha256": "5a8f0160dd19358bb477d14e6833b6f4e50fe86062a825809c4aeebdc20d328e"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/gd-gb/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "bd7587c4f713abbdf89ce0297cd9968e5b70637492e0525dcc42d8ce360fef7c"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/gl-ES/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "1b8ada9c4718edfb462621e4ea16e122c7b8636a0ca094a7a1d34cdba3edc599"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/gu-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "68b4b419628e0e37b5825c236a7972ee31b7aa0311854c64488c491b95b67a15"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ha-Latn-NG/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19032,
+      "sha256": "45f0f948181b9ef424ce73ef35d968c84bf40424a2b37b01b30e4f12d9152a00"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/he-IL/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "ce603e4efa056007f35b1a1a80c276b3a23c7ec25c546bd5e404f0850a39a9aa"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/hi-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24664,
+      "sha256": "da0a204095bf3bf6737465c9cb7374dc38339c5da2a464067c023bbfeb867b5c"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/hr-HR/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "e859d0d9661ddc36507c80ed560b418298ad9fcd541feb2293b330c72d677fd8"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/hu-HU/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "fd3958d7c5ef888c933040eeb217f7e6f706671778e801a01e9637b5c0b0fa61"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/hy-AM/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "72557f95a7460e9915ab4d9f1438e25ad858418641df4eea580177038a2ed5fc"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/id-ID/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "b173261765da1428f0ff20f39da23fa1c746ebb784d18fbf49c04538aa4e434e"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/iNKORE.UI.WPF.dll",
+      "length": 585304,
+      "sha256": "a922692ca477d4909e72a5d58eb29a266f108ae025c94d036784f082299ad90f"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/iNKORE.UI.WPF.Modern.Controls.dll",
+      "length": 1209432,
+      "sha256": "5d69f94687410bbef5a0abc13cce82e33311e72ef00af77c6d8d2c4f6c28bbf3"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/iNKORE.UI.WPF.Modern.dll",
+      "length": 7411800,
+      "sha256": "2ff80dba5c5fb39a2bc818e88bbba3b79223f66a3c5d10155ef6dda7626c4af6"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/is-IS/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "8ffa551cf37c9d0f531ad4410c18cf4fa82a2a9de4e2544233d33385fb5ace35"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/it-IT/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "418eb0793b58d18860f3438178d2332ed15a76b4b4f978381358a6ef87b00416"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/it-IT/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "02af587b07fc69c576d8ccfeca4e2db5febbc3f83d134e3f192061086137dd1e"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/it/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "260d8c583528d978615981d1db371876c7c062b581bce60ecc96d96fd3e20970"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ja-JP/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "5780cf7f8893344fce30e0f625a24f7f90700073f262321abcba97e034c0b6eb"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ja-JP/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "e38c704dfaa5ebd421839e13a3809facbbb13c42e729ab72e15889e4c10046b2"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ja/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "8278fd16e9fed11d688487aa210191ae449106acb889163f65c5116710c6fef4"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ka-GE/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 25176,
+      "sha256": "761655f6fb656b4fe68f98d681f2b222ade4f0e2e549695a97fd3f1c1076341d"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/kk-KZ/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "54fb2d37f58de4d0d8485b6c9fabfef0ce7f5b46be60bff1ee5a4c29de2ac5b0"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/km-KH/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 25176,
+      "sha256": "122f879a9d94575639d8ecae0bce1e2e174d2e6ff9d18cbe969fa9140e16c41a"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/kn-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24664,
+      "sha256": "70e44709ccb40c08942bf17e2c7a37d750817e351ac052bd822a4129acf4e49e"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ko-KR/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "891334e90dcd5cfc34c9d3ea5f0a7cdbad7a7edcb01cf5b145b4a680228b8d96"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ko-KR/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "44c7d410f843061f01335418227c6acefa6b884e908ed4633598621d108d1bbf"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ko/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "66c6141ef01d95f456d54963ecdfca38f1c7049e370cd296ac2f5586c6cfffe9"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/kok-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "c6f1dd4d5661ee34e40f6730f9411eb34ec53a67e2d822f5b3eb5ca05084e819"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/lb-LU/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19032,
+      "sha256": "0588ac0621978a792cf41c5eec5378c27b2b07e5e4f41a5576278efb3259da60"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/lo-LA/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 25176,
+      "sha256": "32eb1355f3fb4befe8c3a9182e9976a8e4640705f5d2aeeff7b02b9f03f12281"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/lt-LT/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "7e4d40ead5ed226c43bb05dce98e31b392144459aa0f4f159b8da5a7d9dcab4d"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/lv-LV/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "e0993f307dea747d4007c9388e3e9c486d69924fcfc2554358390fe5c65f5304"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/mi-NZ/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19032,
+      "sha256": "81941a15f8017d2633fd9cc503bd4fdc0fc429e77c374f11f6b0ce56aeb18533"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/mk-MK/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24664,
+      "sha256": "66338ab69d2577f594a523de4a3701d3407ee3495a27f108ddf37b88d375e1e1"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ml-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 25176,
+      "sha256": "e8bc4e512f9e36397ad792a66598f9bb25b916efaf8bc2d2540e5a2feab228e9"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/mr-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "aed7f3e7f27666a7aa3ba74b580f9446da502dfb88749aa74b698632e2eefa5e"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ms-MY/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "a18f3ccddb7b105992871b3e5b660837874572e32de0dc6e03d78aed7b394142"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/mt-MT/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19032,
+      "sha256": "5a8e124356dda5eb296a93e9b7ad8b9a3ccd1b210878e10973e82887e9a1a91d"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/nb-NO/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "c846a8a1d6fea31a2af3e3a72f171a60ae9e1ab2b0c7a3f067f57af4311fa7ad"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ne-NP/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 20056,
+      "sha256": "e4fba14c5ea109e790d870de4047c1f735a11d7a666bf19f8602a89d11ff3421"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/Newtonsoft.Json.dll",
+      "length": 721320,
+      "sha256": "f0c07af0e84d4dd4da4bd7823ba4535bc0481b3bf623ed40b659b68147a6bb75"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/nl-NL/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "15eeb673fd38c8092e851246536eb41eaa59aeaac8b1117fb10aa0f059c39e28"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/nn-NO/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "ba75b4d5eda8347f99edb62411dc037fd8e24faf3a3f53689f9b98c46f3dccfb"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/or-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 20056,
+      "sha256": "911da148130babddfb26d49a99804273b4084cfb463b079cceb2e3dfa0bcb0fe"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/pa-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "4f07d564c90f30fade4be419b1b2cafbba1e7a94d8dda12427331b4e9ee3cd76"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/pl-PL/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "d67917583818526d81abc25665dd1dd6707e68f8c60a69ab81c9407b1e3d4f3c"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/pl-PL/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "959e12bf9b546e56d02db694ce311183322899c00395fdda8bd29ffc9f475ee1"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/pl/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "0048dcc965ca187da763febb482074971bc758f353dde36bb3afc8c91a468149"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.ClientServer.Client.exe",
+      "length": 233560,
+      "sha256": "af8b7360941813cacf615d12c450bc0a85d9ba0faa6bb81ec57af3c8dc901028"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.ClientServer.Client.exe.config",
+      "length": 435,
+      "sha256": "cab01fe7aa4e7e7dda406114c2242defa8f30f83c3748f95ac48665908e09f4b"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.ClientServer.Client.Launcher.exe",
+      "length": 206936,
+      "sha256": "c0aed3e51064a087037244cb685be7406afb110fe595533a535549c059dbe964"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.ClientServer.Client.Launcher.exe.config",
+      "length": 435,
+      "sha256": "cab01fe7aa4e7e7dda406114c2242defa8f30f83c3748f95ac48665908e09f4b"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.ClientServer.Client.Launcher.pdb",
+      "length": 22016,
+      "sha256": "573c1cb9908e3fe4c5c6ec72eeaeafffe5e3604239c88d54f4f2ca419845010f"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.ClientServer.Client.pdb",
+      "length": 42496,
+      "sha256": "49787e5bc8bd418ae597c9dcc06d06a7eb25eddf0adfea45aa0bf52d779eb5ca"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.ClientServer.Server.dll",
+      "length": 41560,
+      "sha256": "73912cc1c328b52dea456070f2f565d8f4b7d46396488af85c210f012d1152ed"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.ClientServer.Server.pdb",
+      "length": 52736,
+      "sha256": "79ffbafa6e8896297e20d218b371ccae1e5a794824d03b98de6895a5d473efe9"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.dll",
+      "length": 667224,
+      "sha256": "c2876161261dc254884bb9ebd86f89fc3981f7cf7c7fe33c54c1ceb41b9c1ba0"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.pdb",
+      "length": 2637312,
+      "sha256": "caeb620f449c2dfc3fe4a31d5b3e9bdb87fe63e2f50583419d8d6a1a5b0056a3"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.UserInterface.dll",
+      "length": 177240,
+      "sha256": "c98f2ec721e6214253322f1318982aed949eebbf3396ba258751f9e7c42777bb"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/PSADT.UserInterface.pdb",
+      "length": 321024,
+      "sha256": "fe53367ee57f243d53781e720121c9d9cad4866694a26603e79813645c155452"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/pt-BR/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "a9f07c61f1cb7082ab9151b118b1ac47d271cf366001934232c5b97949d362d3"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/pt-BR/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "90db719361342fa536edf540b7b087046ef4e9d03efcee0d58f23783194113a1"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/pt-PT/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "ca9692c69ab155f7b9052356581ae7cfe990937d8610ba3c5ae731b520baf6c4"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/pt-PT/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "f1f3099d2389fe9cc82c3dfb8d477142aebe7ed1da119be13ea661df9714570e"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/quz-PE/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19032,
+      "sha256": "e0e7305b8a5b2573f8acb5ab13429fbadb27d659da787cd09c01fe7445b33d11"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ro-RO/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "d3ce09c4c4b138540b7a56ddbc20dd33409e08c43648f761c7592feb5177a3d1"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ru-RU/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24664,
+      "sha256": "7cd6b72dcd82ff66390da3217eb5c26f97bcb42d9d44295c61de5a0192c208aa"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ru-RU/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "88383a608539a11101dbd695e34be24d1d15fed44cf5439c0e94c6c5a20bd396"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ru/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "f7197b634b661cb3cabe929f39c644f1a5340960647096120624a179ef5cf4f2"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/sk-SK/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "4a0444e0b24f7a011c742da9c4425880b386e0be7bf6222cdf132ce0b7e6ef34"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/sl-SI/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "97f75fd7338584ca6ba1e6cadd126af628f9774a4d269a6a71b73386b9b5abee"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/sq-AL/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "298befcb670d886372cd6f212b8d063e0fa6e4a39034d4bfd2a4b4f87a2b19ba"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/sr-Cyrl-BA/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "5510d461f007d5f1c08c60aa869673dfed3f3651729019697c6b4bc88013e5e3"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/sr-Cyrl-RS/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "e3a360f871c6be4fd65abb89a4ca75c7239614e135944a774ea766707697c0f0"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/sr-Latn-RS/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "e1907666ac35a8a71ffce65fac377d6654b29f27b14a9095f3b02287ae08a48b"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/sv-SE/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "aec88daf3b8d6ccaf87f987736c187dcadcce7899022f13cb1c17ad78ebad6dd"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/sw-KE/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 20056,
+      "sha256": "487cb4b175303367cc3bc10d54e9bacbb6b53e5182d333f1bddaa3679594fbf6"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/System.Buffers.dll",
+      "length": 23816,
+      "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/System.IO.FileSystem.AccessControl.dll",
+      "length": 28552,
+      "sha256": "e6026501ad4056ff2f1655b0afdfe8923bc6e8fbad67e1e9ef56e3002f49fbb9"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/System.Memory.dll",
+      "length": 145200,
+      "sha256": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/System.Numerics.Vectors.dll",
+      "length": 110344,
+      "sha256": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/System.Runtime.CompilerServices.Unsafe.dll",
+      "length": 19256,
+      "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/System.Security.AccessControl.dll",
+      "length": 35952,
+      "sha256": "ff14c5f628b9a6798d173aefbba0a43d61e66f715108e2576ac0d3dfab9071d0"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/System.Security.Permissions.dll",
+      "length": 32016,
+      "sha256": "e0a204909d7b839079dc52a6c8c9680e5b90ee62c081696bee04e484b7908597"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/System.Security.Principal.Windows.dll",
+      "length": 18312,
+      "sha256": "b4d8e15adc235d0e858e39b5133e5d00a4baa8c94f4f39e3b5e791b0f9c0c806"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ta-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 25176,
+      "sha256": "b7a0bc6d46ec46a3a2c11e3b90a728ebcf1018bc171b2c59ad6c2a8a175ac2af"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/te-IN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 25176,
+      "sha256": "af4ca2691876854183af3e95bfcb97c637f082d798f44587a3f4a8836f43ed7f"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/th-TH/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 25176,
+      "sha256": "4988f179b87858a3fbb46d27444869fd56d8a4fdbb6ab793d745b330ec295f65"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/tr-TR/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "bedf6cf500fd106be574d0e16d45bec534d116a5d8ead0773e125d9785218362"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/tr-TR/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 16984,
+      "sha256": "a503e1e5dd7d46c7279b1fba9f32e34e52b03e5aea1ebf81f19e3ae0d3e79e6b"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/tr/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "79f5922420aa5996b6d74967cf6baef9b2205979f62ddc4ec269cfcdf6e4cebf"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/tt-RU/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "33833141a0d9958733dc1a9ffc3f2330ca86dd009092fec6d1b2928b9b00c318"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ug-CN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "3b7b95891808019110cc1ba1b5b7353445e519c5d5d9082514efc3a0b9abe940"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/uk-UA/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24664,
+      "sha256": "c775f6df9c150ae3c2d5230b42eba4969239d35f1253ee89c2f15ef9ee5c0a3d"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/ur-PK/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 19544,
+      "sha256": "80aabb14cebe75abaf4ea19e0d47579e9da38d3b3e0b80b0a55cc25de5e9eed9"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/uz-Latn-UZ/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23128,
+      "sha256": "7041cf09046cac4ed31ea9b533d7b4966d65a9ed389a8fde695e194975455705"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/vi-VN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 24152,
+      "sha256": "5e24e87c9b92e2ccc62032b519eb3841059c0841ed4f3691186910e6947d1b90"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/zh-CN/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "a9ab1645c3a83f0f37278c41f87bc1baf64bbd7b4f988042da313211e9d82520"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/zh-CN/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 19544,
+      "sha256": "957be1af8d2ac4283706dac2d41c77127191380549a8dc647f3b467add387e0d"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/zh-Hans/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "d7055976e36f4d38163c2289cbc2fe033bb458180ed4299f47cdb09954dcf9bf"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/zh-Hant/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 16984,
+      "sha256": "5337d22a962ff030d3d000a9c868786b05b529b25b3424cd8f4a1924ec16ea98"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/zh-TW/iNKORE.UI.WPF.Modern.Controls.resources.dll",
+      "length": 23640,
+      "sha256": "9610957d036344e5e3310a4d37d429cf2da9ead19144ff8f4e58b31e7d088555"
+    },
+    {
+      "path": "PSAppDeployToolkit/lib/zh-TW/iNKORE.UI.WPF.Modern.resources.dll",
+      "length": 19544,
+      "sha256": "0f9b1b7df2bceb461b5866c4b6e8205c06f03b8154973bb2a7be72ccfd760d6b"
+    },
+    {
+      "path": "PSAppDeployToolkit/PSAppDeployToolkit.cer",
+      "length": 2626,
+      "sha256": "2aa1bd630fad470c1e566407eeae5054a73259b0e6c8d2291c25a1115e21ac11"
+    },
+    {
+      "path": "PSAppDeployToolkit/PSAppDeployToolkit.psd1",
+      "length": 26301,
+      "sha256": "59714d498cd43b65f13e28a23ff2950fce3e6ff4b3f5b6df232a16cc3470398b"
+    },
+    {
+      "path": "PSAppDeployToolkit/PSAppDeployToolkit.psm1",
+      "length": 1289686,
+      "sha256": "72ab3fdda270fbedeefb15a720f1e49d0c43bfc738dd7f4a25a8ff1516a3c254"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/ar/strings.psd1",
+      "length": 27689,
+      "sha256": "7d65ea8287724207db34bcca972d3b07e4c6b9ffda16fa1e64c9c4eb45af52e4"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/bg/strings.psd1",
+      "length": 30115,
+      "sha256": "28b134e8db293852d7ad0bed336cd50e82940deb96c1ffabfda459cbb913d3cb"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/cs/strings.psd1",
+      "length": 25665,
+      "sha256": "132d21c62e0312b048deae5d3f3d0d495e2c890e1cbe18444cfc8f7678b55986"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/da/strings.psd1",
+      "length": 25498,
+      "sha256": "0d686c3041fd27d79cca3cd853fee0bfc5e7134b02402dd4da1b62e5c4c22661"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/de/strings.psd1",
+      "length": 26534,
+      "sha256": "bde1cda7a311b7768e1a3d49a031f2b6b3a620a3b64713f1582178775c5ea54e"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/el/strings.psd1",
+      "length": 30318,
+      "sha256": "a8fb16584b374ceb6c204d28276627321ec08e9d69eaea404d871ae656b0b747"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/es/strings.psd1",
+      "length": 26126,
+      "sha256": "24ad9ca9714196cb19f8da1d6d83a3173862be95609d86cb62aa330a4427c227"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/fi/strings.psd1",
+      "length": 25506,
+      "sha256": "c46d64a2d02622df33b04b722e4872ea94776413acd47008b7f65fff1c627fcc"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/fr/strings.psd1",
+      "length": 26528,
+      "sha256": "1657ba278626700f9d3a69e87f14ff8d07e4393f8351d1c0956d5d294d3acebb"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/he/strings.psd1",
+      "length": 26786,
+      "sha256": "de64fcc004fb7924c9a4334288e53548bdbbc9e75fab96a75a98cf8fe6585ecf"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/hu/strings.psd1",
+      "length": 26204,
+      "sha256": "3b9e69d6f983f3c13e934273c10bbfd39d6b8ff0e4182a41ef414d8190b89eec"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/it/strings.psd1",
+      "length": 26108,
+      "sha256": "70ffe08e9f8c63880e1a102dcdcc56d621962b9988f4b0406038f953df556cb3"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/ja/strings.psd1",
+      "length": 27571,
+      "sha256": "bb84cbab5b4e685902632ebc91881e6710737eda386aaa4a33cd61496d23f135"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/ko/strings.psd1",
+      "length": 25673,
+      "sha256": "4e45c9a05925f08572b10ee323ac3102ac7f60ec4a945915ef6a9fe5c5811ba6"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/lv/strings.psd1",
+      "length": 25926,
+      "sha256": "1d19b4399e40f2b99e81dce618e9480b89993f929854590aac4dadacbcf80a95"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/nb/strings.psd1",
+      "length": 25478,
+      "sha256": "5fb25988c0986ed00f357c2054cc91b663d6b73af154934ba46ea745da6512ee"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/nl/strings.psd1",
+      "length": 25939,
+      "sha256": "1a6761db24ae6b5a47d5089721649e619343307768269bf5873433ea6cb12b87"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/pl/strings.psd1",
+      "length": 26097,
+      "sha256": "7e8fb9830d9b0765be15dda0d5baa72e9ea15883dcdf1c1204f678034710056b"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/pt-BR/strings.psd1",
+      "length": 26120,
+      "sha256": "050018a2e8741a11befa7619e28d54c04e241c705a2393e109cb29d8db5e7fde"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/pt/strings.psd1",
+      "length": 26182,
+      "sha256": "bf2d2925b13e31b0e05f015fbea36811fb1838d53182b0b1454999748300a6f2"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/ru/strings.psd1",
+      "length": 29910,
+      "sha256": "37a1d80a9cc485b73dd353e8a81d75f6c4a6b73da6066023c08db30db4c9b118"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/sk/strings.psd1",
+      "length": 25854,
+      "sha256": "dda0d0cedb0cef53dfcaef18bd80185c0e7257235aaae3887608876868b51d6b"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/strings.psd1",
+      "length": 29304,
+      "sha256": "fe83d3fd471387a28866e12e98049b7fe626e1e8434bc21be9e8f05bfe86a989"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/sv/strings.psd1",
+      "length": 25936,
+      "sha256": "950ae7b8c222059b52c9219ec768ef6d42b40fe0118f9d5abec1fbbe770ba13e"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/tr/strings.psd1",
+      "length": 25989,
+      "sha256": "da3a7807baf74e1cae1a96f94106405354958206f756d06d95bb616b0d2888c0"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/zh-CN/strings.psd1",
+      "length": 24637,
+      "sha256": "0c5fa2e8c04272998cd42fba4156117e7b6629c2679e82c435faf9d264bdc141"
+    },
+    {
+      "path": "PSAppDeployToolkit/Strings/zh-HK/strings.psd1",
+      "length": 24568,
+      "sha256": "80608e8587fd931756d6bb1b3f3583404d58837494ca4afbb12953867b0483cc"
+    },
+    {
+      "path": "Strings/ar/strings.psd1",
+      "length": 10784,
+      "sha256": "7e4a83fa9580703f57ac02b32405e31a4408dd540f16d05066c7a6fdbce5a759"
+    },
+    {
+      "path": "Strings/bg/strings.psd1",
+      "length": 13210,
+      "sha256": "f21b31c39e67acb301562c2436ccd7750c9919a92fa3dcb9c55079911ff06923"
+    },
+    {
+      "path": "Strings/cs/strings.psd1",
+      "length": 8760,
+      "sha256": "fcd3d983a0e4797fef2dc5d21cf570a66ec6337918777d12cce96f38c9b0a495"
+    },
+    {
+      "path": "Strings/da/strings.psd1",
+      "length": 8593,
+      "sha256": "bfe73af8c40c9dc1a3d61f2f725e49eeb22ba5b240f3c16a12de319519751bb2"
+    },
+    {
+      "path": "Strings/de/strings.psd1",
+      "length": 9629,
+      "sha256": "4acbeb5c6328b07dbaa2c56fa4abe17181276476e7f8a57bdb89bfcf3bd6a0cf"
+    },
+    {
+      "path": "Strings/el/strings.psd1",
+      "length": 13413,
+      "sha256": "0f62b5873cec759e4209a94a494ad6542b8c964250fbec35d178086c6051ded4"
+    },
+    {
+      "path": "Strings/es/strings.psd1",
+      "length": 9221,
+      "sha256": "9342b24d6048585f801566b349b590c1f8abf0bb6bce1e504eb28f5a49b31c68"
+    },
+    {
+      "path": "Strings/fi/strings.psd1",
+      "length": 8601,
+      "sha256": "2d8aa9f8e70fa7843c942070e1d679a5fe57b67b66acf0e59d52c4674aec254a"
+    },
+    {
+      "path": "Strings/fr/strings.psd1",
+      "length": 9623,
+      "sha256": "1b4994e2716c785f3406b74da3f063a5205e7fedaf186b282d266dfbfef33033"
+    },
+    {
+      "path": "Strings/he/strings.psd1",
+      "length": 9881,
+      "sha256": "377a5a11658ed6609d9524e829165b94a7af5fbc5c589fd2a713d40fd55a6bdb"
+    },
+    {
+      "path": "Strings/hu/strings.psd1",
+      "length": 9299,
+      "sha256": "a3c799164518e3d815b606215d8802356be572e11284a747b83fc805fbec438f"
+    },
+    {
+      "path": "Strings/it/strings.psd1",
+      "length": 9203,
+      "sha256": "aca694f1edee93b572dbef13857dfa1509602b83ce1ca091c960f1147617a8d4"
+    },
+    {
+      "path": "Strings/ja/strings.psd1",
+      "length": 10666,
+      "sha256": "0f399843b7f0d2e094cf51523aab4686c16c2291f6e2cd3a1469195f0aec6a39"
+    },
+    {
+      "path": "Strings/ko/strings.psd1",
+      "length": 8768,
+      "sha256": "c89f093b8aab04c119cb582ac73a7d7e02291a857107668e70472a3b045ccbe4"
+    },
+    {
+      "path": "Strings/lv/strings.psd1",
+      "length": 9021,
+      "sha256": "f4342d6d3ec183a24400eaebbf4826b26e263800350867ed5a70cf94f8eb1e8b"
+    },
+    {
+      "path": "Strings/nb/strings.psd1",
+      "length": 8573,
+      "sha256": "8f0e545afa23569295fb44e85f4023e455525b61e782229747d8d8571a998afc"
+    },
+    {
+      "path": "Strings/nl/strings.psd1",
+      "length": 9034,
+      "sha256": "9f557e1c88be51d085ab87f9340ff25708b2d7779ea2758700224391c3a0f742"
+    },
+    {
+      "path": "Strings/pl/strings.psd1",
+      "length": 9192,
+      "sha256": "82d2b1041a2e90262a8866deeaa3e217fccd8dd381a4f7d4d9d3cd6a28273144"
+    },
+    {
+      "path": "Strings/pt-BR/strings.psd1",
+      "length": 9215,
+      "sha256": "20914f96f635905ca656b2bc5dee6774831143b08eadc7122ee9b6071a420fe5"
+    },
+    {
+      "path": "Strings/pt/strings.psd1",
+      "length": 9277,
+      "sha256": "a0f6cf16fc83ee4ef1b5f04e30c7bf265917eeb97e0736b9049054e72872bbf0"
+    },
+    {
+      "path": "Strings/ru/strings.psd1",
+      "length": 13005,
+      "sha256": "f5486060fd5ce26ad598d9e3aad3f4293e18a2a7087e775c278e5f195b62e442"
+    },
+    {
+      "path": "Strings/sk/strings.psd1",
+      "length": 8949,
+      "sha256": "0cab3438795e90d974f96c16245cc68bb4ea1e38696aa3ba91b26da9bd12a50b"
+    },
+    {
+      "path": "Strings/strings.psd1",
+      "length": 12399,
+      "sha256": "501934c7be485e7924f94617bc27c2751cd3b85bdab725fca0703d322ba1ab33"
+    },
+    {
+      "path": "Strings/sv/strings.psd1",
+      "length": 9031,
+      "sha256": "17624b45d42d83cbd7599efc8742b8c93007cfee708f58338277b60aecbdf4c5"
+    },
+    {
+      "path": "Strings/tr/strings.psd1",
+      "length": 9084,
+      "sha256": "e4bdcb80f381d2fd957d197a1ef20de2f25d87d96bbcc5a790bcdcf7afe046b6"
+    },
+    {
+      "path": "Strings/zh-CN/strings.psd1",
+      "length": 7732,
+      "sha256": "37f4e960583386e3e5083e4bf397a0ee019b51d0f3d23e21c2de08ca88037ad4"
+    },
+    {
+      "path": "Strings/zh-HK/strings.psd1",
+      "length": 7663,
+      "sha256": "65ac0ff231f8ae298d35b605beac4518e51ee70f30eb8117e130981b66657e3c"
+    },
+    {
+      "path": "SupportFiles/Add Supporting Files Here.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

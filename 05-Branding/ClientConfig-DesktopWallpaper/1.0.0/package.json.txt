@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-DesktopWallpaper",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Deploys and enforces a desktop wallpaper via Windows policy.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Place wallpaper.jpg in SupportFiles before deployment. The default file is a placeholder note."
+}

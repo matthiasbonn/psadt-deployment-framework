@@ -1,0 +1,18 @@
+﻿{
+    "PackageName":  "Audacity",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "3.7.8",
+    "Maintainer":  "Tierheim.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "EXE",
+    "InstallerFile":  "audacity-win-3.7.8-64bit.exe",
+    "SilentArgs":  "/VERYSILENT /NORESTART",
+    "EstimatedSizeMB":  120,
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Audio editor for short clips, voice notes, simple noise cleanup, and social media material.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "https://www.audacityteam.org/download/",
+    "Notes":  "Place installer in Files before building/deploying. Validate silent arguments against the downloaded installer version."
+}

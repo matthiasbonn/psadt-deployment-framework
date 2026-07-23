@@ -1,0 +1,6 @@
+﻿{
+  "TaskName": "Baseline.IT Cleanup",
+  "DailyAt": "03:30",
+  "MaxLogAgeDays": 30,
+  "MaxTempAgeDays": 7
+}

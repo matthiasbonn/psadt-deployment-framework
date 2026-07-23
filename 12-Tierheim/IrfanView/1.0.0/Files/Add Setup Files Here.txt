@@ -1,0 +1,9 @@
+﻿Place this installer here before packaging:
+
+iview475g_x64_setup.exe
+
+Source:
+https://www.irfanview.com/
+
+Silent install:
+/silent /desktop=0 /thumbs=0 /group=1 /allusers=1

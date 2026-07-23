@@ -1,0 +1,24 @@
+﻿{
+    "Role":  "Role-PhotoWorkstation",
+    "Description":  "Role bundle definition for photo and media workstations.",
+    "Dependencies":  [
+                         {
+                             "Package":  "12-Tierheim\\GIMP"
+                         },
+                         {
+                             "Package":  "12-Tierheim\\IrfanView"
+                         },
+                         {
+                             "Package":  "12-Tierheim\\darktable"
+                         },
+                         {
+                             "Package":  "12-Tierheim\\ShareX"
+                         },
+                         {
+                             "Package":  "12-Tierheim\\VLC"
+                         },
+                         {
+                             "Package":  "04-BrowserUX\\BrowserManagedFavorites"
+                         }
+                     ]
+}

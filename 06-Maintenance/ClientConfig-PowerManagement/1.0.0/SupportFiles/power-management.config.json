@@ -1,0 +1,9 @@
+﻿{
+  "ActiveScheme": "SCHEME_BALANCED",
+  "MonitorTimeoutAcMinutes": 20,
+  "MonitorTimeoutDcMinutes": 10,
+  "StandbyTimeoutAcMinutes": 0,
+  "StandbyTimeoutDcMinutes": 30,
+  "HibernateTimeoutAcMinutes": 0,
+  "HibernateTimeoutDcMinutes": 0
+}

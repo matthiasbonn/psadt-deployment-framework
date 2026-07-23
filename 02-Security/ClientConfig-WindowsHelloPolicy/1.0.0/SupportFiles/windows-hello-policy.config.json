@@ -1,0 +1,7 @@
+﻿{
+  "Enabled": true,
+  "RequireSecurityDevice": true,
+  "MinimumPINLength": 6,
+  "MaximumPINLength": 127,
+  "UseBiometrics": true
+}

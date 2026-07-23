@@ -1,0 +1,21 @@
+﻿{
+    "PackageName":  "Role-SharedKiosk",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+                         "04-BrowserUX\\BrowserStartPage",
+                         "04-BrowserUX\\BrowserManagedFavorites",
+                         "04-BrowserUX\\BrowserSecuritySettings",
+                         "02-Security\\ClientConfig-ScreenLock",
+                         "13-Governance\\ClientConfig-PrivacyBaseline"
+                     ],
+    "Description":  "Role bundle definition for shared kiosk-like browser clients.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Role bundle metadata only. Use role-definition.json to map dependencies in the deployment system."
+}

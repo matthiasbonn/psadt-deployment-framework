@@ -1,0 +1,5 @@
+Expected installer:
+
+KeePassXC-2.7.10-Win64.msi
+
+The current local installer has already been copied into this Files directory.

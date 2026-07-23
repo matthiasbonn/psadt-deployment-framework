@@ -1,0 +1,15 @@
+{
+  "PackageName": "ClientConfig-EventLogAndTempCleanup",
+  "PackageVersion": "1.0.0",
+  "SoftwareVersion": "1.0.0",
+  "Maintainer": "Baseline.IT",
+  "BuildDate": "2026-07-22",
+  "InstallerType": "Configuration",
+  "InstallerFile": "",
+  "SilentArgs": "",
+  "Dependencies": [],
+  "Description": "Configures Windows Event Log maximum sizes and cleans temporary folders immediately and by scheduled task.",
+  "DetectionScript": "detection.ps1",
+  "SourceUrl": "",
+  "Notes": "Edit SupportFiles\\eventlog-tempcleanup.config.json to adjust log sizes, cleanup paths, age thresholds, and schedule."
+}

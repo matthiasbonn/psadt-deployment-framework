@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "MozillaFirefoxESR",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "Current",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "MSI",
+    "InstallerFile":  "FirefoxESR-x64-de.msi",
+    "SilentArgs":  "/qn /norestart",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Firefox ESR browser installer package.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "https://www.mozilla.org/firefox/enterprise/",
+    "Notes":  "Place the installer source in Files before packaging. Installer filename is intentionally version-neutral where practical."
+}

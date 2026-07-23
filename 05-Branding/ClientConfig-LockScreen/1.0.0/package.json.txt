@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-LockScreen",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Deploys and enforces a Windows lock screen and logon background image.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Place lockscreen.jpg in SupportFiles before deployment. Lock screen policy support depends on Windows edition."
+}

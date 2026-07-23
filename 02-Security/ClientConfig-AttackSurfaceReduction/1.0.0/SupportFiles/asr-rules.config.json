@@ -1,0 +1,12 @@
+﻿{
+  "Action": "AuditMode",
+  "Rules": [
+    { "Id": "BE9BA2D9-53EA-4CDC-84E5-9B1EEEE46550", "Name": "Block executable content from email and webmail" },
+    { "Id": "D4F940AB-401B-4EFC-AADC-AD5F3C50688A", "Name": "Block Office child processes" },
+    { "Id": "3B576869-A4EC-4529-8536-B80A7769E899", "Name": "Block Office from creating executable content" },
+    { "Id": "75668C1F-73B5-4CF0-BB93-3ECF5CB7CC84", "Name": "Block Office from creating child processes" },
+    { "Id": "D3E037E1-3EB8-44C8-A917-57927947596D", "Name": "Block JavaScript or VBScript from launching downloaded executables" },
+    { "Id": "5BEB7EFE-FD9A-4556-801D-275E5FFC04CC", "Name": "Block obfuscated scripts" },
+    { "Id": "26190899-1602-49E8-8B27-EB1D0A1CE869", "Name": "Block Office communication app child processes" }
+  ]
+}

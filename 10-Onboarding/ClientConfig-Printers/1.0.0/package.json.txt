@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-Printers",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  {
+
+                     },
+    "Description":  "Printer deployment package for TCP/IP printers.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Edit printers.config.json before deployment. Driver names must already be installed or inbox-available."
+}

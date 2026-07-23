@@ -1,0 +1,14 @@
+﻿{
+  "Title": "Client First Run Checklist",
+  "OutputPath": "C:\\ProgramData\\Baseline.IT\\FirstRun\\FirstRunChecklist.html",
+  "CreatePublicDesktopShortcut": true,
+  "Items": [
+    "BitLocker recovery key secured outside the device",
+    "pCloud sign-in completed",
+    "Default browser and favorites verified",
+    "Printer test page printed",
+    "Network drives checked",
+    "Compliance report generated",
+    "Entra readiness report generated"
+  ]
+}

@@ -1,0 +1,8 @@
+﻿{
+  "ActiveHoursStart": 7,
+  "ActiveHoursEnd": 19,
+  "NoAutoRebootWithLoggedOnUsers": true,
+  "AUOptions": 4,
+  "ScheduledInstallDay": 0,
+  "ScheduledInstallTime": 3
+}

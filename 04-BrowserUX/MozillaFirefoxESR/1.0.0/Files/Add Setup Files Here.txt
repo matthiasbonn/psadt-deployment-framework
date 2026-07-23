@@ -1,0 +1,7 @@
+﻿Place installer source here:
+
+FirefoxESR-x64-de.msi
+
+Source:
+https://www.mozilla.org/firefox/enterprise/
+

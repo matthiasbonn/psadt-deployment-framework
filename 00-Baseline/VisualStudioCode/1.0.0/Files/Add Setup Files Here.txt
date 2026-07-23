@@ -1,0 +1,7 @@
+﻿Place installer source here:
+
+VSCodeSetup-x64.exe
+
+Source:
+https://code.visualstudio.com/Download
+

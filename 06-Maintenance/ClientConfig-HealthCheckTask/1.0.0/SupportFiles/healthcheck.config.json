@@ -1,0 +1,5 @@
+﻿{
+  "TaskName": "Baseline.IT Health Check",
+  "DailyAt": "08:00",
+  "OutputPath": "C:\\ProgramData\\Baseline.IT\\HealthCheck\\healthcheck-current.json"
+}

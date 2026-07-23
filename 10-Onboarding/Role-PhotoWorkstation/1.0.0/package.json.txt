@@ -1,0 +1,22 @@
+﻿{
+    "PackageName":  "Role-PhotoWorkstation",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+                         "12-Tierheim\\GIMP",
+                         "12-Tierheim\\IrfanView",
+                         "12-Tierheim\\darktable",
+                         "12-Tierheim\\ShareX",
+                         "12-Tierheim\\VLC",
+                         "04-BrowserUX\\BrowserManagedFavorites"
+                     ],
+    "Description":  "Role bundle definition for photo and media workstations.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Role bundle metadata only. Use role-definition.json to map dependencies in the deployment system."
+}

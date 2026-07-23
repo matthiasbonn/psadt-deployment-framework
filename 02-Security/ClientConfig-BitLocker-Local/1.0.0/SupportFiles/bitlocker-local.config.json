@@ -1,0 +1,9 @@
+﻿{
+  "MountPoint": "C:",
+  "EncryptionMethod": "XtsAes256",
+  "UsedSpaceOnly": true,
+  "SkipHardwareTest": true,
+  "RecoveryExportPath": "C:\\ProgramData\\Baseline.IT\\BitLockerRecovery",
+  "RequireTpm": true,
+  "DoNotEnableIfAlreadyEncrypted": true
+}

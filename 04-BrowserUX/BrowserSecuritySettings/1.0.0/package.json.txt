@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "BrowserSecuritySettings",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Baseline browser privacy and security policies.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Edit files in SupportFiles before deployment to set organization-specific URLs and defaults."
+}

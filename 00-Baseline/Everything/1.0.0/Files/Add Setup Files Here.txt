@@ -1,0 +1,7 @@
+﻿Place installer source here:
+
+Everything-x64-Setup.exe
+
+Source:
+https://www.voidtools.com/downloads/
+

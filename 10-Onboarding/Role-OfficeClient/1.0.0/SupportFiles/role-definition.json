@@ -1,0 +1,30 @@
+﻿{
+    "Role":  "Role-OfficeClient",
+    "Description":  "Role bundle definition for standard office clients.",
+    "Dependencies":  [
+                         {
+                             "Package":  "00-Baseline\\7ZIP"
+                         },
+                         {
+                             "Package":  "00-Baseline\\KeePassXC"
+                         },
+                         {
+                             "Package":  "04-BrowserUX\\BrowserManagedFavorites"
+                         },
+                         {
+                             "Package":  "04-BrowserUX\\BrowserStartPage"
+                         },
+                         {
+                             "Package":  "02-Security\\ClientConfig-DefenderBaseline"
+                         },
+                         {
+                             "Package":  "02-Security\\ClientConfig-FirewallBaseline"
+                         },
+                         {
+                             "Package":  "05-Branding\\ClientConfig-DesktopWallpaper"
+                         },
+                         {
+                             "Package":  "05-Branding\\ClientConfig-LockScreen"
+                         }
+                     ]
+}

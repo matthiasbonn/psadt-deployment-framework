@@ -1,0 +1,7 @@
+﻿{
+  "AuditOnly": true,
+  "AllowedMembers": [
+    "BUILTIN\\Administrators"
+  ],
+  "ReportPath": "C:\\ProgramData\\Baseline.IT\\LocalAdminGroups\\local-admin-report.json"
+}

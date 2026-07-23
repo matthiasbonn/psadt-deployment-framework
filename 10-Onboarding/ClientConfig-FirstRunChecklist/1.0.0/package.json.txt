@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-FirstRunChecklist",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  {
+
+                     },
+    "Description":  "Creates a first-run checklist for local setup and later Entra readiness.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Edit first-run-checklist.config.json to match the local process."
+}

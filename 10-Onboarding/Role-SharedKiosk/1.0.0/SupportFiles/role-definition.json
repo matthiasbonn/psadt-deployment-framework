@@ -1,0 +1,21 @@
+﻿{
+    "Role":  "Role-SharedKiosk",
+    "Description":  "Role bundle definition for shared kiosk-like browser clients.",
+    "Dependencies":  [
+                         {
+                             "Package":  "04-BrowserUX\\BrowserStartPage"
+                         },
+                         {
+                             "Package":  "04-BrowserUX\\BrowserManagedFavorites"
+                         },
+                         {
+                             "Package":  "04-BrowserUX\\BrowserSecuritySettings"
+                         },
+                         {
+                             "Package":  "02-Security\\ClientConfig-ScreenLock"
+                         },
+                         {
+                             "Package":  "13-Governance\\ClientConfig-PrivacyBaseline"
+                         }
+                     ]
+}

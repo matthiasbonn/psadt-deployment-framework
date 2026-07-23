@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-AttackSurfaceReduction",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Microsoft Defender Attack Surface Reduction baseline, defaulting to audit mode.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Default action is AuditMode to reduce rollout risk. Change Action to Enabled after pilot validation."
+}

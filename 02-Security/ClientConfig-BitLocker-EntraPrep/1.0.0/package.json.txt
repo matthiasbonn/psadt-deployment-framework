@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-BitLocker-EntraPrep",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  {
+
+                     },
+    "Description":  "Readiness checks and marker for later Entra ID BitLocker recovery key escrow.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Does not require Entra ID now. Captures dsregcmd status and BitLocker protector metadata."
+}

@@ -1,0 +1,18 @@
+﻿{
+    "PackageName":  "GIMP",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "3.2.4",
+    "Maintainer":  "Tierheim.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "EXE",
+    "InstallerFile":  "gimp-3.2.4-setup.exe",
+    "SilentArgs":  "/VERYSILENT /NORESTART /ALLUSERS",
+    "EstimatedSizeMB":  600,
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Open-source image editor for animal profile photos, retouching, cropping, and web/social media exports.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "https://www.gimp.org/",
+    "Notes":  "Place installer in Files before building/deploying. Validate silent arguments against the downloaded installer version."
+}

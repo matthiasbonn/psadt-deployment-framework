@@ -1,0 +1,9 @@
+﻿{
+  "HomePage": "https://www.office.com/",
+  "StartupPages": [
+    "https://www.office.com/",
+    "https://outlook.office.com/"
+  ],
+  "ShowHomeButton": true,
+  "Locked": true
+}

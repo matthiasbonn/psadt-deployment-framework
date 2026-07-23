@@ -1,0 +1,15 @@
+﻿{
+    "PackageName":  "ClientConfig-PCloud",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  "PCloudDrive",
+    "Description":  "pCloud client support configuration with shortcuts and local guidance files.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Does not store credentials. Use pCloud user sign-in or later Entra-supported workflow."
+}

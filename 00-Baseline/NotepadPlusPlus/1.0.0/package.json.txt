@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "NotepadPlusPlus",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "Current",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "EXE",
+    "InstallerFile":  "npp.x64.Installer.exe",
+    "SilentArgs":  "/S",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Lightweight editor for logs, scripts, configuration files, and quick text work.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "https://notepad-plus-plus.org/downloads/",
+    "Notes":  "Place the installer source in Files before packaging. Installer filename is intentionally version-neutral where practical."
+}

@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-BrowserExtensions",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Configures managed browser extension policies for Edge, Chrome, and Firefox.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Default config contains no forced extensions. Add extension IDs and update URLs before deployment."
+}

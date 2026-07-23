@@ -1,0 +1,9 @@
+﻿{
+  "Profiles": ["Domain", "Private", "Public"],
+  "Enabled": true,
+  "DefaultInboundAction": "Block",
+  "DefaultOutboundAction": "Allow",
+  "NotifyOnListen": true,
+  "AllowInboundRules": true,
+  "AllowLocalFirewallRules": true
+}

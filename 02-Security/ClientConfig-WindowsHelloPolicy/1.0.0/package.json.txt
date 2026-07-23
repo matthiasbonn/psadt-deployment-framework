@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-WindowsHelloPolicy",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  {
+
+                     },
+    "Description":  "Prepares Windows Hello for Business style local policy settings.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Local policy only. Intune can supersede these values later."
+}

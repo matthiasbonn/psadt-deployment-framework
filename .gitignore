@@ -1,0 +1,44 @@
+# Installer binaries and downloaded payloads
+#
+# Keep PSADT scripts, metadata, detection scripts, documentation and placeholders
+# in Git. Keep the real installer payloads on the deployment share.
+
+**/Files/**/*.exe
+**/Files/**/*.msi
+**/Files/**/*.msp
+**/Files/**/*.msu
+**/Files/**/*.appx
+**/Files/**/*.appxbundle
+**/Files/**/*.msix
+**/Files/**/*.msixbundle
+**/Files/**/*.cab
+**/Files/**/*.iso
+**/Files/**/*.zip
+**/Files/**/*.7z
+**/Files/**/*.rar
+
+# Download leftovers
+**/Files/**/*.crdownload
+**/Files/**/*.download
+**/Files/**/*.partial
+**/Files/**/*.tmp
+
+# Runtime output
+**/Framework/AdminWeb/Runtime/*
+!**/Framework/AdminWeb/Runtime/.gitkeep
+**/Framework/Logs/*
+!**/Framework/Logs/.gitkeep
+**/Framework/Reports/*.html
+!**/Framework/Reports/.gitkeep
+**/Framework/State/*.json
+!**/Framework/State/.gitkeep
+
+# Local client overrides may contain machine-specific settings.
+**/Framework/Clients/*.json
+!**/Framework/Clients/.gitkeep
+
+# Backups created by AdminWeb JSON writes
+*.bak
+
+# Root-level generation scripts are local helpers and are not part of the repo.
+/*.ps1

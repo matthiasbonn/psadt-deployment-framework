@@ -1,0 +1,8 @@
+﻿{
+  "Manufacturer": "Organisation",
+  "Model": "Managed Windows Client",
+  "SupportHours": "Mo-Fr 08:00-17:00",
+  "SupportPhone": "+49 000 000000",
+  "SupportUrl": "https://support.example.local/",
+  "CreateDesktopShortcut": true
+}

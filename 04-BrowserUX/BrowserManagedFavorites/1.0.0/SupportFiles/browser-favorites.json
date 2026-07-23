@@ -1,0 +1,10 @@
+﻿{
+  "FavoritesBarName": "Organisation",
+  "Favorites": [
+    { "name": "Microsoft 365", "url": "https://www.office.com/" },
+    { "name": "Outlook Web", "url": "https://outlook.office.com/" },
+    { "name": "OneDrive", "url": "https://onedrive.live.com/" },
+    { "name": "Intranet", "url": "https://intranet.example.local/" },
+    { "name": "Support", "url": "https://support.example.local/" }
+  ]
+}

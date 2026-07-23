@@ -1,0 +1,2 @@
+﻿Replace this placeholder with a real JPG named lockscreen.jpg.
+Recommended size: 1920x1080 or larger. This image is used for lock screen/logon background policy.

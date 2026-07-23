@@ -1,0 +1,56 @@
+{
+  "EventLogs": [
+    {
+      "Name": "Application",
+      "MaximumSizeMB": 128,
+      "Retention": false,
+      "AutoBackup": false
+    },
+    {
+      "Name": "System",
+      "MaximumSizeMB": 128,
+      "Retention": false,
+      "AutoBackup": false
+    },
+    {
+      "Name": "Security",
+      "MaximumSizeMB": 256,
+      "Retention": false,
+      "AutoBackup": false
+    },
+    {
+      "Name": "Microsoft-Windows-PowerShell/Operational",
+      "MaximumSizeMB": 64,
+      "Retention": false,
+      "AutoBackup": false
+    },
+    {
+      "Name": "Windows PowerShell",
+      "MaximumSizeMB": 64,
+      "Retention": false,
+      "AutoBackup": false
+    }
+  ],
+  "TempCleanup": {
+    "RunImmediately": true,
+    "CreateScheduledTask": true,
+    "TaskName": "Baseline.IT EventLog and Temp Cleanup",
+    "DailyAt": "03:15",
+    "MinimumAgeDays": 3,
+    "DeleteEmptyDirectories": true,
+    "Paths": [
+      "C:\\Windows\\Temp",
+      "C:\\ProgramData\\Temp",
+      "%TEMP%"
+    ],
+    "PerUserTempPaths": [
+      "AppData\\Local\\Temp",
+      "AppData\\Local\\Microsoft\\Windows\\INetCache"
+    ],
+    "ExcludePatterns": [
+      "*.lock",
+      "*.etl"
+    ]
+  },
+  "ReportPath": "C:\\ProgramData\\Baseline.IT\\EventLogAndTempCleanup\\last-run.json"
+}

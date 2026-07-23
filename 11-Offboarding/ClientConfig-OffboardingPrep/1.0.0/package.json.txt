@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-OffboardingPrep",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  {
+
+                     },
+    "Description":  "Creates an offboarding checklist and evidence folder for device return or reprovisioning.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Does not delete profiles or data automatically."
+}

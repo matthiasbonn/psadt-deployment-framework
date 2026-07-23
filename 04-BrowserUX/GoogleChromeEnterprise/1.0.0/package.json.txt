@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "GoogleChromeEnterprise",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "Current",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "MSI",
+    "InstallerFile":  "GoogleChromeStandaloneEnterprise64.msi",
+    "SilentArgs":  "/qn /norestart",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Chrome Enterprise browser installer package.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "https://chromeenterprise.google/browser/download/",
+    "Notes":  "Place the installer source in Files before packaging. Installer filename is intentionally version-neutral where practical."
+}

@@ -1,0 +1,21 @@
+﻿{
+    "Role":  "Role-Desktop",
+    "Description":  "Role bundle definition for desktop clients.",
+    "Dependencies":  [
+                         {
+                             "Package":  "02-Security\\ClientConfig-BitLocker-Local"
+                         },
+                         {
+                             "Package":  "06-Maintenance\\ClientConfig-PowerManagement"
+                         },
+                         {
+                             "Package":  "10-Onboarding\\ClientConfig-Printers"
+                         },
+                         {
+                             "Package":  "10-Onboarding\\ClientConfig-NetworkDrives"
+                         },
+                         {
+                             "Package":  "05-Branding\\ClientConfig-SupportInfo"
+                         }
+                     ]
+}

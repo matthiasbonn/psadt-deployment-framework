@@ -1,0 +1,11 @@
+﻿{
+  "Edge": {
+    "ExtensionInstallForcelist": []
+  },
+  "Chrome": {
+    "ExtensionInstallForcelist": []
+  },
+  "Firefox": {
+    "ExtensionSettings": {}
+  }
+}

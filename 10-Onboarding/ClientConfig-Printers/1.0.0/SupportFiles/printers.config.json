@@ -1,0 +1,11 @@
+﻿{
+  "Printers": [
+    {
+      "Name": "Office Printer",
+      "PortName": "IP_192.168.1.50",
+      "PrinterHostAddress": "192.168.1.50",
+      "DriverName": "Microsoft IPP Class Driver",
+      "SetAsDefault": false
+    }
+  ]
+}

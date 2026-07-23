@@ -1,0 +1,14 @@
+{
+  "PackageName": "7zip",
+  "PackageVersion": "1.0.0",
+  "SoftwareVersion": "23.01",
+  "Maintainer": "Tierheim.IT",
+  "BuildDate": "2025-11-02",
+  "InstallerType": "MSI",
+  "InstallerFile": "7z2301-x64.msi",
+  "SilentArgs": "/qn /norestart",
+  "EstimatedSizeMB": 6,
+  "Dependencies": [],
+  "Description": "Open-Source-Dateikompressions-Tool",
+  "DetectionScript": "detection.ps1"
+}

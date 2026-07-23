@@ -1,0 +1,7 @@
+﻿{
+  "TaskName": "Baseline.IT Disk Space Monitor",
+  "DailyAt": "09:00",
+  "WarningFreePercent": 15,
+  "CriticalFreePercent": 8,
+  "OutputPath": "C:\\ProgramData\\Baseline.IT\\DiskSpace\\diskspace-report.json"
+}

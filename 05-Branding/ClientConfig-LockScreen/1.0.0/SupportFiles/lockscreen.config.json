@@ -1,0 +1,6 @@
+﻿{
+  "SourceFile": "lockscreen.jpg",
+  "TargetPath": "C:\\ProgramData\\Baseline.IT\\Branding\\lockscreen.jpg",
+  "EnforceLockScreenImage": true,
+  "DisableConsumerSpotlight": true
+}

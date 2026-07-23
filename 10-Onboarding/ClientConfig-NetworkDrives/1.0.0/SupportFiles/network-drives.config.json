@@ -1,0 +1,6 @@
+﻿{
+  "Drives": [
+    { "Letter": "S", "Path": "\\\\server\\share", "Label": "Share" },
+    { "Letter": "T", "Path": "\\\\server\\team", "Label": "Team" }
+  ]
+}

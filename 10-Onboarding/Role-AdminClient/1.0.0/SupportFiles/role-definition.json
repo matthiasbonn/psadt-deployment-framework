@@ -1,0 +1,24 @@
+﻿{
+    "Role":  "Role-AdminClient",
+    "Description":  "Role bundle definition for admin/support clients.",
+    "Dependencies":  [
+                         {
+                             "Package":  "00-Baseline\\VisualStudioCode"
+                         },
+                         {
+                             "Package":  "00-Baseline\\SysinternalsSuite"
+                         },
+                         {
+                             "Package":  "00-Baseline\\MicrosoftPowerToys"
+                         },
+                         {
+                             "Package":  "00-Baseline\\KeePassXC"
+                         },
+                         {
+                             "Package":  "06-Maintenance\\ClientConfig-LogCollector"
+                         },
+                         {
+                             "Package":  "07-Repair\\ClientConfig-RepairToolkit"
+                         }
+                     ]
+}

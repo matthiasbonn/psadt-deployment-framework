@@ -1,0 +1,18 @@
+﻿{
+    "PackageName":  "IrfanView",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "4.75",
+    "Maintainer":  "Tierheim.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "EXE",
+    "InstallerFile":  "iview475g_x64_setup.exe",
+    "SilentArgs":  "/silent /desktop=0 /thumbs=0 /group=1 /allusers=1",
+    "EstimatedSizeMB":  12,
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Fast image viewer and batch processor for intake folders and animal photo selection.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "https://www.irfanview.com/",
+    "Notes":  "Place installer in Files before building/deploying. Validate silent arguments against the downloaded installer version."
+}

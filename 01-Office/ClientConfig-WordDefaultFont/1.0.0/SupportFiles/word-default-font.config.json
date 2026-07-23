@@ -1,0 +1,9 @@
+﻿{
+  "TaskName": "Baseline.IT Word Default Font",
+  "FontName": "Aptos",
+  "FontSize": 11,
+  "HeadingFontName": "Aptos Display",
+  "ApplyHeadings": true,
+  "RunOncePerUser": true,
+  "MarkerName": "WordDefaultFont-1.0.0"
+}

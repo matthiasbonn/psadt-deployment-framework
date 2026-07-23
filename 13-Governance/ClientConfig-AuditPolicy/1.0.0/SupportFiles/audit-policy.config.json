@@ -1,0 +1,11 @@
+﻿{
+  "Subcategories": [
+    { "Name": "Logon", "Success": true, "Failure": true },
+    { "Name": "Logoff", "Success": true, "Failure": false },
+    { "Name": "Account Lockout", "Success": false, "Failure": true },
+    { "Name": "User Account Management", "Success": true, "Failure": true },
+    { "Name": "Security Group Management", "Success": true, "Failure": true },
+    { "Name": "Process Creation", "Success": true, "Failure": false },
+    { "Name": "Policy Change", "Success": true, "Failure": true }
+  ]
+}

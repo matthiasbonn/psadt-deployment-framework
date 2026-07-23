@@ -1,0 +1,5 @@
+﻿{
+  "Mode": "AuditOnly",
+  "DenyUsbStorage": false,
+  "StorageDevicePoliciesWriteProtect": false
+}

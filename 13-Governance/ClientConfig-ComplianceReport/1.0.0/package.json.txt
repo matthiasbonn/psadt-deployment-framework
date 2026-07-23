@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-ComplianceReport",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+
+                     ],
+    "Description":  "Generates a local compliance snapshot for BitLocker, Defender, Firewall, TPM, Secure Boot, and updates.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Report only; does not change security posture."
+}

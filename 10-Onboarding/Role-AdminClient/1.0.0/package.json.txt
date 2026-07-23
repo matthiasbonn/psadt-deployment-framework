@@ -1,0 +1,22 @@
+﻿{
+    "PackageName":  "Role-AdminClient",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  [
+                         "00-Baseline\\VisualStudioCode",
+                         "00-Baseline\\SysinternalsSuite",
+                         "00-Baseline\\MicrosoftPowerToys",
+                         "00-Baseline\\KeePassXC",
+                         "06-Maintenance\\ClientConfig-LogCollector",
+                         "07-Repair\\ClientConfig-RepairToolkit"
+                     ],
+    "Description":  "Role bundle definition for admin/support clients.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Role bundle metadata only. Use role-definition.json to map dependencies in the deployment system."
+}

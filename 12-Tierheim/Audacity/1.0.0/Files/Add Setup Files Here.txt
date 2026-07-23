@@ -1,0 +1,9 @@
+﻿Place this installer here before packaging:
+
+audacity-win-3.7.8-64bit.exe
+
+Source:
+https://www.audacityteam.org/download/
+
+Silent install:
+/VERYSILENT /NORESTART

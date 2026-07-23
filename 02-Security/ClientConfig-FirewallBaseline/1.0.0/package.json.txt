@@ -1,0 +1,17 @@
+﻿{
+    "PackageName":  "ClientConfig-FirewallBaseline",
+    "PackageVersion":  "1.0.0",
+    "SoftwareVersion":  "1.0.0",
+    "Maintainer":  "Baseline.IT",
+    "BuildDate":  "2026-07-22",
+    "InstallerType":  "Configuration",
+    "InstallerFile":  "",
+    "SilentArgs":  "",
+    "Dependencies":  {
+
+                     },
+    "Description":  "Windows Firewall baseline for Domain, Private, and Public profiles.",
+    "DetectionScript":  "detection.ps1",
+    "SourceUrl":  "",
+    "Notes":  "Keeps firewall enabled on all profiles."
+}

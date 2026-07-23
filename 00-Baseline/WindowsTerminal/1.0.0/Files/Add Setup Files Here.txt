@@ -1,0 +1,7 @@
+﻿Place installer source here:
+
+Microsoft.WindowsTerminal.msixbundle
+
+Source:
+https://github.com/microsoft/terminal/releases
+
