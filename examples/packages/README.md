@@ -10,7 +10,7 @@ Set-SWDistShare -Path \\FS01\SWDist$
 New-SWDistPackage -Id 7zip -Version 24.09 -Name '7-Zip' -Publisher 'Igor Pavlov' -CatalogCategory Werkzeuge
 
 # 2. Beispiel-package.json übernehmen, MSI nach Source\Files\ kopieren,
-#    Install-/Uninstall-Teil anpassen (siehe Install-ADTDeployment.snippet.ps1)
+#    Install-/Uninstall-Teil anpassen (Vorlage: packages\7zip\25.01\Source\Invoke-AppDeployToolkit.ps1)
 Copy-Item .\examples\packages\7zip\24.09\package.json \\FS01\SWDist$\Admin\Staging\7zip\24.09\ -Force
 
 # 3. In einer Test-VM direkt prüfen

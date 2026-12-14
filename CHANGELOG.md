@@ -1,5 +1,19 @@
 # Changelog
 
+## Unveröffentlicht
+
+**Neu**
+- **Einstellungen ohne JSON-Handarbeit** (`src/SWDist.Admin/Settings.ps1`): Bisher ließen sich Kategorien, Wartungsfenster und Ringe nur durch Bearbeiten der JSON-Dateien auf dem Share und ein anschließendes `Update-SWDistSignature` ändern.
+  - Kategorien: `Get-SWDistCategory` (Regel in Klartext, Anzahl Clients und Zuweisungen), `Add-SWDistCategory` (alle Regeltypen, Id ohne Leerzeichen und Umlaute), `Set-SWDistCategory` (Regel ändern; `-NewId` benennt um und stellt Zuweisungen, Client-Register und `clients.json` `defaults` mit um, in einer Reihenfolge, in der kein Agent eine verwendete Kategorie vermisst), `Remove-SWDistCategory` (verweigert verwendete Kategorien und nennt die Verwendung).
+  - Wartungsfenster: `Get-SWDistMaintenanceWindow` (nummeriert, deutsch beschrieben; `-At` prüft einen Zeitpunkt mit der Agent-Logik), `Add-SWDistMaintenanceWindow` (Tage deutsch/englisch, `Werktage`, `Wochenende`, `Täglich`; Uhrzeit nur `HH:mm`, weil der Agent als Text vergleicht), `Remove-SWDistMaintenanceWindow -Number` (das letzte Fenster nur mit `-AllowNoWindow`, denn ohne Fenster installiert der Agent jederzeit).
+  - Ringe: `Get-SWDistRing`, `Set-SWDistRing` (`-Name`, `-DelayDays`, `-ManualOnly`, `-Default`; `-Default` setzt auch `clients.json` `defaults.ring`, das beim Agent Vorrang hat).
+  - Alles über `Save-SWDistConfigFile`: Sicherung in `Admin\History`, atomar, signiert. 16 neue Tests (`tests/Settings.Tests.ps1`).
+- **Handbuch für Ehrenamtliche** (`docs/handbuch/`): Doku für kleine NGOs ohne PSADT-Vorwissen. Grundbegriffe mit Alltagsvergleichen, Ersteinrichtung als Checkliste mit Erfolgskontrolle je Schritt, Rezepte für Alltagsaufgaben (Update verteilen, Notbremse, Software entfernen, Kategorien anpassen), Fehlerhilfe, Betriebsblatt-Vorlage für Übergaben, Ein-Seiten-Anleitung zum Software-Katalog für Mitarbeitende. README und `docs/README.md` verweisen darauf.
+
+**Behoben**
+- `packages/7zip/25.01`: `origin.installerFile` nannte `7z2301-x64.msi`, das Skript installiert `7z2501-x64.msi`. `Test-SWDistPackageReadiness` hätte den richtigen Installer als fehlend gemeldet, `New-SWDistPackageVersion` ihn unter falschem Namen abgelegt. Neuer Konsistenztest für alle Pakete.
+- `examples/packages/README.md` verwies auf eine nicht vorhandene Datei `Install-ADTDeployment.snippet.ps1`.
+
 ## 0.5.1 (14.12.2026)
 
 Deinstallation abgesichert.

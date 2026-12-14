@@ -48,6 +48,13 @@ Describe 'Paket <Name>' -ForEach $Packages {
         $text = [System.IO.File]::ReadAllText((Join-Path $Path 'Source/Invoke-AppDeployToolkit.ps1'))
         if ($text -match "AppVersion\s*=\s*'Current'") { $CurrentTemplates | Should -Contain $Pkg.id }
     }
+    It 'origin.installerFile ist der Installer, den das PSADT-Skript aufruft' {
+        # Test-SWDistPackageReadiness und New-SWDistPackageVersion legen den Installer unter diesem Namen ab.
+        $name = [string]$Pkg.origin.installerFile
+        if (-not $name) { return }
+        $text = [System.IO.File]::ReadAllText((Join-Path $Path 'Source/Invoke-AppDeployToolkit.ps1'))
+        $text.Contains($name) | Should -BeTrue -Because "Source/Files/$name muss zum Skript passen"
+    }
     It 'PSADT-Skript und detect.ps1 sind fehlerfrei parsebar' {
         foreach ($f in @('Source/Invoke-AppDeployToolkit.ps1', 'detect.ps1', 'detect-uninstall.ps1')) {
             $file = Join-Path $Path $f

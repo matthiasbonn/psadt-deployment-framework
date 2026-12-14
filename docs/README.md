@@ -1,7 +1,10 @@
 # Doku-Übersicht
 
+**Einstieg ohne PSADT-Vorwissen:** das [Handbuch](handbuch/README.md) für ehrenamtliche IT-Betreuung (Grundbegriffe, Ersteinrichtung, Alltagsaufgaben, Fehlerhilfe, Betriebsblatt, Anleitung für Mitarbeitende). Die Dateien unten sind die technische Dokumentation.
+
 | Datei | Wofür |
 | --- | --- |
+| [handbuch/](handbuch/README.md) | Handbuch für Einsteiger und Ehrenamtliche: verständlich, Schritt für Schritt, mit Rezepten und Vorlagen |
 | [01-Architekturkonzept.md](01-Architekturkonzept.md) | Zielbild, Share-Struktur, Paketformat, Agent, Ringe/Kategorien, Self-Service, Sicherheit, Roadmap. Schnappschuss; das lebende Dokument ist das [Claude Doc](https://claude.ai/artifact/97ux5nnTaqQNpdjK1Aqedc) |
 | [02-Entscheidungen.md](02-Entscheidungen.md) | getroffene und offene Entscheidungen, Abweichungen des PoC vom Konzept, Risiken |
 | [03-PoC-Testplan.md](03-PoC-Testplan.md) | Testfälle für echte Windows-Hardware, mit Erwartung und Abbruchkriterium |
@@ -13,4 +16,6 @@
 | [../CHANGELOG.md](../CHANGELOG.md) | Änderungen je Version |
 | [../examples/packages/README.md](../examples/packages/README.md) | Paket bauen und veröffentlichen am Beispiel 7-Zip |
 
-Leseweg für Neueinsteiger: README im Hauptordner (Schnellstart) → Konzept, Abschnitt "Architekturüberblick" → VM-Testanleitung → Testplan.
+Leseweg für Ehrenamtliche und Einsteiger: [Handbuch](handbuch/README.md) → Grundbegriffe → Ersteinrichtung.
+
+Leseweg für Technik-Interessierte: README im Hauptordner (Schnellstart) → Konzept, Abschnitt "Architekturüberblick" → VM-Testanleitung → Testplan.

@@ -53,6 +53,13 @@ Hier steht alles, was beim Bau des PoC bewusst anders entschieden wurde als im [
 | Uninstall-Detection (Matthias, 14.12.2026, 0.5.1) | Jedes Paket hat eine versionsfreie `uninstallDetection` (Uninstall-Eintrag per Regex, Marker-Schlüssel, Datei oder eigenes Skript `detect-uninstall.ps1`). Sie gilt für Uninstall-Zuweisungen und die Erfolgskontrolle danach | die Install-Detection prüft eine Mindestversion: ältere Versionen wären bei einer Deinstallation unsichtbar geblieben |
 | PSADT 4.1.8 | Bootstrap auf 4.1.8 (unveränderte Release-Vorlage), alle Pakete umgestellt. 4.2 erst nach Test in Ring 0 | aktuelle stabile Version; 4.1.7-Scaffold war ebenfalls unverändert, es gingen keine Anpassungen verloren |
 
+## Entscheidungen nach 0.5.1 (14.12.2026)
+
+| Thema | Entscheidung | Grund |
+| --- | --- | --- |
+| Zielgruppe der Doku (Matthias) | zusätzlich Ehrenamtliche in kleinen NGOs ohne PSADT-Wissen: Handbuch unter `docs/handbuch/`, technische Doku bleibt | die Leute, die SWDist betreiben sollen, sind selten PSADT-Profis |
+| Einstellungen per Befehl (Matthias) | Kategorien, Wartungsfenster und Ringe über Admin-Cmdlets statt JSON von Hand; Kategorie-Ids ohne Leerzeichen und Umlaute | JSON-Handarbeit plus Neu-Signieren war die größte Stolperfalle; Umlaute in Ids machen unter PS 5.1 und in Dateinamen leicht Ärger |
+
 ## Offene Entscheidungen
 
 - **Entra + Intune Mischbetrieb:** weiterhin offen (siehe Konzept).
