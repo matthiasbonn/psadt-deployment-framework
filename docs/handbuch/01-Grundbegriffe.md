@@ -35,7 +35,7 @@ Eine **Kategorie** ist eine Gruppe von PCs. Software weisen Sie immer einer Kate
 - **Automatische Kategorien:** Der PC gehört dazu, weil eine Eigenschaft passt. Beispiele aus der Vorlage: `Alle` (jeder PC), `Notebooks` (alle Laptops), `Kiosk` (PC-Name beginnt mit `KIOSK-`), `Win11`.
 - **Manuelle Kategorien:** Sie ordnen den PC von Hand zu. Beispiele aus der Vorlage: `Admin`, `Buchhaltung`, `Marketing`.
 
-Ein PC kann in mehreren Kategorien sein. Die Vorlage passt nicht zu jedem Verein. Für ein Tierheim wären zum Beispiel `Büro`, `Tierpflege`, `Empfang` und `Vorstand` sinnvoll. Wie Sie Kategorien ändern, steht unter [Alltagsaufgaben](03-Alltagsaufgaben.md#kategorien-anpassen).
+Ein PC kann in mehreren Kategorien sein. Die Vorlage passt nicht zu jedem Verein. Für ein Tierheim wären zum Beispiel `Büro`, `Tierpflege`, `Empfang` und `Vorstand` sinnvoll. Wie Sie Kategorien anlegen, umbenennen und löschen, steht unter [Alltagsaufgaben](03-Alltagsaufgaben.md#kategorien-anpassen).
 
 ## Ring
 
@@ -82,7 +82,7 @@ Für Sie bedeutet das im Alltag: **nichts**. Die Admin-Befehle unterschreiben au
 
 - Das Zertifikat liegt auf Ihrem Admin-PC und als Sicherung (`.pfx`-Datei) auf einem USB-Stick im Tresor.
 - Geht das Zertifikat verloren, müssen Sie auf **jedem** PC den Agent neu einrichten. Sichern Sie es also.
-- Ändern Sie Dateien im `Repository\` nie von Hand im Explorer. Falls doch nötig, danach `Update-SWDistSignature` ausführen (siehe [Alltagsaufgaben](03-Alltagsaufgaben.md#kategorien-anpassen)).
+- Ändern Sie Dateien im `Repository\` nie von Hand im Explorer. Für Kategorien, Wartungsfenster und Ringe gibt es eigene Befehle (siehe [Alltagsaufgaben](03-Alltagsaufgaben.md#kategorien-anpassen)), die automatisch unterschreiben.
 
 ## PowerShell in fünf Minuten
 

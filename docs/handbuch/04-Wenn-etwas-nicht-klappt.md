@@ -70,7 +70,7 @@ Auf dem **Admin-PC**:
 | Meldung | Bedeutung | Lösung |
 | --- | --- | --- |
 | Admin-Befehl: „Kein Signaturzertifikat“ | Auf diesem Admin-PC fehlt das Zertifikat | PFX importieren, siehe [Zweiten Admin-PC einrichten](03-Alltagsaufgaben.md#zweiten-admin-pc-einrichten) |
-| Agent-Log `Component Signing`: Config ungültig | Jemand hat eine Datei auf dem Freigabe-Ordner von Hand geändert und nicht neu unterschrieben | Wenn **Sie** das waren: `Update-SWDistSignature`. Wenn **nicht**: Nichts unterschreiben, erst klären, wer die Datei geändert hat. Das kann ein Angriff sein |
+| Agent-Log `Component Signing`: Config ungültig | Jemand hat eine Datei auf dem Freigabe-Ordner von Hand geändert, statt die Admin-Befehle zu nutzen | Wenn **Sie** das waren und die Änderung stimmt: `Update-SWDistSignature`. Wenn **nicht**: Nichts unterschreiben, erst klären, wer die Datei geändert hat. Das kann ein Angriff sein |
 | Paket „Signatur fehlt oder falsch“, Status Failed | wie oben, nur für ein Paket | Paket mit neuer Revision neu veröffentlichen |
 
 `Test-SWDistRepositorySignature | Where-Object { -not $_.Valid }` zeigt alle Dateien mit Problemen.

@@ -34,7 +34,7 @@ Stand: **PoC 0.5.1** (14.12.2026), PowerShell 5.1, PSADT 4.1.8. Dieses Repositor
 | `src/SWDist.Agent/` | Agent-Modul. `Private/Targeting.ps1` und `Private/Planning.ps1` sind reine Logik (testbar), `Private/Platform.ps1` die Windows-Teile, `Public/Invoke-SWDistAgent.ps1` der Ablauf eines Laufs |
 | `src/Start-SWDistAgent.ps1` | Einstieg für den geplanten Task, `-PlanOnly` für Trockenläufe |
 | `src/SelfService/SWDist.Catalog.ps1` | Software-Katalog (WPF, Benutzerkontext) |
-| `src/SWDist.Admin/` | Admin-Modul: Pakete, Bootstrap, Zuweisungen, Client-Register, Vorschau, Reporting (inkl. HTML); `Tierheim.ps1` = Übernahme aus dem Tierheim-Framework |
+| `src/SWDist.Admin/` | Admin-Modul: Pakete, Bootstrap, Zuweisungen, Client-Register, Einstellungen (`Settings.ps1`: Kategorien, Wartungsfenster, Ringe), Vorschau, Reporting (inkl. HTML); `Tierheim.ps1` = Übernahme aus dem Tierheim-Framework |
 | `packages/<id>/<version>/` | Paketbestand (70 Pakete): `package.json`, `detect.ps1`, `Source\` mit PSADT-Skript und SupportFiles. Installer nicht im Git |
 | `bootstrap/psadt-4.1.8/` | Zentraler PSADT-Bootstrap (unveränderte PSADT-4.1.8-Vorlage: Toolkit, Assets, Config, Strings), einmal für alle Pakete |
 | `migration/tierheim/` | Alter `catalog.json` und Client-Beispiel, nur für die einmalige Übernahme |
@@ -88,6 +88,7 @@ Trockenlauf auf einem Client: `powershell -ExecutionPolicy Bypass -File C:\Progr
 - **Automatischer Neustart:** wenn eine SWDist-Installation einen Neustart verlangt (3010), plant der Agent `shutdown /r` mit Vorwarnung, standardmäßig nur im Wartungsfenster (`framework.json` → `reboot`, je Client `Set-SWDistClient -AutomaticReboot On|Off|Default`).
 - **Signierung:** Config, Katalog und `package.json` werden beim Schreiben signiert. Der Agent prüft gegen lokal hinterlegte Thumbprints (Off/Audit/Enforce) und lehnt ältere Stände ab ([Details](docs/07-Signierung.md)).
 - **Pins und Blocklisten je Client**, **Preflight** (Akku, ausstehender Neustart).
+- **Einstellungen per Befehl:** Kategorien (`Get-/Add-/Set-/Remove-SWDistCategory`, Umbenennen stellt Zuweisungen und Clients mit um), Wartungsfenster (`Get-/Add-/Remove-SWDistMaintenanceWindow`, deutsche Tagesnamen) und Ringe (`Get-/Set-SWDistRing`). Kein JSON von Hand, jede Änderung wird gesichert und signiert.
 - **Reporting:** `Inbox\status\<ClientId>.json`, Logs (nur nach Aktionen oder Fehlern), Selbstanmeldung. Admin-Cmdlets für Status, Compliance je Ring, Stale Clients, HTML-Bericht (`New-SWDistStatusReport`).
 - **Offline:** letzte gültige Config aus dem Cache, kaputte Config auf dem Share legt keinen Client lahm.
 

@@ -2,7 +2,7 @@
 <#
     SWDist.Admin - Verwaltung von Repository, Paketen, Zuweisungen, Client-Register und Reporting.
     Nutzt die reine Logik aus SWDist.Agent (Targeting/Planung), damit Vorschau und Agent identisch rechnen.
-    Kein Admin bearbeitet JSON auf dem Share von Hand: alle Schreibzugriffe sind atomar und versioniert.
+    Kein Admin bearbeitet JSON auf dem Share von Hand (Kategorien, Wartungsfenster, Ringe: Settings.ps1): alle Schreibzugriffe sind atomar und versioniert.
 #>
 
 $agentPrivate = Join-Path (Split-Path $PSScriptRoot -Parent) 'SWDist.Agent\Private'
@@ -10,6 +10,7 @@ foreach ($f in @('Common.ps1', 'Targeting.ps1', 'Planning.ps1', 'Signing.ps1')) 
 . (Join-Path $PSScriptRoot 'Tierheim.ps1')
 . (Join-Path $PSScriptRoot 'Signing.ps1')
 . (Join-Path $PSScriptRoot 'PackageVersion.ps1')
+. (Join-Path $PSScriptRoot 'Settings.ps1')
 
 $script:SWDistShare = $null
 
@@ -891,5 +892,6 @@ Export-ModuleMember -Function @(
     'Get-SWDistTargetPreview', 'Get-SWDistClientStatus', 'Get-SWDistStaleClients', 'Get-SWDistPackageCompliance',
     'ConvertFrom-SWDistTierheimPackage', 'ConvertFrom-SWDistTierheimRepository', 'Import-SWDistTierheimCatalog', 'Get-SWDistTierheimClientMapping', 'Publish-SWDistBootstrap', 'Get-SWDistBootstrap', 'New-SWDistStatusReport',
     'New-SWDistSigningCertificate', 'Set-SWDistSigningCertificate', 'Enable-SWDistSigning', 'Update-SWDistSignature', 'Test-SWDistRepositorySignature',
-    'New-SWDistPackageVersion', 'Get-SWDistInstallerVersion', 'Test-SWDistPackageReadiness'
+    'New-SWDistPackageVersion', 'Get-SWDistInstallerVersion', 'Test-SWDistPackageReadiness',
+    'Get-SWDistCategory', 'Add-SWDistCategory', 'Set-SWDistCategory', 'Remove-SWDistCategory', 'Get-SWDistMaintenanceWindow', 'Add-SWDistMaintenanceWindow', 'Remove-SWDistMaintenanceWindow', 'Get-SWDistRing', 'Set-SWDistRing'
 )

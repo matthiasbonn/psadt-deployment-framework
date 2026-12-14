@@ -17,6 +17,7 @@ Jedes Rezept steht für sich. Alle Befehle laufen auf dem **Admin-PC** in PowerS
 - [Nachsehen, wie es den PCs geht](#nachsehen-wie-es-den-pcs-geht)
 - [Kategorien anpassen](#kategorien-anpassen)
 - [Wartungsfenster ändern](#wartungsfenster-ändern)
+- [Ringe anpassen](#ringe-anpassen)
 - [PC neu aufgesetzt oder ausgemustert](#pc-neu-aufgesetzt-oder-ausgemustert)
 - [Zweiten Admin-PC einrichten](#zweiten-admin-pc-einrichten)
 - [Ganz neue Software aufnehmen](#ganz-neue-software-aufnehmen)
@@ -48,17 +49,17 @@ Set-SWDistShare -Path \\FS01\SWDist$
 2. Auf dem Admin-PC einordnen:
    ```powershell
    Get-SWDistPendingClient | Format-Table Hostname, Model, RegisteredAt
-   Get-SWDistPendingClient | Where-Object Hostname -eq 'PC-BUERO1' | Approve-SWDistClient -Ring 2 -Category Alle, Buchhaltung
+   Get-SWDistPendingClient | Where-Object Hostname -eq 'PC-BUERO1' | Approve-SWDistClient -Ring 2 -Category Alle, Buero
    ```
 
-Bis Sie den PC einordnen, bekommt er schon alles, was für **alle** PCs gilt (Ring 2). Die Software Ihrer manuellen Kategorien (z. B. `Buchhaltung`) kommt erst nach dem Einordnen.
+Bis Sie den PC einordnen, bekommt er schon alles, was für **alle** PCs gilt (Ring 2). Die Software Ihrer manuellen Kategorien (z. B. `Buero`) kommt erst nach dem Einordnen.
 
 ## PC in einen anderen Ring oder eine andere Kategorie verschieben
 
 ```powershell
 Set-SWDistClient -Hostname PC-BUERO1 -Ring 1                          # in den Pilot-Ring
-Set-SWDistClient -Hostname PC-BUERO1 -AddCategory Marketing           # zusätzliche Kategorie
-Set-SWDistClient -Hostname PC-BUERO1 -RemoveCategory Buchhaltung      # Kategorie entfernen
+Set-SWDistClient -Hostname PC-BUERO1 -AddCategory Empfang             # zusätzliche Kategorie
+Set-SWDistClient -Hostname PC-BUERO1 -RemoveCategory Tierpflege       # Kategorie entfernen
 Get-SWDistClient -Hostname PC-BUERO1                                  # nachsehen
 ```
 
@@ -204,54 +205,67 @@ So lesen Sie die Spalten:
 
 ## Kategorien anpassen
 
-Für Kategorien und Wartungsfenster gibt es (noch) keinen eigenen Befehl. Sie bearbeiten eine Datei auf dem Freigabe-Ordner und unterschreiben danach neu.
+Die Vorlage bringt Beispiel-Kategorien mit (`Admin`, `Buchhaltung`, `Marketing`, `Kiosk` …). Passen Sie sie einmal an Ihren Verein an. Alle Befehle sichern die alte Fassung in `Admin\History` und unterschreiben automatisch.
 
-1. **Sicherung anlegen:**
-   ```powershell
-   Copy-Item \\FS01\SWDist$\Repository\Config\categories.json $HOME\Desktop\categories-sicherung.json
-   ```
-2. **Datei bearbeiten** mit einem Editor, der UTF-8 kann (Notepad++, VS Code oder der Windows-Editor): `\\FS01\SWDist$\Repository\Config\categories.json`. Ein Beispiel für ein Tierheim:
-   ```json
-   {
-     "schemaVersion": 1,
-     "categories": [
-       { "id": "Alle",       "rule": { "type": "All" } },
-       { "id": "Buero",      "rule": { "type": "Register" } },
-       { "id": "Tierpflege", "rule": { "type": "Register" } },
-       { "id": "Empfang",    "rule": { "type": "Register" } },
-       { "id": "Vorstand",   "rule": { "type": "Register" } },
-       { "id": "Notebooks",  "rule": { "type": "Chassis", "value": "Laptop" } }
-     ]
-   }
-   ```
-   `Register` heißt: Sie ordnen PCs von Hand zu. `Chassis` = automatisch nach Bauform, `Hostname` = automatisch nach PC-Name (z. B. `"value": "KIOSK-*"`). Bei den Namen am besten auf Umlaute und Leerzeichen verzichten.
-3. **Prüfen**, ob die Datei noch gültig ist. Rote Schrift heißt: Komma oder Klammer fehlt. Dann die Sicherung zurückkopieren und es noch einmal versuchen.
-   ```powershell
-   Get-Content \\FS01\SWDist$\Repository\Config\categories.json -Raw -Encoding UTF8 | ConvertFrom-Json
-   ```
-4. **Neu unterschreiben.** Ohne diesen Schritt ignorieren die PCs die Änderung und arbeiten mit dem alten Stand weiter:
-   ```powershell
-   Update-SWDistSignature
-   Test-SWDistRepositorySignature | Where-Object { -not $_.Valid }    # keine Ausgabe = gut
-   ```
+```powershell
+# Was gibt es, und wo wird es verwendet?
+Get-SWDistCategory | Format-Table Id, Description, Clients, Assignments
 
-Löschen Sie keine Kategorie, die noch in Zuweisungen oder bei PCs eingetragen ist (`Get-SWDistAssignment`, `Get-SWDistClient`). Die Kategorie `Alle` immer behalten: Neue PCs bekommen sie automatisch, bis Sie sie einordnen.
+# Neue Kategorie, PCs ordnen Sie von Hand zu (Approve-/Set-SWDistClient)
+Add-SWDistCategory -Id Tierpflege
+Add-SWDistCategory -Id Empfang
+
+# Umbenennen: Zuweisungen und PCs werden automatisch mit umgestellt
+Set-SWDistCategory -Id Buchhaltung -NewId Buero
+
+# Nicht benötigte Kategorie löschen
+Remove-SWDistCategory -Id Marketing
+```
+
+Die Namen schreiben Sie ohne Leerzeichen und Umlaute (`Buero` statt `Büro`). `Remove-SWDistCategory` weigert sich, solange noch eine Zuweisung oder ein PC die Kategorie verwendet, und sagt Ihnen, welche. Die Kategorie `Alle` immer behalten: Neue PCs bekommen sie automatisch, bis Sie sie einordnen.
+
+**Automatische Kategorien.** Statt PCs von Hand zuzuordnen, kann eine Regel entscheiden:
+
+| Beispiel | Bedeutung |
+| --- | --- |
+| `Add-SWDistCategory -Id Kiosk -Type Hostname -Value 'KIOSK-*'` | alle PCs, deren Name mit `KIOSK-` beginnt (mehrere Muster: `-Value 'KIOSK-*', 'INFO-*'`) |
+| `Add-SWDistCategory -Id Notebooks -Type Chassis -Value Laptop` | alle Notebooks |
+| `Add-SWDistCategory -Id Lenovo -Type Hardware -Property Manufacturer -Value 'LENOVO*'` | nach Hersteller oder Modell |
+| `Add-SWDistCategory -Id Win10 -Type OS -MaxBuild 19045` | alle PCs mit Windows 10 |
+| `Add-SWDistCategory -Id Werkstatt -Type Tag -Value Werkstatt` | PCs, die bei der Einrichtung `-Tags @{ Werkstatt = '1' }` bekommen haben |
+
+Ob die Regel greift, zeigt `Get-SWDistTargetPreview -Hostname <PC>` unter `Identity.Categories`. Eine Regel ändern Sie mit `Set-SWDistCategory -Id Kiosk -Type Hostname -Value 'KIOSK-*', 'INFO-*'`.
 
 ## Wartungsfenster ändern
 
-Gleiches Vorgehen wie bei den Kategorien, nur mit der Datei `framework.json`. Der Abschnitt sieht so aus:
-
-```json
-"maintenanceWindows": [
-  { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "start": "12:00", "end": "13:00" },
-  { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "start": "18:00", "end": "23:59" },
-  { "days": ["Saturday", "Sunday"], "start": "00:00", "end": "23:59" }
-]
+```powershell
+Get-SWDistMaintenanceWindow                                            # Liste mit Nummern
+Add-SWDistMaintenanceWindow -Days Werktage -Start 07:00 -End 08:00     # neues Fenster
+Add-SWDistMaintenanceWindow -Days Dienstag, Freitag -Start 16:00 -End 17:00
+Remove-SWDistMaintenanceWindow -Number 2                               # Fenster 2 aus der Liste entfernen
+Get-SWDistMaintenanceWindow -At '2026-12-16 07:30'                     # liegt dieser Zeitpunkt in einem Fenster?
 ```
 
-Die Tage stehen auf Englisch. Ein Fenster über Mitternacht schreiben Sie als `"start": "22:00", "end": "06:00"`. Danach `Update-SWDistSignature`.
+- **Tage:** `Montag` bis `Sonntag`, `Werktage`, `Wochenende` oder `Täglich`, mehrere mit Komma getrennt.
+- **Uhrzeiten** immer zweistellig: `07:00`, nicht `7:00`. Den ganzen Tag schreiben Sie als `00:00` bis `23:59`.
+- **Über Mitternacht:** Ende vor Start, z. B. `-Start 22:00 -End 06:00`. Der Tag gilt dann für den Abend.
+- Das letzte Fenster lässt sich nicht versehentlich löschen. Ohne Fenster würde Pflicht-Software jederzeit installiert, auch mitten in der Arbeit.
 
 Tipp: Wählen Sie Zeiten, in denen die PCs eingeschaltet sind, aber niemand intensiv arbeitet. In einem Tierheim ist das oft die Mittagspause. Ein ausgeschalteter PC installiert nichts.
+
+## Ringe anpassen
+
+Die Vorlage gibt neue Versionen an Ring 1 nach 2 Tagen und an Ring 2 nach 7 Tagen. Wer schneller oder langsamer verteilen will:
+
+```powershell
+Get-SWDistRing | Format-Table Id, Name, Description, Default, Clients
+Set-SWDistRing -Id 2 -DelayDays 3                  # alle normalen PCs schon nach 3 Tagen
+Set-SWDistRing -Id 1 -Name 'Vorstand'              # nur umbenennen
+Set-SWDistRing -Id 3 -ManualOnly                   # nur nach ausdrücklicher Freigabe
+Set-SWDistRing -Id 1 -Default                      # neue PCs landen ab jetzt in Ring 1
+```
+
+Eine neue Verzögerung gilt sofort, auch für Updates, die gerade verteilt werden.
 
 ## PC neu aufgesetzt oder ausgemustert
 
@@ -288,6 +302,6 @@ Neue Pakete immer erst im Ring 0 testen, dann einen Tag warten.
 1. **Nie direkt an alle.** Neue Software und neue Versionen landen zuerst auf dem Test-PC. Die Ringe machen das automatisch, solange Sie sie nicht überspringen.
 2. **Installer nur von der Herstellerseite.** Nie von Download-Portalen, die eigene Installer verpacken.
 3. **Das Zertifikat ist der Generalschlüssel.** USB-Stick im Tresor, Kennwort im Passwortmanager, nie auf den Freigabe-Ordner.
-4. **Dateien im `Repository\` nicht im Explorer ändern oder löschen**, außer wie bei [Kategorien anpassen](#kategorien-anpassen) beschrieben. Veröffentlichte Pakete nie überschreiben.
+4. **Dateien im `Repository\` nie im Explorer ändern oder löschen.** Für alles gibt es einen Befehl, der sichert und unterschreibt. Veröffentlichte Pakete nie überschreiben.
 5. **Einmal pro Woche kurz nachsehen:** `Get-SWDistClientStatus`. Fünf Minuten reichen.
 6. **Aufschreiben, was Sie geändert haben.** Eine Zeile im Betriebsblatt genügt („12.01.: Firefox 128.6 verteilt, Ring 3 manuell freigegeben“).

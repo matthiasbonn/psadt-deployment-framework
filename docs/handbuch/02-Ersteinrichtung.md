@@ -158,21 +158,44 @@ den Test-PC mit `Installed` = 1 und `Failed` = 0.
 
 **Geschafft!** Das System läuft. Alles Weitere sind Wiederholungen dieser Schritte.
 
-## Schritt 8: Weitere PCs anschließen
+## Schritt 8: Kategorien und Wartungsfenster für Ihren Verein (15 Min.)
+
+Bevor weitere PCs dazukommen, legen Sie fest, in welche Gruppen Sie sie einteilen. Überlegen Sie: Welche Bereiche brauchen unterschiedliche Software? In einem Tierheim etwa Büro, Tierpflege und Empfang.
+
+```powershell
+Get-SWDistCategory | Format-Table Id, Description, Clients, Assignments    # Vorlage ansehen
+
+Set-SWDistCategory -Id Buchhaltung -NewId Buero      # Vorlage umbenennen
+Add-SWDistCategory -Id Tierpflege                    # neue Gruppe
+Add-SWDistCategory -Id Empfang
+Remove-SWDistCategory -Id Marketing                  # nicht benötigt
+Remove-SWDistCategory -Id Admin
+```
+
+Namen ohne Leerzeichen und Umlaute schreiben. Weitere Möglichkeiten, etwa automatische Gruppen nach PC-Name, stehen unter [Kategorien anpassen](03-Alltagsaufgaben.md#kategorien-anpassen).
+
+Prüfen Sie auch die Wartungsfenster: Sind die PCs werktags von 12 bis 13 Uhr und abends an? Sonst passende Zeiten eintragen:
+
+```powershell
+Get-SWDistMaintenanceWindow
+Add-SWDistMaintenanceWindow -Days Werktage -Start 09:00 -End 09:30
+Remove-SWDistMaintenanceWindow -Number 2
+```
+
+## Schritt 9: Weitere PCs anschließen
 
 Für jeden weiteren PC Schritt 6 wiederholen, aber **ohne** `-Ring 0`. Dann landet er im Ring 2 („Breit“), dem richtigen Ring für normale Arbeitsplätze. Danach auf dem Admin-PC einordnen, z. B.:
 
 ```powershell
 Get-SWDistPendingClient | Format-Table Hostname, ClientId
-Get-SWDistPendingClient | Where-Object Hostname -eq 'PC-BUERO1' | Approve-SWDistClient -Ring 2 -Category Alle, Buchhaltung
+Get-SWDistPendingClient | Where-Object Hostname -eq 'PC-BUERO1' | Approve-SWDistClient -Ring 2 -Category Alle, Buero
 ```
 
 Fangen Sie mit **zwei oder drei PCs** an und beobachten Sie eine Woche lang, bevor Sie alle anschließen.
 
-## Schritt 9: Aufräumen und dokumentieren
+## Schritt 10: Aufräumen und dokumentieren
 
 - [ ] [Betriebsblatt](05-Betriebsblatt.md) vollständig ausgefüllt und für die Nachfolge abgelegt
 - [ ] PFX-Sicherung auf dem USB-Stick im Tresor, Passwörter im Passwortmanager
-- [ ] Kategorien und Wartungsfenster an Ihren Verein angepasst ([Alltagsaufgaben](03-Alltagsaufgaben.md#kategorien-anpassen))
 - [ ] [Anleitung für Mitarbeitende](06-Anleitung-Mitarbeitende.md) ausgedruckt oder per E-Mail verteilt
 - [ ] 7-Zip wieder entfernen, falls Sie es nicht brauchen: [Software entfernen](03-Alltagsaufgaben.md#software-von-allen-pcs-entfernen)

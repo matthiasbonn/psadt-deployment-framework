@@ -13,7 +13,8 @@
         'Get-SWDistTargetPreview', 'Get-SWDistClientStatus', 'Get-SWDistStaleClients', 'Get-SWDistPackageCompliance',
         'ConvertFrom-SWDistTierheimPackage', 'ConvertFrom-SWDistTierheimRepository', 'Import-SWDistTierheimCatalog', 'Get-SWDistTierheimClientMapping', 'Publish-SWDistBootstrap', 'Get-SWDistBootstrap', 'New-SWDistStatusReport',
         'New-SWDistSigningCertificate', 'Set-SWDistSigningCertificate', 'Enable-SWDistSigning', 'Update-SWDistSignature', 'Test-SWDistRepositorySignature',
-        'New-SWDistPackageVersion', 'Get-SWDistInstallerVersion', 'Test-SWDistPackageReadiness'
+        'New-SWDistPackageVersion', 'Get-SWDistInstallerVersion', 'Test-SWDistPackageReadiness',
+        'Get-SWDistCategory', 'Add-SWDistCategory', 'Set-SWDistCategory', 'Remove-SWDistCategory', 'Get-SWDistMaintenanceWindow', 'Add-SWDistMaintenanceWindow', 'Remove-SWDistMaintenanceWindow', 'Get-SWDistRing', 'Set-SWDistRing'
     )
     CmdletsToExport   = @()
     VariablesToExport = @()
