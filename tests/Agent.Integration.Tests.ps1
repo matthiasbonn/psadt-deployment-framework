@@ -112,7 +112,7 @@ Describe 'Agent-Lauf' {
         @($Sim.Calls) | Should -Be @('app-selfservice/Install/Interactive')
         $Sim.Markers['app-selfservice'].Source | Should -Be 'SelfService'
         @(Get-ChildItem (Join-Path $Root 'Queue')).Count | Should -Be 0
-        $log = Get-Content (Join-Path $Root 'Logs/SWDistAgent.log') -Raw
+        $log = Get-Content (Join-Path $Root 'Logs/SWDistAgent.log') -Raw -Encoding UTF8
         $log | Should -Match 'Self-Service abgelehnt \(NotAvailable\(Required\)\)'
         $log | Should -Match 'Self-Service abgelehnt \(InvalidPackageId\)'
     }
@@ -137,6 +137,6 @@ Describe 'Agent-Lauf' {
     It 'arbeitet mit der gecachten Config weiter, wenn eine Config-Datei kaputt ist' {
         Set-Content -Path (Join-Path $Share 'Repository/Config/assignments.json') -Value '{ kaputt'
         { Invoke-SWDistAgent -Root $Root } | Should -Not -Throw
-        Get-Content (Join-Path $Root 'Logs/SWDistAgent.log') -Raw | Should -Match 'assignments.json ungültig'
+        Get-Content (Join-Path $Root 'Logs/SWDistAgent.log') -Raw -Encoding UTF8 | Should -Match 'assignments.json ungültig'
     }
 }

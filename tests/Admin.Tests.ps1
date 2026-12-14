@@ -108,7 +108,7 @@ Describe 'PSADT-Konfiguration' {
             '@{', '    MSI = @{', "        LogPath = ''", "        LogPathNoAdminRights = ''", '    }',
             '    Toolkit = @{', "        LogPath = '`$envWinDir\Logs\Software'", "        LogPathNoAdminRights = '`$envProgramData\Logs\Software'", '    }', '}')
         InModuleScope SWDist.Admin -Parameters @{ F = $cfg } { Set-SWDistPsadtLogPath -ConfigFile $F | Should -Be 2 }
-        $text = Get-Content $cfg -Raw
+        $text = Get-Content $cfg -Raw -Encoding UTF8
         ([regex]::Matches($text, "(?m)^\s*LogPath = 'C:\\ProgramData\\SWDist\\Logs\\PSADT'")).Count | Should -Be 2
         $text | Should -Match ([regex]::Escape("LogPathNoAdminRights = '`$envProgramData\Logs\Software'"))
     }

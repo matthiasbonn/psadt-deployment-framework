@@ -97,7 +97,7 @@ Describe 'Agent-Cache mit Bootstrap' {
         Join-Path $path 'PSAppDeployToolkit/PSAppDeployToolkit.psd1' | Should -Exist
         Join-Path $path 'Invoke-AppDeployToolkit.exe' | Should -Exist
         Join-Path $path 'Files/gimp-3.2.4-setup.exe' | Should -Exist
-        Get-Content (Join-Path $path 'Invoke-AppDeployToolkit.ps1') -Raw | Should -Match 'GIMP'
+        Get-Content (Join-Path $path 'Invoke-AppDeployToolkit.ps1') -Raw -Encoding UTF8 | Should -Match 'GIMP'
         "$path.tmp" | Should -Not -Exist
     }
     It 'verweigert einen manipulierten Bootstrap' {
@@ -189,7 +189,7 @@ Describe 'HTML-Statusbericht' {
         }
         Write-SWDistJson -Path (Join-Path $Share 'Inbox/status/c1.json') -InputObject $status
         $f = New-SWDistStatusReport -Path (Join-Path $Base 'report.html')
-        $html = Get-Content $f.FullName -Raw
+        $html = Get-Content $f.FullName -Raw -Encoding UTF8
         $html | Should -Match 'TH-PC-&lt;01&gt;'
         $html | Should -Match 'vlc 3.0.23 fehlgeschlagen'
         $html | Should -Match 's-Failed'
