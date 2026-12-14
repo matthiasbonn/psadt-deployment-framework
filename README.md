@@ -1,8 +1,12 @@
 # SWDist: Softwareverteilung mit PSADT v4 über einen SMB-Share
 
+[![CI](https://github.com/matthiasbonn/psadt-deployment-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/matthiasbonn/psadt-deployment-framework/actions/workflows/ci.yml)
+
 Ein SMB-Share ist die einzige zentrale Komponente. Jeder Client holt sich per geplantem Task (SYSTEM) selbst ab, was für seinen Ring und seine Kategorien freigegeben ist, und installiert es mit PSADT v4. Kein AD, keine Datenbank, kein Server-Dienst.
 
-Stand: **PoC 0.4.0** (14.12.2026), PowerShell 5.1, PSADT 4.1.x. Dieses Repository ist der einzige gültige Stand: Code, Doku und alle 70 Pakete aus dem früheren Tierheim-Framework (alter Stand: Tag `tierheim-final`). 86 Pester-Tests grün (Logik, Admin-Ablauf, kompletter Agent-Lauf mit gemockten Windows-Teilen). Auf echter Windows-Hardware ist der Code noch nicht gelaufen: Das ist der nächste Schritt, siehe [Testplan](docs/03-PoC-Testplan.md).
+Stand: **PoC 0.5.0** (14.12.2026), PowerShell 5.1, PSADT 4.1.8. Dieses Repository ist der einzige gültige Stand: Code, Doku und alle 70 Pakete aus dem früheren Tierheim-Framework (alter Stand: Tag `tierheim-final`).
+
+**Tests:** 112 Funktionstests und 379 Konsistenzprüfungen des Paketbestands laufen überall. Dazu kommen 15 Windows-Tests ohne Mocks, davon ein Ende-zu-Ende-Lauf mit echtem PSADT und Signierung. Die CI führt alles unter Windows PowerShell 5.1 und PowerShell 7 aus. Auf einem echten Client mit SMB-Share ist der Code noch nicht gelaufen: siehe [VM-Testanleitung](docs/08-VM-Testanleitung.md) und [Testplan](docs/03-PoC-Testplan.md).
 
 ## Wo finde ich was?
 
@@ -15,7 +19,9 @@ Stand: **PoC 0.4.0** (14.12.2026), PowerShell 5.1, PSADT 4.1.x. Dieses Repositor
 | die Migration der Tierheim-Pakete | [docs/06-Migration-Tierheim.md](docs/06-Migration-Tierheim.md) |
 | den Vergleich mit dem lokalen Tierheim-Framework | [docs/05-Abgleich-Tierheim-Framework.md](docs/05-Abgleich-Tierheim-Framework.md) |
 | was sich geändert hat | [CHANGELOG.md](CHANGELOG.md) |
-| den Paketbestand | [packages/README.md](packages/README.md) |
+| den Paketbestand und wie eine neue Version entsteht | [packages/README.md](packages/README.md) |
+| die Signierung (Einrichtung, Modi, Zertifikatswechsel) | [docs/07-Signierung.md](docs/07-Signierung.md) |
+| wie ich in einer VM teste | [docs/08-VM-Testanleitung.md](docs/08-VM-Testanleitung.md) |
 | ein Paket bauen | [examples/packages/README.md](examples/packages/README.md) |
 
 ## Inhalt
@@ -27,12 +33,13 @@ Stand: **PoC 0.4.0** (14.12.2026), PowerShell 5.1, PSADT 4.1.x. Dieses Repositor
 | `src/SelfService/SWDist.Catalog.ps1` | Software-Katalog (WPF, Benutzerkontext) |
 | `src/SWDist.Admin/` | Admin-Modul: Pakete, Bootstrap, Zuweisungen, Client-Register, Vorschau, Reporting (inkl. HTML); `Tierheim.ps1` = Übernahme aus dem Tierheim-Framework |
 | `packages/<id>/<version>/` | Paketbestand (70 Pakete): `package.json`, `detect.ps1`, `Source\` mit PSADT-Skript und SupportFiles. Installer nicht im Git |
-| `bootstrap/psadt-4.1.7/` | Zentraler PSADT-Bootstrap (Toolkit, Assets, Config, Strings), einmal für alle Pakete |
+| `bootstrap/psadt-4.1.8/` | Zentraler PSADT-Bootstrap (unveränderte PSADT-4.1.8-Vorlage: Toolkit, Assets, Config, Strings), einmal für alle Pakete |
 | `migration/tierheim/` | Alter `catalog.json` und Client-Beispiel, nur für die einmalige Übernahme |
 | `setup/` | `Initialize-SWDistFileServer.ps1`, `Install-SWDistAgent.ps1`, `Uninstall-SWDistAgent.ps1` |
 | `share-template/` | Ordnerstruktur und Standard-Config des Shares |
 | `examples/packages/` | Beispiel-`package.json` (7-Zip) und PSADT-Konvention für Deadlines |
-| `tests/` | Pester-5-Tests, Start mit `tests/Invoke-SWDistTests.ps1`; `tests/fixtures/Tierheim` = echte Tierheim-Beispielpakete ohne Installer |
+| `tests/` | Pester-5-Tests, Start mit `tests/Invoke-SWDistTests.ps1` (`-E2E` in einer VM); `tests/Windows` = Tests ohne Mocks; `tests/fixtures` = Tierheim-Beispielpakete und das E2E-Testpaket |
+| `.github/workflows/ci.yml`, `PSScriptAnalyzerSettings.psd1` | CI: Analyse, Tests unter PS 5.1 und 7 (Windows) und Linux |
 | `docs/` | Konzept, Entscheidungen, Testplan, Review |
 
 ## Schnellstart im Testlabor
@@ -44,7 +51,9 @@ Stand: **PoC 0.4.0** (14.12.2026), PowerShell 5.1, PSADT 4.1.x. Dieses Repositor
 # 2. Admin-PC
 Import-Module .\src\SWDist.Admin\SWDist.Admin.psd1
 Set-SWDistShare -Path \\FS01\SWDist$
-Publish-SWDistBootstrap -Path .\bootstrap\psadt-4.1.7 -Id psadt-4.1.7             # einmal je PSADT-Version
+$cert = New-SWDistSigningCertificate -PfxPath E:\Tresor\swdist-signing.pfx          # einmalig, PFX offline sichern
+Enable-SWDistSigning -Thumbprint $cert.Thumbprint                                    # ab jetzt signiert jeder Admin-Befehl
+Publish-SWDistBootstrap -Path .\bootstrap\psadt-4.1.8 -Id psadt-4.1.8             # einmal je PSADT-Version
 #    Installer nach packages\7zip\25.01\Source\Files legen, Paket in einer VM testen, dann:
 Publish-SWDistPackage -Path .\packages\7zip\25.01
 Add-SWDistAssignment -Package 7zip -Version 25.01 -Category Alle -Intent Required
@@ -52,7 +61,7 @@ Add-SWDistAssignment -Package 7zip -Version 25.01 -Category Alle -Intent Require
 #    Neues Paket von Grund auf: New-SWDistPackage (braucht das PSAppDeployToolkit-Modul)
 
 # 3. Client, als Admin (Repository-Kopie z. B. per USB oder vom Share)
-.\setup\Install-SWDistAgent.ps1 -SharePath \\FS01\SWDist$ -ShareUser FS01\swdist-client -StartNow
+.\setup\Install-SWDistAgent.ps1 -SharePath \\FS01\SWDist$ -ShareUser FS01\swdist-client -TrustedThumbprint <Thumbprint> -StartNow
 
 # 4. Admin-PC: neuen Client einordnen und Ergebnis ansehen
 Get-SWDistPendingClient | Approve-SWDistClient -Ring 0 -Category Alle
@@ -74,13 +83,14 @@ Trockenlauf auf einem Client: `powershell -ExecutionPolicy Bypass -File C:\Progr
 - **Self-Service:** Auftrag in `Queue\`, Agent prüft (nur ID + Aktion, nur Available, Uninstall nur für selbst Installiertes, 10 Aufträge/h), Benutzer wird aus dem Dateibesitzer ermittelt.
 - **Zentraler PSADT-Bootstrap:** Pakete bringen nur ihr Skript, Files und SupportFiles mit; Toolkit kommt hash-geprüft aus `Repository\Bootstrap`.
 - **Automatischer Neustart:** wenn eine SWDist-Installation einen Neustart verlangt (3010), plant der Agent `shutdown /r` mit Vorwarnung, standardmäßig nur im Wartungsfenster (`framework.json` → `reboot`, je Client `Set-SWDistClient -AutomaticReboot On|Off|Default`).
+- **Signierung:** Config, Katalog und `package.json` werden beim Schreiben signiert. Der Agent prüft gegen lokal hinterlegte Thumbprints (Off/Audit/Enforce) und lehnt ältere Stände ab ([Details](docs/07-Signierung.md)).
 - **Pins und Blocklisten je Client**, **Preflight** (Akku, ausstehender Neustart).
 - **Reporting:** `Inbox\status\<ClientId>.json`, Logs (nur nach Aktionen oder Fehlern), Selbstanmeldung. Admin-Cmdlets für Status, Compliance je Ring, Stale Clients, HTML-Bericht (`New-SWDistStatusReport`).
 - **Offline:** letzte gültige Config aus dem Cache, kaputte Config auf dem Share legt keinen Client lahm.
 
 ## Bewusst nicht im PoC
 
-Selbst-Update des Agenten (`Agent\current.json`), Signaturprüfung eines Manifests, AdminWeb, Genehmigungsworkflow (`approval`), interaktiver Neustart-Dialog (Benutzer kann den geplanten Neustart nicht verschieben), Offline-Installation aus dem Cache, Icons im Katalog, JSON-Schema-Dateien (stattdessen Prüfung in `Test-SWDistPackageDefinition`).
+Selbst-Update des Agenten (`Agent\current.json`), AdminWeb, Genehmigungsworkflow (`approval`), interaktiver Neustart-Dialog (Benutzer kann den geplanten Neustart nicht verschieben), Offline-Installation aus dem Cache, Icons im Katalog, JSON-Schema-Dateien (stattdessen Prüfung in `Test-SWDistPackageDefinition`).
 
 ## Abweichungen und Risiken
 

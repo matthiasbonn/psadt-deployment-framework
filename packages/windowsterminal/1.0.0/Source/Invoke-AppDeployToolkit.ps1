@@ -42,7 +42,7 @@ $adtSession = @{
     InstallTitle = ''
     DeployAppScriptFriendlyName = $MyInvocation.MyCommand.Name
     DeployAppScriptParameters = $PSBoundParameters
-    DeployAppScriptVersion = '4.1.7'
+    DeployAppScriptVersion = '4.1.8'
 }
 
 function Install-ADTDeployment
@@ -74,14 +74,12 @@ function Uninstall-ADTDeployment
     Show-ADTInstallationProgress
 
     $adtSession.InstallPhase = $adtSession.DeploymentType
-    if ('MSIX' -eq 'ZIP')
-    {
-        Remove-Item -LiteralPath (Join-Path $env:ProgramFiles 'Windows Terminal') -Recurse -Force -ErrorAction SilentlyContinue
-    }
-    else
-    {
-        Uninstall-ADTApplication -Name 'Windows Terminal' -NameMatch 'Contains'
-    }
+    # MSIX: Bereitstellung entfernen (neue Benutzer) und für vorhandene Benutzer deinstallieren.
+    # Uninstall-ADTApplication findet MSIX-Pakete nicht, weil es keinen Uninstall-Eintrag gibt.
+    Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.WindowsTerminal' } |
+        ForEach-Object { Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName | Out-Null }
+    Get-AppxPackage -AllUsers -Name 'Microsoft.WindowsTerminal' -ErrorAction SilentlyContinue |
+        ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName -AllUsers -ErrorAction SilentlyContinue }
 
     $adtSession.InstallPhase = "Post-$($adtSession.DeploymentType)"
 }
@@ -103,11 +101,11 @@ try
     if (Test-Path -LiteralPath "$PSScriptRoot\PSAppDeployToolkit\PSAppDeployToolkit.psd1" -PathType Leaf)
     {
         Get-ChildItem -LiteralPath "$PSScriptRoot\PSAppDeployToolkit" -Recurse -File | Unblock-File -ErrorAction Ignore
-        Import-Module -FullyQualifiedName @{ ModuleName = "$PSScriptRoot\PSAppDeployToolkit\PSAppDeployToolkit.psd1"; Guid = '8c3c366b-8606-4576-9f2d-4051144f7ca2'; ModuleVersion = '4.1.7' } -Force
+        Import-Module -FullyQualifiedName @{ ModuleName = "$PSScriptRoot\PSAppDeployToolkit\PSAppDeployToolkit.psd1"; Guid = '8c3c366b-8606-4576-9f2d-4051144f7ca2'; ModuleVersion = '4.1.8' } -Force
     }
     else
     {
-        Import-Module -FullyQualifiedName @{ ModuleName = 'PSAppDeployToolkit'; Guid = '8c3c366b-8606-4576-9f2d-4051144f7ca2'; ModuleVersion = '4.1.7' } -Force
+        Import-Module -FullyQualifiedName @{ ModuleName = 'PSAppDeployToolkit'; Guid = '8c3c366b-8606-4576-9f2d-4051144f7ca2'; ModuleVersion = '4.1.8' } -Force
     }
     $iadtParams = Get-ADTBoundParametersAndDefaultValues -Invocation $MyInvocation
     $adtSession = Remove-ADTHashtableNullOrEmptyValues -Hashtable $adtSession

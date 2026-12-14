@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.5.0 (14.12.2026)
+
+Vorbereitung auf den ersten echten Einsatz: Tests unter Windows, CI, Signierung, Paketbestand bereinigt.
+
+**Neu**
+- **Signierung von Config, Katalog und package.json** ([docs/07-Signierung.md](docs/07-Signierung.md)):
+  - Die Admin-Befehle signieren automatisch: `<Datei>.sig`, RSA/SHA-256, Pfad und Zeitstempel sind mit signiert.
+  - Der Agent prüft gegen die Thumbprints in der lokalen `agent.json`, in den Modi Off, Audit oder Enforce, und hat einen Rollback-Schutz für Config-Dateien.
+  - Neue Befehle: `New-SWDistSigningCertificate`, `Set-SWDistSigningCertificate`, `Enable-SWDistSigning`, `Update-SWDistSignature`, `Test-SWDistRepositorySignature`.
+  - `Install-SWDistAgent.ps1` hat neu `-TrustedThumbprint` und `-SigningMode`.
+- **Paketversionen aus dem Installer:**
+  - `New-SWDistPackageVersion` liest die Version aus MSI, EXE oder MSIX und setzt Version, AppVersion und Mindestversion in `detect.ps1`.
+  - `Get-SWDistInstallerVersion` liest die Version eines Installers.
+  - `Test-SWDistPackageReadiness` prüft die Veröffentlichungsreife.
+- `Publish-SWDistPackage` verweigert Pakete mit `AppVersion 'Current'`, Pakete ohne Mindestversion in der Detection und Pakete, deren Installer fehlt.
+- **Tests:**
+  - `tests/Windows` läuft ohne Mocks: CIM, Detection, DPAPI, Paket-Cache mit echtem PSADT-Bootstrap und der PSADT-Aufruf.
+  - Ein Ende-zu-Ende-Test mit echtem PSADT 4.1.8 und Signierung Enforce kommt dazu.
+  - Neue Konsistenzprüfungen des Paketbestands: package.json, Bootstrap, Parsebarkeit und BOM.
+  - `tests/Invoke-SWDistTests.ps1` hat neu `-E2E`, `-Tag` und `-ResultPath`.
+- **CI** (`.github/workflows/ci.yml`): PSScriptAnalyzer mit Ziel PS 5.1 und 7 (`PSScriptAnalyzerSettings.psd1`), Tests unter Windows PowerShell 5.1 und PowerShell 7 auf `windows-latest` inklusive E2E, dazu die Logik-Tests unter Linux.
+- [docs/08-VM-Testanleitung.md](docs/08-VM-Testanleitung.md) und Testplan-Gruppe G.
+
+**Geändert**
+- Bootstrap auf PSADT 4.1.8 (`bootstrap/psadt-4.1.8`, unveränderte Vorlage aus dem offiziellen Release). Alle 70 Pakete verweisen darauf.
+- Die 9 „Current“-Pakete sind jetzt Vorlagen. Ihre `detect.ps1` prüfen eine Mindestversion, die `New-SWDistPackageVersion` setzt.
+
+**Behoben**
+- Windows Terminal (MSIX) wurde nie erkannt, weil es keinen Uninstall-Eintrag hat. Die Detection läuft jetzt über `Get-AppxProvisionedPackage`, die Deinstallation entfernt Bereitstellung und Pakete.
+- Sysinternals Suite (ZIP) wurde nie erkannt. Das Paket schreibt jetzt `swdist.version`, die Detection prüft Programmdatei und Version.
+- Leere `catch`-Blöcke im Agenten protokollieren jetzt (Befunde von PSScriptAnalyzer).
+
 ## 0.4.0 (14.12.2026)
 
 Ein gültiger Stand: Das Repository `psadt-deployment-framework` enthält jetzt SWDist samt Paketbestand. Der alte Tierheim-Stand bleibt als Tag `tierheim-final` erreichbar.

@@ -6,8 +6,10 @@
 #>
 
 $agentPrivate = Join-Path (Split-Path $PSScriptRoot -Parent) 'SWDist.Agent\Private'
-foreach ($f in @('Common.ps1', 'Targeting.ps1', 'Planning.ps1')) { . (Join-Path $agentPrivate $f) }
+foreach ($f in @('Common.ps1', 'Targeting.ps1', 'Planning.ps1', 'Signing.ps1')) { . (Join-Path $agentPrivate $f) }
 . (Join-Path $PSScriptRoot 'Tierheim.ps1')
+. (Join-Path $PSScriptRoot 'Signing.ps1')
+. (Join-Path $PSScriptRoot 'PackageVersion.ps1')
 
 $script:SWDistShare = $null
 
@@ -52,7 +54,7 @@ function Save-SWDistConfigFile {
         if (-not (Test-Path -LiteralPath $hist)) { New-Item -Path $hist -ItemType Directory -Force | Out-Null }
         Copy-Item -LiteralPath $path -Destination (Join-Path $hist ('{0}_{1}.json' -f $Name, (Get-Date).ToString('yyyyMMdd-HHmmss-fff'))) -Force
     }
-    Write-SWDistJson -Path $path -InputObject $InputObject
+    Write-SWDistSignedJson -Path $path -RelativePath "Repository/Config/$Name.json" -InputObject $InputObject -Share $s
 }
 
 function Initialize-SWDistRepository {
@@ -236,6 +238,8 @@ function Publish-SWDistPackage {
     } elseif (-not (Test-Path -LiteralPath (Join-Path $source 'PSAppDeployToolkit'))) {
         throw "Source\ enthält kein PSAppDeployToolkit. Mit -Bootstrap einen zentralen Bootstrap angeben."
     }
+    $problems = @(Test-SWDistPackageReadiness -Path $Path -Package $pkg)
+    if ($problems.Count) { throw ("Paket nicht veröffentlichungsbereit:`n - " + ($problems -join "`n - ")) }
     $key = Get-SWDistPackageKey -Version $pkg.version -Revision ([int]$pkg.revision)
     $target = Join-Path (Join-Path (Join-SWDistPath $s 'Repository\Packages') $pkg.id) $key
     if (Test-Path -LiteralPath $target) { throw "$target existiert bereits. Für Korrekturen -Revision erhöhen." }
@@ -258,7 +262,8 @@ function Publish-SWDistPackage {
 
         $pkg | Add-Member -NotePropertyName sha256 -NotePropertyValue $hash -Force
         $pkg | Add-Member -NotePropertyName publishedAt -NotePropertyValue (Get-Date).ToString('s') -Force
-        Write-SWDistJson -Path (Join-Path $staging 'package.json') -InputObject $pkg
+        # Signiert wird der Zielpfad, unter dem der Agent die Datei liest; .sig liegt vor dem Umbenennen bereit.
+        Write-SWDistSignedJson -Path (Join-Path $staging 'package.json') -RelativePath "Repository/Packages/$($pkg.id)/$key/package.json" -InputObject $pkg -Share $s
         Rename-Item -LiteralPath $staging -NewName (Split-Path $target -Leaf)
     } finally {
         Remove-Item -LiteralPath $tmpZip -Force -ErrorAction SilentlyContinue
@@ -347,7 +352,7 @@ function Update-SWDistCatalog {
         visible = [bool](Get-SWDistProperty $c 'visible' $true); icon = $icon; latestVersion = $Package.version
     })
     $sorted = @($list | Sort-Object id)
-    Write-SWDistJson -Path $file -InputObject ([pscustomobject]@{ schemaVersion = 1; packages = $sorted })
+    Write-SWDistSignedJson -Path $file -RelativePath 'Repository/Catalog/catalog.json' -InputObject ([pscustomobject]@{ schemaVersion = 1; packages = $sorted }) -Share $s
 }
 
 function Get-SWDistPackage {
@@ -846,5 +851,7 @@ Export-ModuleMember -Function @(
     'Get-SWDistAssignment', 'Add-SWDistAssignment', 'Set-SWDistAssignment', 'Suspend-SWDistAssignment', 'Resume-SWDistAssignment', 'Remove-SWDistAssignment',
     'Get-SWDistClient', 'Set-SWDistClient', 'Get-SWDistPendingClient', 'Approve-SWDistClient',
     'Get-SWDistTargetPreview', 'Get-SWDistClientStatus', 'Get-SWDistStaleClients', 'Get-SWDistPackageCompliance',
-    'ConvertFrom-SWDistTierheimPackage', 'ConvertFrom-SWDistTierheimRepository', 'Import-SWDistTierheimCatalog', 'Get-SWDistTierheimClientMapping', 'Publish-SWDistBootstrap', 'Get-SWDistBootstrap', 'New-SWDistStatusReport'
+    'ConvertFrom-SWDistTierheimPackage', 'ConvertFrom-SWDistTierheimRepository', 'Import-SWDistTierheimCatalog', 'Get-SWDistTierheimClientMapping', 'Publish-SWDistBootstrap', 'Get-SWDistBootstrap', 'New-SWDistStatusReport',
+    'New-SWDistSigningCertificate', 'Set-SWDistSigningCertificate', 'Enable-SWDistSigning', 'Update-SWDistSignature', 'Test-SWDistRepositorySignature',
+    'New-SWDistPackageVersion', 'Get-SWDistInstallerVersion', 'Test-SWDistPackageReadiness'
 )

@@ -15,6 +15,13 @@
     .\Install-SWDistAgent.ps1 -SharePath \\FS01\SWDist$ -ShareUser FS01\swdist-client -StartNow
 .EXAMPLE
     .\Install-SWDistAgent.ps1 -SharePath \\FS01\SWDist$ -ShareUser FS01\swdist-client -Ring 0 -Tags @{ Werkstatt = '1' }
+.EXAMPLE
+    .\Install-SWDistAgent.ps1 -SharePath \\FS01\SWDist$ -ShareUser FS01\swdist-client -TrustedThumbprint 3F2A... -StartNow
+    Mit Signaturprüfung (Modus Enforce): Der Agent akzeptiert nur Config und Pakete, die mit diesem Zertifikat signiert sind.
+.PARAMETER TrustedThumbprint
+    Thumbprints der Signaturzertifikate (Enable-SWDistSigning). Werden nur lokal in agent.json gespeichert (nur Admins/SYSTEM schreiben).
+.PARAMETER SigningMode
+    Off, Audit (nur melden) oder Enforce. Standard: Enforce mit -TrustedThumbprint, sonst Off.
 #>
 [CmdletBinding()]
 param(
@@ -24,6 +31,8 @@ param(
     [ValidateRange(0, 9)][int]$Ring = -1,
     [hashtable]$Tags = @{},
     [string]$SourcePath = (Join-Path (Split-Path $PSScriptRoot -Parent) 'src'),
+    [string[]]$TrustedThumbprint = @(),
+    [ValidateSet('Off', 'Audit', 'Enforce')][string]$SigningMode,
     [switch]$StartNow
 )
 $ErrorActionPreference = 'Stop'
@@ -111,8 +120,17 @@ if ($ShareUser) {
     Write-Warning 'Keine Share-Anmeldedaten angegeben. Der Agent greift dann mit dem Computerkonto zu (nur mit passender Share-Freigabe).'
 }
 
-[pscustomobject]@{ sharePath = $SharePath; installedAt = (Get-Date).ToString('s') } | ConvertTo-Json |
-    Set-Content -Path (Join-Path $root 'agent.json') -Encoding UTF8
+# Signaturprüfung: Vertrauensanker liegt nur hier lokal, nie auf dem Share.
+$thumbs = @($TrustedThumbprint | ForEach-Object { ($_ -replace '[^0-9A-Fa-f]', '').ToUpperInvariant() } | Where-Object { $_.Length -eq 40 })
+if ($TrustedThumbprint.Count -gt 0 -and $thumbs.Count -ne $TrustedThumbprint.Count) { throw 'Ungültiger Thumbprint (40 Hex-Zeichen erwartet).' }
+if (-not $SigningMode) { $SigningMode = if ($thumbs) { 'Enforce' } else { 'Off' } }
+if ($SigningMode -ne 'Off' -and -not $thumbs) { throw "SigningMode $SigningMode braucht -TrustedThumbprint." }
+if ($SigningMode -eq 'Off') { Write-Warning 'Signaturprüfung ist aus: Wer auf Repository\ schreiben kann, kann Software auf diesem Client ausführen. Für den Produktivbetrieb -TrustedThumbprint angeben.' }
+[pscustomobject]@{
+    sharePath   = $SharePath
+    installedAt = (Get-Date).ToString('s')
+    signing     = [pscustomobject]@{ mode = $SigningMode; trustedThumbprints = $thumbs }
+} | ConvertTo-Json -Depth 4 | Set-Content -Path (Join-Path $root 'agent.json') -Encoding UTF8
 
 # 5. Geplanter Task
 $ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"

@@ -45,12 +45,15 @@ Hier steht alles, was beim Bau des PoC bewusst anders entschieden wurde als im [
 | Tierheim-Ringe | Import als `ringOverrides` ohne `publishedAt` | bildet „Version je Ring, manuell hochschieben“ exakt ab |
 | Automatischer Neustart (Matthias, 14.12.2026) | eingebaut, in der Share-Vorlage an: nach 3010 plant der Agent `shutdown /r` mit 5 Min. Vorwarnung, nur im Wartungsfenster, höchstens einmal je ausstehendem Neustart; je Client `Set-SWDistClient -AutomaticReboot On/Off/Default` | ersetzt Tierheim `rebootPolicy`; ohne Wartungsfenster kein automatischer Neustart, damit niemand mitten in der Arbeit neu startet |
 | Ein gültiger Stand (Matthias, 14.12.2026) | Das Git-Repo `psadt-deployment-framework` ist der einzige gültige Stand: SWDist-Code + Pakete unter `packages/` + Bootstrap unter `bootstrap/`. Alter Tierheim-Stand bleibt nur als Tag `tierheim-final`. Installer sind nicht im Git | eine Quelle statt PoC-Ordner, Tierheim-Ordner und Repo nebeneinander |
-| Zeilenenden | `.gitattributes`: PowerShell-Dateien CRLF, JSON/Markdown LF, `bootstrap/` unverändert (signierte PSADT-Dateien) | beendet die „465 geänderte Dateien“ durch CRLF/LF-Wechsel |
+| Zeilenenden | `.gitattributes`: PowerShell-Dateien CRLF, JSON/Markdown LF; die signierten PSADT-Dateien kommen damit byte-identisch zum Original heraus | beendet die „465 geänderte Dateien“ durch CRLF/LF-Wechsel |
+| Signierung (0.5.0) | eigene Detached-Signatur (`.sig`, RSA/SHA-256) über Pfad + SHA-256 + Zeitstempel statt Authenticode oder CMS; Vertrauen nur über Thumbprints in der lokalen `agent.json`; Config mit Rollback-Schutz | Authenticode gibt es nicht für JSON; CMS/SignedCms ist unter PS 5.1 und pwsh unterschiedlich verfügbar. Pinning statt PKI-Kette passt zu kleinen Umgebungen ohne CA |
+| Signierung Standard | Share: Pflicht, sobald `Enable-SWDistSigning` lief. Client: Enforce, wenn bei der Installation ein Thumbprint angegeben ist, sonst Off mit Warnung im Log | Einführung über Audit möglich, ohne dass Altinstallationen sofort stehen bleiben |
+| „Current“-Pakete | Bleiben als Vorlage `1.0.0`, Veröffentlichung gesperrt; feste Versionen entstehen mit `New-SWDistPackageVersion` aus dem heruntergeladenen Installer | Versionen vorab „zu raten“ würde nicht zum tatsächlich geladenen Installer passen |
+| PSADT 4.1.8 | Bootstrap auf 4.1.8 (unveränderte Release-Vorlage), alle Pakete umgestellt. 4.2 erst nach Test in Ring 0 | aktuelle stabile Version; 4.1.7-Scaffold war ebenfalls unverändert, es gingen keine Anpassungen verloren |
 
 ## Offene Entscheidungen
 
 - **Uninstall-Zuweisungen und Ringe:** Uninstall-Zuweisungen wirken heute sofort auf alle Ringe und ignorieren `halted` (bei Excluded ist das gewollt). Soll eine Deinstallation auch gestaffelt laufen? Empfehlung: ja, gleiche Ring-Logik wie bei Required, damit ein Fehlgriff nicht sofort alle Clients trifft.
-- **Integrität der Pakete:** `sha256` steht in `package.json` auf demselben Share. Wer in `Repository\` schreiben kann, kann beides tauschen. Signiertes Manifest (Konzept Phase 4) vor dem Produktivbetrieb einplanen; bis dahin Schreibrechte eng halten und Auditing auf `Repository\` aktivieren.
 - **Entra + Intune Mischbetrieb:** weiterhin offen (siehe Konzept).
 - **Neustart-Verschiebung durch Benutzer:** heute plant der Agent den Neustart fest (5 Min. Vorwarnung). Ein Verschieben-Dialog wäre ein Ausbau für später.
 - **Installer-Ablage:** Installer sind nicht im Git. Offen, ob sie dauerhaft nur auf dem Share (`Admin\Staging`) liegen oder zusätzlich lokal neben dem Repo.

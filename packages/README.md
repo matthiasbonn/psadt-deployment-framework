@@ -12,11 +12,11 @@ packages/<id>/<version>/
     └── SupportFiles/               # Hilfsskripte und Configs: im Git
 ```
 
-Das PSADT-Toolkit selbst liegt nicht im Paket, sondern einmal zentral in `bootstrap/psadt-<version>/` (`"bootstrap": { "id": "psadt-4.1.7" }` in `package.json`).
+Das PSADT-Toolkit selbst liegt nicht im Paket, sondern einmal zentral in `bootstrap/psadt-<version>/` (`"bootstrap": { "id": "psadt-4.1.8" }` in `package.json`).
 
 ## Herkunft
 
-70 Pakete, am 14.12.2026 mit `ConvertFrom-SWDistTierheimRepository` aus dem Tierheim-Framework übernommen (alter Stand: Tag `tierheim-final`). Der alte Pfad steht in `origin.path`.
+70 Pakete (PSADT-Bootstrap 4.1.8 seit 0.5.0), am 14.12.2026 mit `ConvertFrom-SWDistTierheimRepository` aus dem Tierheim-Framework übernommen (alter Stand: Tag `tierheim-final`). Der alte Pfad steht in `origin.path`.
 
 | Alter Bereich | Pakete |
 | --- | --- |
@@ -37,19 +37,25 @@ Das PSADT-Toolkit selbst liegt nicht im Paket, sondern einmal zentral in `bootst
 ## Vor dem Veröffentlichen prüfen
 
 - **Installer:** `Source/Files` ist im Git leer. Die Installer gehören lokal in genau diesen Ordner (Git ignoriert sie) oder direkt in `Admin\Staging` auf dem Share.
-- **„Current“-Versionen (9 Pakete):** bitwardendesktop, everything, microsoftpowertoys, notepadplusplus, sysinternalssuite, visualstudiocode, windowsterminal, googlechromeenterprise, mozillafirefoxesr. Hier vor dem ersten Rollout eine feste Installer-Version eintragen (Ordnername, `version`, `detect.ps1`), sonst erkennt SWDist keine Updates.
+- **„Current“-Vorlagen (9 Pakete, Ordner `1.0.0`):** bitwardendesktop, everything, microsoftpowertoys, notepadplusplus, sysinternalssuite, visualstudiocode, windowsterminal, googlechromeenterprise, mozillafirefoxesr. Diese Ordner sind Vorlagen: `Publish-SWDistPackage` verweigert sie, weil SWDist mit „Current“ keine Updates erkennt. Eine feste Version entsteht aus dem heruntergeladenen Installer, siehe unten. Ihre `detect.ps1` prüfen seit 0.5.0 die Mindestversion. Windows Terminal (MSIX) erkennt der Agent jetzt über `Get-AppxProvisionedPackage`. Sysinternals schreibt eine Versionsdatei, weil es keinen Uninstall-Eintrag hat.
 - **7-Zip:** von 1.0.0 auf 25.01 umbenannt, weil Skript und Detection 25.01 erwarten (`origin.note`).
 - **Rollen (`role-*`, 6 Pakete):** besser als SWDist-Kategorie mit eigenen Zuweisungen abbilden statt als Paket mit Abhängigkeiten.
 - **00-onboarding:** hatte keine `package.json.txt`; Metadaten von Hand prüfen.
 
-## Neues Paket oder neue Version
+## Neue Version (auch für die „Current“-Vorlagen)
 
 ```powershell
 Import-Module .\src\SWDist.Admin\SWDist.Admin.psd1
-# neue Version: Ordner kopieren, Version in package.json und detect.ps1 anpassen, Installer nach Source\Files
-Copy-Item .\packages\7zip\25.01 .\packages\7zip\26.00 -Recurse
+# Installer herunterladen, dann: Version wird aus dem Installer gelesen (MSI, EXE, MSIX; ZIP braucht -Version)
+New-SWDistPackageVersion -Path .\packages\notepadplusplus\1.0.0 -InstallerPath $HOME\Downloads\npp.8.8.8.Installer.x64.exe
+New-SWDistPackageVersion -Path .\packages\7zip\25.01 -InstallerPath $HOME\Downloads\7z2600-x64.msi
+New-SWDistPackageVersion -Path .\packages\sysinternalssuite\1.0.0 -InstallerPath $HOME\Downloads\SysinternalsSuite.zip -Version 2026.12.01
+
+Test-SWDistPackageReadiness -Path .\packages\notepadplusplus\8.8.8    # leer = bereit
 Set-SWDistShare -Path \\FS01\SWDist$
-Publish-SWDistPackage -Path .\packages\7zip\26.00   # prüft package.json, packt Source\, schreibt Hash
+Publish-SWDistPackage -Path .\packages\notepadplusplus\8.8.8          # prüft, packt Source\, schreibt Hash, signiert
 ```
+
+`New-SWDistPackageVersion` kopiert den Ordner ohne Installer und setzt `version` in `package.json`, `AppVersion` im PSADT-Skript und die Mindestversion in `detect.ps1`. Den Installer legt es unter dem Namen ab, den das Skript erwartet (`origin.installerFile`). SHA-256 und Originalname des Installers landen in `origin`. Danach die neue Version in der VM testen und den Ordner committen. Der Installer selbst kommt nicht ins Git.
 
 Veröffentlichte Versionen sind unveränderlich: Änderungen immer als neue Version oder neue `revision`.

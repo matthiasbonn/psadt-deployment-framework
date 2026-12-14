@@ -2,7 +2,7 @@
 
 Entscheidung vom 14.12.2026: SWDist ist der Kern, das Tierheim-Framework liefert Paketbestand und Betriebsideen.
 
-**Stand 0.4.0:** Die Konvertierung ist erledigt. Alle 70 Pakete liegen fertig unter `packages/<id>/<version>/`, der PSADT-Bootstrap unter `bootstrap/psadt-4.1.7/`, der alte Katalog unter `migration/tierheim/`. Der alte Tierheim-Stand ist nur noch über den Git-Tag `tierheim-final` erreichbar. Schritt 2 unten ist damit nur noch für Nachzügler nötig (z. B. ein Paket, das jemand noch im alten Layout hat).
+**Stand 0.4.0:** Die Konvertierung ist erledigt. Alle 70 Pakete liegen fertig unter `packages/<id>/<version>/`, der PSADT-Bootstrap unter `bootstrap/psadt-4.1.8/`, der alte Katalog unter `migration/tierheim/`. Der alte Tierheim-Stand ist nur noch über den Git-Tag `tierheim-final` erreichbar. Schritt 2 unten ist damit nur noch für Nachzügler nötig (z. B. ein Paket, das jemand noch im alten Layout hat).
 
 ## Was übernommen wird
 
@@ -29,10 +29,10 @@ Set-SWDistShare -Path \\FS01\SWDist$
 $repo = 'D:\Git\psadt-deployment-framework'      # Klon, Installer in packages\<id>\<version>\Source\Files
 
 # 1. Bootstrap einmalig veröffentlichen (PSADT-Version im Namen, unveränderlich)
-Publish-SWDistBootstrap -Path "$repo\bootstrap\psadt-4.1.7" -Id psadt-4.1.7
+Publish-SWDistBootstrap -Path "$repo\bootstrap\psadt-4.1.8" -Id psadt-4.1.8
 
 # 2. Nur für Nachzügler im alten Layout: erst trocken, dann echt konvertieren; Warnungen lesen
-#    ConvertFrom-SWDistTierheimPackage -Path <alter Paketordner> -Bootstrap psadt-4.1.7 -WhatIf
+#    ConvertFrom-SWDistTierheimPackage -Path <alter Paketordner> -Bootstrap psadt-4.1.8 -WhatIf
 
 # 3. Jedes Paket in einer VM testen, dann veröffentlichen
 Publish-SWDistPackage -Path "$repo\packages\gimp\3.2.4"

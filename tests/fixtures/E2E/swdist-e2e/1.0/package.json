@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "swdist-e2e",
+  "name": "SWDist E2E Testpaket",
+  "publisher": "SWDist",
+  "version": "1.0",
+  "revision": 1,
+  "description": "Nur für automatische Tests: schreibt HKLM:\\SOFTWARE\\SWDistE2E.",
+  "architecture": "x64",
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Registry",
+    "key": "HKLM:\\SOFTWARE\\SWDistE2E",
+    "valueName": "Version",
+    "operator": "Equals",
+    "value": "1.0"
+  },
+  "requirements": {},
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 15,
+  "catalog": {
+    "visible": true,
+    "category": "Test",
+    "icon": null
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.8"
+  }
+}

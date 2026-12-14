@@ -26,19 +26,38 @@ function Get-SWDistConfig {
     <#
         Lädt die Config vom Share und cached sie. Ist eine Datei ungültig oder der Share offline,
         wird die letzte gültige Config aus dem Cache verwendet.
+        Mit Signaturprüfung (agent.json "signing") gilt eine Datei auch dann als ungültig, wenn ihre Signatur fehlt
+        oder falsch ist (Enforce) oder wenn sie älter signiert ist als der zuletzt akzeptierte Stand (Rollback-Schutz).
     #>
-    param([string]$SharePath, [bool]$Online, [Parameter(Mandatory)][string]$CacheDir)
+    param([string]$SharePath, [bool]$Online, [Parameter(Mandatory)][string]$CacheDir, $Signing = $script:SWDistSigning)
     $names = @('framework', 'rings', 'categories', 'assignments', 'clients')
     $required = @{ framework = $null; rings = 'rings'; categories = 'categories'; assignments = 'assignments'; clients = 'clients' }
     $config = @{}
     $fresh = @{}
     $valid = $true
+    $mode = Get-SWDistSigningMode $Signing
+    $seenFile = Join-Path $CacheDir 'signatures.json'
+    $seen = ConvertTo-SWDistHashtable (Read-SWDistJson -Path $seenFile)
+    if (-not $seen) { $seen = @{} }
+    $signedAt = @{}
     if ($Online) {
         foreach ($n in $names) {
             $path = Join-SWDistPath $SharePath "Repository\Config\$n.json"
             try {
-                $obj = Read-SWDistJson -Path $path
+                $read = Read-SWDistVerifiedJson -Path $path -RelativePath "Repository/Config/$n.json" -Signing $Signing
+                $obj = if ($read) { $read.Object } else { $null }
                 if ($null -eq $obj) { throw 'fehlt' }
+                if ($read.SignedAt) {
+                    $last = [datetime]::MinValue
+                    $hasLast = $seen[$n] -and [datetime]::TryParseExact([string]$seen[$n], $script:SWDistSigTimeFormat, [System.Globalization.CultureInfo]::InvariantCulture,
+                        ([System.Globalization.DateTimeStyles]::AdjustToUniversal -bor [System.Globalization.DateTimeStyles]::AssumeUniversal), [ref]$last)
+                    if ($hasLast -and $read.SignedAt -lt $last) {
+                        $msg = "älter signiert ($($read.SignedAt.ToString('s'))Z) als der zuletzt akzeptierte Stand ($($last.ToString('s'))Z)"
+                        if ($mode -eq 'Enforce') { throw $msg }
+                        Write-SWDistLog "Config $n.json $msg (Audit)" -Severity Warning -Component Signing
+                    }
+                    $signedAt[$n] = $read.SignedAt
+                }
                 if ($required[$n] -and $null -eq $obj.PSObject.Properties[$required[$n]]) { throw "Eigenschaft '$($required[$n])' fehlt" }
                 $fresh[$n] = $obj
             } catch {
@@ -51,7 +70,9 @@ function Get-SWDistConfig {
         foreach ($n in $names) {
             Write-SWDistJson -Path (Join-Path $CacheDir "$n.json") -InputObject $fresh[$n]
             $config[$n] = $fresh[$n]
+            if ($signedAt[$n]) { $seen[$n] = $signedAt[$n].ToString($script:SWDistSigTimeFormat, [System.Globalization.CultureInfo]::InvariantCulture) }
         }
+        if ($signedAt.Count -gt 0) { Write-SWDistJson -Path $seenFile -InputObject $seen }
         $config['source'] = 'Share'
         return $config
     }
@@ -70,7 +91,8 @@ function Get-SWDistPackageInfo {
     #>
     param(
         [Parameter(Mandatory)][string]$Id, $Version, [int]$Revision = 0,
-        [string]$SharePath, [bool]$Online, [Parameter(Mandatory)][string]$MetaCache
+        [string]$SharePath, [bool]$Online, [Parameter(Mandatory)][string]$MetaCache,
+        $Signing = $script:SWDistSigning
     )
     $pkgRoot = $null
     if ($SharePath) { $pkgRoot = Join-SWDistPath $SharePath "Repository\Packages\$Id" }
@@ -94,7 +116,9 @@ function Get-SWDistPackageInfo {
     $dir = $null
     if ($Online) {
         $dir = Join-Path $pkgRoot $key
-        $pkg = Read-SWDistJson -Path (Join-Path $dir 'package.json')
+        # Signaturprüfung (Enforce) wirft hier: ein manipuliertes Paket wird weder installiert noch gecacht.
+        $read = Read-SWDistVerifiedJson -Path (Join-Path $dir 'package.json') -RelativePath "Repository/Packages/$Id/$key/package.json" -Signing $Signing
+        if ($read) { $pkg = $read.Object }
         if ($pkg) { Write-SWDistJson -Path $metaFile -InputObject $pkg }
     }
     if (-not $pkg) { $pkg = Read-SWDistJson -Path $metaFile }
@@ -260,7 +284,7 @@ function Send-SWDistReport {
         $last = ConvertTo-SWDistDate $State['registerSentAt']
         if ($null -eq $last -or $last -lt (Get-Date).AddDays(-1)) {
             $serial = ''
-            try { $serial = [string](Get-CimInstance Win32_BIOS).SerialNumber } catch { }
+            try { $serial = [string](Get-CimInstance Win32_BIOS).SerialNumber } catch { Write-Verbose "Seriennummer nicht lesbar: $($_.Exception.Message)" }
             $reg = [pscustomobject]@{
                 clientId = $Identity.ClientId; hostname = $Facts.Hostname; serialNumber = $serial
                 manufacturer = $Facts.Manufacturer; model = $Facts.Model; chassis = $Facts.Chassis
@@ -324,6 +348,10 @@ function Invoke-SWDistAgent {
         $settings = Read-SWDistJson -Path $paths.Settings
         if (-not $settings) { throw "Einstellungen $($paths.Settings) fehlen. Agent nicht eingerichtet?" }
         $sharePath = [string]$settings.sharePath
+        $script:SWDistSigning = Get-SWDistProperty $settings 'signing'
+        $sigMode = Get-SWDistSigningMode $script:SWDistSigning
+        if ($sigMode -eq 'Off') { Write-SWDistLog 'Signaturprüfung ist aus (agent.json "signing"). Für den Produktivbetrieb Enforce einschalten.' -Severity Warning -Component Signing }
+        else { Write-SWDistLog "Signaturprüfung: $sigMode" -Component Signing }
 
         $online = Connect-SWDistShare -SharePath $sharePath -CredentialFile $paths.Credential
         Write-SWDistLog "Share $sharePath erreichbar: $online"
@@ -375,7 +403,12 @@ function Invoke-SWDistAgent {
 
         $catalog = $null
         if ($online) {
-            $catalog = Read-SWDistJson -Path (Join-SWDistPath $sharePath 'Repository\Catalog\catalog.json')
+            try {
+                $read = Read-SWDistVerifiedJson -Path (Join-SWDistPath $sharePath 'Repository\Catalog\catalog.json') -RelativePath 'Repository/Catalog/catalog.json'
+                if ($read) { $catalog = $read.Object }
+            } catch {
+                Write-SWDistLog "Katalog: $($_.Exception.Message). Verwende Cache." -Severity Error -Component Signing
+            }
             if ($catalog) { Write-SWDistJson -Path (Join-Path $paths.ConfigCache 'catalog.json') -InputObject $catalog }
         }
         if (-not $catalog) { $catalog = Read-SWDistJson -Path (Join-Path $paths.ConfigCache 'catalog.json') }
@@ -438,7 +471,7 @@ function Invoke-SWDistAgent {
                     -Now (Get-Date) -RetryHours $retryHours -Action $a.Action | Out-Null
                 if ($r.Result -eq 'SuccessReboot') { $state['pendingRebootSince'] = (Get-Date).ToString('s') }
                 if ($r.Result -in @('Failed', 'DetectionMismatch')) { $runResult = 'PartialFailure' }
-                try { $detection[$a.Id] = Get-SWDistDetectionResult -Info $info -Intent ($desired | Where-Object { $_.Id -eq $a.Id } | Select-Object -First 1).Intent -Paths $paths } catch { }
+                try { $detection[$a.Id] = Get-SWDistDetectionResult -Info $info -Intent ($desired | Where-Object { $_.Id -eq $a.Id } | Select-Object -First 1).Intent -Paths $paths } catch { Write-SWDistLog "Detection nach Aktion fehlgeschlagen: $($_.Exception.Message)" -Severity Warning -Component Detection }
             }
             if ($PlanOnly) { break }
             # Weitere Runde nur, wenn während des Laufs neue Self-Service-Aufträge eingegangen sind.

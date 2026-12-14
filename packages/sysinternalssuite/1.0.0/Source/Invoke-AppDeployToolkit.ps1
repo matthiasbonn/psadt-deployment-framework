@@ -42,7 +42,7 @@ $adtSession = @{
     InstallTitle = ''
     DeployAppScriptFriendlyName = $MyInvocation.MyCommand.Name
     DeployAppScriptParameters = $PSBoundParameters
-    DeployAppScriptVersion = '4.1.7'
+    DeployAppScriptVersion = '4.1.8'
 }
 
 function Install-ADTDeployment
@@ -60,6 +60,8 @@ function Install-ADTDeployment
     $installerPath = Join-Path -Path $adtSession.DirFiles -ChildPath 'SysinternalsSuite.zip'
     if (-not (Test-Path -LiteralPath $installerPath -PathType Leaf)) { throw "Expected installer not found: $installerPath" }
     $installPath = Join-Path $env:ProgramFiles 'Sysinternals Suite'; New-Item -ItemType Directory -Force -Path $installPath | Out-Null; Expand-Archive -LiteralPath $installerPath -DestinationPath $installPath -Force
+    # Versionsmarke für detect.ps1 (die Suite selbst hat keine Gesamtversion)
+    Set-Content -LiteralPath (Join-Path $installPath 'swdist.version') -Value $adtSession.AppVersion -Encoding ASCII
 
     $adtSession.InstallPhase = "Post-$($adtSession.DeploymentType)"
 }
@@ -103,11 +105,11 @@ try
     if (Test-Path -LiteralPath "$PSScriptRoot\PSAppDeployToolkit\PSAppDeployToolkit.psd1" -PathType Leaf)
     {
         Get-ChildItem -LiteralPath "$PSScriptRoot\PSAppDeployToolkit" -Recurse -File | Unblock-File -ErrorAction Ignore
-        Import-Module -FullyQualifiedName @{ ModuleName = "$PSScriptRoot\PSAppDeployToolkit\PSAppDeployToolkit.psd1"; Guid = '8c3c366b-8606-4576-9f2d-4051144f7ca2'; ModuleVersion = '4.1.7' } -Force
+        Import-Module -FullyQualifiedName @{ ModuleName = "$PSScriptRoot\PSAppDeployToolkit\PSAppDeployToolkit.psd1"; Guid = '8c3c366b-8606-4576-9f2d-4051144f7ca2'; ModuleVersion = '4.1.8' } -Force
     }
     else
     {
-        Import-Module -FullyQualifiedName @{ ModuleName = 'PSAppDeployToolkit'; Guid = '8c3c366b-8606-4576-9f2d-4051144f7ca2'; ModuleVersion = '4.1.7' } -Force
+        Import-Module -FullyQualifiedName @{ ModuleName = 'PSAppDeployToolkit'; Guid = '8c3c366b-8606-4576-9f2d-4051144f7ca2'; ModuleVersion = '4.1.8' } -Force
     }
     $iadtParams = Get-ADTBoundParametersAndDefaultValues -Invocation $MyInvocation
     $adtSession = Remove-ADTHashtableNullOrEmptyValues -Hashtable $adtSession

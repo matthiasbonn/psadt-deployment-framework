@@ -76,7 +76,7 @@ Testpakete: 7-Zip (MSI, Required), Notepad++ (EXE, Available), ein Paket mit abs
 
 | # | Fall | Erwartung |
 | --- | --- | --- |
-| F1 | `Publish-SWDistBootstrap` mit dem echten `PackageScaffold` | `Repository\Bootstrap\psadt-4.1.7\bootstrap.zip` + `bootstrap.json` mit PSADT-Version |
+| F1 | `Publish-SWDistBootstrap -Path .\bootstrap\psadt-4.1.8 -Id psadt-4.1.8` | `Repository\Bootstrap\psadt-4.1.8\bootstrap.zip` + `bootstrap.json` mit PSADT-Version 4.1.8 |
 | F2 | `ConvertFrom-SWDistTierheimRepository -Area 12-Tierheim` | 9 Pakete im Staging, Warnungen nur bei echten Widersprüchen |
 | F3 | GIMP veröffentlichen und für Client A zuweisen | Agent ergänzt Bootstrap im Cache, Installation still, `detect.ps1` meldet installiert |
 | F4 | `bootstrap.zip` auf dem Share austauschen | Client verweigert (SHA-256), Status Failed |
@@ -84,6 +84,22 @@ Testpakete: 7-Zip (MSI, Required), Notepad++ (EXE, Available), ein Paket mit abs
 | F6 | `Import-SWDistTierheimCatalog`, Client in Ring 3 | Ring 0–2 bekommen die Katalogversion, Ring 3 nichts |
 | F7 | `Set-SWDistClient -Pin`/`-Block` | Pin installiert die gepinnte Version; Block: Paket wird nicht mehr installiert und verschwindet aus dem Katalog, vorhandene Installation bleibt |
 | F8 | `New-SWDistStatusReport` | HTML zeigt alle Clients, Fehler rot, neue Clients als Hinweis |
+
+## G: Signierung und Paketbestand (0.5.0)
+
+Automatisch vorab: `.\tests\Invoke-SWDistTests.ps1 -E2E` in der VM ([Anleitung](08-VM-Testanleitung.md)).
+
+| # | Fall | Erwartung |
+| --- | --- | --- |
+| G1 | `Enable-SWDistSigning`, Client mit `-TrustedThumbprint` (Enforce) | `Test-SWDistRepositorySignature` ohne Fehler, Agent-Log „Signaturprüfung: Enforce“, Installation wie in A4 |
+| G2 | `assignments.json` auf dem Share von Hand ändern (ohne Admin-Modul) | Client arbeitet mit dem letzten gültigen Stand, Log „Signaturprüfung … fehlgeschlagen“ |
+| G3 | Ältere `assignments.json` + `.sig` aus `Admin\History` zurückkopieren | Client lehnt ab („älter signiert“) |
+| G4 | Fremdes Zertifikat signiert `package.json` neu | Paket wird nicht installiert, Status Failed |
+| G5 | Client im Modus Audit, Fall G2 | Client verwendet die Änderung, Warnung im Log |
+| G6 | Admin-PC ohne Zertifikat: `Add-SWDistAssignment` | bricht ab („Signierung ist auf diesem Share Pflicht“), nichts geschrieben |
+| G7 | `New-SWDistPackageVersion -Path .\packages\notepadplusplus\1.0.0 -InstallerPath <npp-Installer>` | neuer Ordner mit der Version aus dem Installer, `Test-SWDistPackageReadiness` leer, Installation + Detection mit Mindestversion |
+| G8 | `Publish-SWDistPackage .\packages\notepadplusplus\1.0.0` | verweigert („AppVersion 'Current'“) |
+| G9 | Windows Terminal (MSIX) installieren und deinstallieren | Detection über `Get-AppxProvisionedPackage`, nach Deinstallation nicht mehr bereitgestellt |
 
 ## Messwerte für die Entscheidung nach dem PoC
 

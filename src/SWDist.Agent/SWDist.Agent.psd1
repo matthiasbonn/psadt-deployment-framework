@@ -1,6 +1,6 @@
 ﻿@{
     RootModule        = 'SWDist.Agent.psm1'
-    ModuleVersion     = '0.4.0'
+    ModuleVersion     = '0.5.0'
     GUID              = '5b0f1d7e-6a43-4c55-9e0a-0c9d3c2b7a11'
     Author            = 'SWDist PoC'
     Description       = 'SWDist Client-Agent: Pull-basierte Softwareverteilung mit PSADT v4 über einen SMB-Share (PoC).'

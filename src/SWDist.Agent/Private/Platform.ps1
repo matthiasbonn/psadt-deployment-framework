@@ -188,6 +188,7 @@ function Connect-SWDistShare {
         Verbindet den Share ohne Laufwerksbuchstaben. Ohne Anmeldedatei wird nur die Erreichbarkeit geprüft
         (z. B. wenn der Share für das Computerkonto lesbar ist).
     #>
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', 'CredentialFile', Justification = 'Pfad zur DPAPI-geschützten Datei, kein Kennwort')]
     [CmdletBinding()]
     param([Parameter(Mandatory)][string]$SharePath, [string]$CredentialFile)
     if ($CredentialFile -and (Test-Path -LiteralPath $CredentialFile)) {
@@ -417,7 +418,7 @@ function Get-SWDistQueueRequests {
     $result = New-Object System.Collections.Generic.List[object]
     foreach ($f in (Get-ChildItem -LiteralPath $QueuePath -Filter '*.json' -File | Sort-Object LastWriteTime | Select-Object -First 50)) {
         $owner = 'unbekannt'
-        try { $owner = (Get-Acl -LiteralPath $f.FullName).Owner } catch { }
+        try { $owner = (Get-Acl -LiteralPath $f.FullName).Owner } catch { Write-Verbose "Besitzer von $($f.Name) nicht lesbar: $($_.Exception.Message)" }
         $req = $null
         try {
             if ($f.Length -le 4KB) { $req = Read-SWDistJson -Path $f.FullName }

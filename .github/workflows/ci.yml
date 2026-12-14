@@ -1,0 +1,89 @@
+# CI für SWDist: Analyse (PSScriptAnalyzer), Tests unter Windows PowerShell 5.1 und pwsh 7 auf Windows
+# (inklusive Ende-zu-Ende-Lauf mit echtem PSADT), Logik-Tests auf Linux.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: PSScriptAnalyzer
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer installieren
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force
+      - name: Analyse (Regeln in PSScriptAnalyzerSettings.psd1, Ziel PS 5.1 und 7)
+        run: |
+          $r = foreach ($p in 'src', 'setup', 'tests') { Invoke-ScriptAnalyzer -Path $p -Recurse -Settings ./PSScriptAnalyzerSettings.psd1 }
+          $r | Format-Table ScriptName, Line, RuleName, Message -AutoSize -Wrap | Out-String -Width 220 | Write-Host
+          foreach ($f in $r) { Write-Host "::error file=$($f.ScriptPath),line=$($f.Line)::$($f.RuleName): $($f.Message)" }
+          if (@($r).Count) { throw "$(@($r).Count) Befunde" }
+
+  test-windows:
+    name: Tests ${{ matrix.name }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows PowerShell 5.1
+            shell: powershell
+            id: ps51
+          - name: PowerShell 7
+            shell: pwsh
+            id: pwsh
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    env:
+      SWDIST_E2E: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pester installieren
+        run: |
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          if (-not (Get-Module -ListAvailable Pester | Where-Object Version -ge '5.5.0')) {
+            Install-PackageProvider NuGet -MinimumVersion 2.8.5.201 -Force -Scope CurrentUser | Out-Null
+            Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          }
+      - name: Tests (inkl. Windows-Plattform und Ende-zu-Ende mit PSADT 4.1.8)
+        run: .\tests\Invoke-SWDistTests.ps1 -ResultPath "testResults-${{ matrix.id }}.xml" -Verbosity Normal
+      - name: Agent-Log bei Fehler anzeigen
+        if: failure()
+        run: Get-ChildItem $env:TEMP -Recurse -Filter SWDistAgent.log -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "== $($_.FullName)"; Get-Content $_.FullName -Tail 200 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testResults-${{ matrix.id }}
+          path: testResults-${{ matrix.id }}.xml
+
+  test-linux:
+    name: Logik-Tests (pwsh auf Linux)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pester installieren
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force
+      - name: Tests
+        run: ./tests/Invoke-SWDistTests.ps1 -Verbosity Normal

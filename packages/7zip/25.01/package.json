@@ -49,6 +49,6 @@
     "note": "Version auf 25.01 korrigiert: Skript installiert 7z2501-x64.msi, detection.ps1 erwartet 25.01 (package.json.txt nannte 23.01)."
   },
   "bootstrap": {
-    "id": "psadt-4.1.7"
+    "id": "psadt-4.1.8"
   }
 }

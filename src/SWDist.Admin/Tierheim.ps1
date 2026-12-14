@@ -60,7 +60,7 @@ function ConvertFrom-SWDistTierheimPackage {
         - mit -Bootstrap verweist das Paket auf einen zentralen PSADT-Bootstrap (Publish-SWDistBootstrap)
         Danach prüfen und mit Publish-SWDistPackage veröffentlichen.
     .EXAMPLE
-        ConvertFrom-SWDistTierheimPackage -Path C:\Repo\12-Tierheim\GIMP\1.0.0 -Bootstrap psadt-4.1.7
+        ConvertFrom-SWDistTierheimPackage -Path C:\Repo\12-Tierheim\GIMP\1.0.0 -Bootstrap psadt-4.1.8
     #>
     [CmdletBinding(SupportsShouldProcess)]
     param(
@@ -163,7 +163,7 @@ function ConvertFrom-SWDistTierheimRepository {
     .SYNOPSIS
         Übernimmt alle Paketordner eines Tierheim-Repositories (<Bereich>\<Paket>\<Version>) nach Admin\Staging.
     .EXAMPLE
-        ConvertFrom-SWDistTierheimRepository -RepositoryRoot C:\Repo -Bootstrap psadt-4.1.7 | Format-Table Id, Version, Warnings
+        ConvertFrom-SWDistTierheimRepository -RepositoryRoot C:\Repo -Bootstrap psadt-4.1.8 | Format-Table Id, Version, Warnings
     .EXAMPLE
         ConvertFrom-SWDistTierheimRepository -RepositoryRoot C:\Repo -Area '12-Tierheim' -WhatIf
     #>

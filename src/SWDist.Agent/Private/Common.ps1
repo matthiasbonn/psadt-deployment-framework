@@ -93,16 +93,18 @@ function Write-SWDistJson {
     <#
         Schreibt JSON atomar: temporäre Datei im Zielordner, dann Umbenennen.
         Mit -NoAtomic direkt schreiben (für Inbox-Ordner ohne Lese-/Löschrecht).
+        Mit -Text wird der fertige JSON-Text unverändert geschrieben (für signierte Dateien: signiert wird genau dieser Text).
     #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string]$Path,
-        [Parameter(Mandatory)][AllowNull()]$InputObject,
+        [AllowNull()]$InputObject,
         [int]$Depth = 12,
-        [switch]$NoAtomic
+        [switch]$NoAtomic,
+        [string]$Text
     )
     $Path = Resolve-SWDistFsPath $Path
-    $json = ConvertTo-Json -InputObject $InputObject -Depth $Depth
+    $json = if ($PSBoundParameters.ContainsKey('Text')) { $Text } else { ConvertTo-Json -InputObject $InputObject -Depth $Depth }
     $dir  = Split-Path -Path $Path -Parent
     if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -Path $dir -ItemType Directory -Force | Out-Null }
     if ($NoAtomic) {
