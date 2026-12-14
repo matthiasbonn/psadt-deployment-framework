@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "clientconfig-inventoryreport",
+  "name": "ClientConfig-InventoryReport",
+  "publisher": "",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "Generates local hardware, firmware, OS, TPM, BitLocker, and software inventory reports.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 200,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": false,
+    "category": "Inventory",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "08-Inventory/ClientConfig-InventoryReport/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "Configuration",
+    "installerFile": "",
+    "sourceUrl": "",
+    "convertedAt": "2026-12-14T11:09:14"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

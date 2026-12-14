@@ -1,7 +1,0 @@
-﻿Place installer source here:
-
-PowerToysSetup-x64.exe
-
-Source:
-https://github.com/microsoft/PowerToys/releases
-

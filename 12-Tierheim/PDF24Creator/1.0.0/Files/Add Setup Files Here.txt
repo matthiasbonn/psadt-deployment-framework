@@ -1,9 +1,0 @@
-﻿Place this installer here before packaging:
-
-pdf24-creator-11.30.1-x64.msi
-
-Source:
-https://tools.pdf24.org/de/creator
-
-Silent install:
-/qn /norestart

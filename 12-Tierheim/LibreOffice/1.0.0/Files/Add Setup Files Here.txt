@@ -1,9 +1,0 @@
-﻿Place this installer here before packaging:
-
-LibreOffice_26.2.4_Win_x86-64.msi
-
-Source:
-https://www.libreoffice.org/download/
-
-Silent install:
-/qn /norestart CREATEDESKTOPLINK=0 REGISTER_ALL_MSO_TYPES=0

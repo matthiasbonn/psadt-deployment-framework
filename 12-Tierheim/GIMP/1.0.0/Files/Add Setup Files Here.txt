@@ -1,9 +1,0 @@
-﻿Place this installer here before packaging:
-
-gimp-3.2.4-setup.exe
-
-Source:
-https://www.gimp.org/
-
-Silent install:
-/VERYSILENT /NORESTART /ALLUSERS

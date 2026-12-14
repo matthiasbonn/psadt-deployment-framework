@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "defaultRing": 2,
+  "rings": [
+    { "id": 0, "name": "Test",     "delayDays": 0 },
+    { "id": 1, "name": "Pilot",    "delayDays": 2 },
+    { "id": 2, "name": "Breit",    "delayDays": 7 },
+    { "id": 3, "name": "Kritisch", "delayDays": null }
+  ]
+}

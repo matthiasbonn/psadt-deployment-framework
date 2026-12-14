@@ -1,9 +1,0 @@
-﻿Place this installer here before packaging:
-
-darktable-5.6.0-win64.exe
-
-Source:
-https://www.darktable.org/install/
-
-Silent install:
-/S

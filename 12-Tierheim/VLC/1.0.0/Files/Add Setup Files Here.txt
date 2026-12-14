@@ -1,9 +1,0 @@
-﻿Place this installer here before packaging:
-
-vlc-3.0.23-win64.msi
-
-Source:
-https://www.videolan.org/vlc/
-
-Silent install:
-/qn /norestart

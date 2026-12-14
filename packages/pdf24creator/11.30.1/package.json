@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "pdf24creator",
+  "name": "PDF24Creator",
+  "publisher": "",
+  "version": "11.30.1",
+  "revision": 1,
+  "description": "Offline PDF toolbox for merging, compressing, scanning, OCR, and preparing shelter documents.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 700,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": true,
+    "category": "Tierheim",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "12-Tierheim/PDF24Creator/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "MSI",
+    "installerFile": "pdf24-creator-11.30.1-x64.msi",
+    "sourceUrl": "https://tools.pdf24.org/de/creator",
+    "convertedAt": "2026-12-14T11:09:15"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

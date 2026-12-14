@@ -1,0 +1,36 @@
+{
+  "clientId": "TIERHEIM-PC-001",
+  "ring": "pilot",
+  "deploymentGroups": [
+    "tierheim-standard",
+    "tierheim-office"
+  ],
+  "features": [
+    "windows",
+    "x64",
+    "office-pc"
+  ],
+  "maintenanceWindows": [
+    {
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "start": "20:00",
+      "end": "06:00"
+    },
+    {
+      "days": ["Saturday", "Sunday"],
+      "start": "00:00",
+      "end": "23:59"
+    }
+  ],
+  "blockedPackages": [],
+  "packagePins": {
+  },
+  "rebootPolicy": {
+    "allowAutomaticReboot": false,
+    "onlyInMaintenanceWindow": true,
+    "delaySeconds": 300
+  },
+  "shareRoot": "\\\\SERVER\\SoftwareDeployment\\12-Tierheim",
+  "localRoot": "C:\\ProgramData\\TierheimDeployment",
+  "writeShareState": true
+}

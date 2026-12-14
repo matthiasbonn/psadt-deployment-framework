@@ -1,0 +1,46 @@
+# Zeilenenden: PowerShell 5.1 und Windows-Werkzeuge erwarten CRLF.
+# Git speichert Text normalisiert (LF) und checkt mit dem hier festgelegten
+# Zeilenende aus, unabhängig von core.autocrlf.
+* text=auto
+
+*.ps1   text eol=crlf
+*.psm1  text eol=crlf
+*.psd1  text eol=crlf
+*.ps1xml text eol=crlf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.reg   text eol=crlf
+*.inf   text eol=crlf
+*.config text eol=crlf
+*.xml   text eol=crlf
+*.adml  text eol=crlf
+*.admx  text eol=crlf
+*.txt   text eol=crlf
+
+*.json  text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+
+# Binaries nie anfassen
+*.exe  binary
+*.dll  binary
+*.pdb  binary
+*.msi  binary
+*.msp  binary
+*.msu  binary
+*.cab  binary
+*.zip  binary
+*.7z   binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary
+*.cer  binary
+*.pfx  binary
+*.ppkg binary
+
+# Hinweis PSADT-Bootstrap (bootstrap/): Die signierten psm1/psd1 kommen von PSADT mit CRLF.
+# Die Regeln oben checken sie wieder mit CRLF aus, damit die Authenticode-Signaturen gültig bleiben.

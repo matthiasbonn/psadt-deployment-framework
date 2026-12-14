@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "vlc",
+  "name": "VLC",
+  "publisher": "",
+  "version": "3.0.23",
+  "revision": 1,
+  "description": "Reliable media playback for phone, camera, training, and documentation videos.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 340,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": true,
+    "category": "Tierheim",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "12-Tierheim/VLC/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "MSI",
+    "installerFile": "vlc-3.0.23-win64.msi",
+    "sourceUrl": "https://www.videolan.org/vlc/",
+    "convertedAt": "2026-12-14T11:09:15"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

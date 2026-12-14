@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "7zip",
+  "name": "7-Zip",
+  "publisher": "Igor Pavlov",
+  "version": "24.09",
+  "revision": 1,
+  "description": "Packprogramm für ZIP, 7z, RAR",
+  "architecture": "x64",
+  "psadtVersion": "4.1.8",
+  "install":   { "deploymentType": "Install",   "deployMode": "Auto" },
+  "uninstall": { "deploymentType": "Uninstall", "deployMode": "Silent" },
+  "repair":    { "deploymentType": "Repair",    "deployMode": "Silent" },
+  "detection": {
+    "type": "MsiProductCode",
+    "productCode": "{23170F69-40C1-2702-2409-000001000000}"
+  },
+  "uninstallDetection": {
+    "type": "UninstallEntry",
+    "displayName": "7-Zip*"
+  },
+  "requirements": { "minOsBuild": 19045, "freeDiskMB": 200, "architecture": ["x64"] },
+  "dependencies": [],
+  "supersedes": [ { "id": "7zip", "versionBelow": "24.09", "action": "Upgrade" } ],
+  "maxRuntimeMinutes": 30,
+  "successExitCodes": [],
+  "catalog": { "visible": true, "category": "Werkzeuge", "icon": null }
+}

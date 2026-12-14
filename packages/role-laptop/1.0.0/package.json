@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "role-laptop",
+  "name": "Role-Laptop",
+  "publisher": "",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "Role bundle definition for laptop clients.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 200,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [
+    "clientconfig-bitlocker-local",
+    "clientconfig-powermanagement",
+    "clientconfig-windowshellopolicy",
+    "pclouddrive",
+    "clientconfig-pcloud",
+    "clientconfig-entrareadinessreport"
+  ],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": false,
+    "category": "Onboarding",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "10-Onboarding/Role-Laptop/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "Configuration",
+    "installerFile": "",
+    "sourceUrl": "",
+    "convertedAt": "2026-12-14T11:09:14"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

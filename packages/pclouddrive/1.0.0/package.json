@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "pclouddrive",
+  "name": "PCloudDrive",
+  "publisher": "",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "pCloud Drive client installer package.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 200,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": true,
+    "category": "Backup",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "03-Backup/PCloudDrive/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "EXE",
+    "installerFile": "pCloudDriveSetup.exe",
+    "sourceUrl": "https://www.pcloud.com/download-free-online-cloud-file-storage.html",
+    "convertedAt": "2026-12-14T11:09:14"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

@@ -1,7 +1,0 @@
-﻿Place installer source here:
-
-GoogleChromeStandaloneEnterprise64.msi
-
-Source:
-https://chromeenterprise.google/browser/download/
-

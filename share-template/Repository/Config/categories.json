@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    { "id": "Alle",        "rule": { "type": "All" } },
+    { "id": "Admin",       "rule": { "type": "Register" } },
+    { "id": "Buchhaltung", "rule": { "type": "Register" } },
+    { "id": "Marketing",   "rule": { "type": "Register" } },
+    { "id": "Notebooks",   "rule": { "type": "Chassis",  "value": "Laptop" } },
+    { "id": "Kiosk",       "rule": { "type": "Hostname", "value": "KIOSK-*" } },
+    { "id": "Win11",       "rule": { "type": "OS",       "minBuild": 22000 } },
+    { "id": "Werkstatt",   "rule": { "type": "Tag",      "value": "Werkstatt" } }
+  ]
+}

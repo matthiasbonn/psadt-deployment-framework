@@ -1,9 +1,0 @@
-﻿Place this installer here before packaging:
-
-ShareX-20.2.0-setup-x64.exe
-
-Source:
-https://getsharex.com/
-
-Silent install:
-/VERYSILENT /NORESTART /NORUN

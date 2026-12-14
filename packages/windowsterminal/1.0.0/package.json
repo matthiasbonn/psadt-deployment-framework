@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "windowsterminal",
+  "name": "WindowsTerminal",
+  "publisher": "",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "Modern terminal for PowerShell, Command Prompt, and administrative shell work.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 200,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": true,
+    "category": "Baseline",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "00-Baseline/WindowsTerminal/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "MSIX",
+    "installerFile": "Microsoft.WindowsTerminal.msixbundle",
+    "sourceUrl": "https://github.com/microsoft/terminal/releases",
+    "convertedAt": "2026-12-14T11:09:14"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

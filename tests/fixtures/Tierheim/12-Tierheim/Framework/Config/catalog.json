@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "deploymentName": "Tierheim PSADT Deployment",
+  "defaults": {
+    "enabled": true,
+    "entryPoint": "Invoke-AppDeployToolkit.exe",
+    "installArguments": "-DeploymentType Install -DeployMode Silent -SuppressRebootPassThru",
+    "detectionScript": "detection.ps1",
+    "successExitCodes": [0],
+    "softRebootExitCodes": [3010],
+    "hardRebootExitCodes": [1641],
+    "retryExitCodes": [1618],
+    "copyToLocalCache": true,
+    "requireHashManifest": true,
+    "manifestFile": "package-manifest.json",
+    "useBootstrap": true,
+    "bootstrapPath": "..\\Framework\\Bootstrap\\PackageScaffold",
+    "uninstallArguments": "-DeploymentType Uninstall -DeployMode Silent -SuppressRebootPassThru",
+    "preflight": {
+      "minimumDiskSpaceMb": 1024,
+      "requireNoPendingReboot": false,
+      "requireIdleSeconds": 0,
+      "requireACPower": false
+    }
+  },
+  "retryPolicy": {
+    "maxAttempts": 3,
+    "cooldownMinutes": 240
+  },
+  "rings": {
+    "dev": {
+      "description": "Frueher Test auf einzelnen Systemen."
+    },
+    "pilot": {
+      "description": "Kleine reale Testgruppe."
+    },
+    "broad": {
+      "description": "Normaler Rollout."
+    }
+  },
+  "packages": [
+    {
+      "id": "GIMP",
+      "displayName": "GIMP",
+      "enabled": true,
+      "folder": "GIMP",
+      "targets": {
+        "groups": ["tierheim-standard"],
+        "features": ["windows", "x64"]
+      },
+      "dependsOn": [],
+      "supersedes": [],
+      "allowDowngrade": false,
+      "rollbackVersion": "",
+      "blockedVersions": [],
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    },
+    {
+      "id": "IrfanView",
+      "displayName": "IrfanView",
+      "enabled": true,
+      "folder": "IrfanView",
+      "targets": {
+        "groups": ["tierheim-standard"],
+        "features": ["windows", "x64"]
+      },
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    },
+    {
+      "id": "ShareX",
+      "displayName": "ShareX",
+      "enabled": true,
+      "folder": "ShareX",
+      "targets": {
+        "groups": ["tierheim-standard"],
+        "features": ["windows", "x64"]
+      },
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    },
+    {
+      "id": "PDF24Creator",
+      "displayName": "PDF24 Creator",
+      "enabled": true,
+      "folder": "PDF24Creator",
+      "targets": {
+        "groups": ["tierheim-standard"],
+        "features": ["windows", "x64"]
+      },
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    },
+    {
+      "id": "VLC",
+      "displayName": "VLC media player",
+      "enabled": true,
+      "folder": "VLC",
+      "targets": {
+        "groups": ["tierheim-standard"],
+        "features": ["windows", "x64"]
+      },
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    },
+    {
+      "id": "LibreOffice",
+      "displayName": "LibreOffice",
+      "enabled": true,
+      "folder": "LibreOffice",
+      "targets": {
+        "groups": ["tierheim-office"],
+        "features": ["windows", "x64"]
+      },
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    },
+    {
+      "id": "Thunderbird",
+      "displayName": "Mozilla Thunderbird",
+      "enabled": true,
+      "folder": "Thunderbird",
+      "targets": {
+        "groups": ["tierheim-office"],
+        "features": ["windows", "x64"]
+      },
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    },
+    {
+      "id": "darktable",
+      "displayName": "darktable",
+      "enabled": true,
+      "folder": "darktable",
+      "targets": {
+        "groups": ["tierheim-media"],
+        "features": ["windows", "x64"]
+      },
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    },
+    {
+      "id": "Audacity",
+      "displayName": "Audacity",
+      "enabled": true,
+      "folder": "Audacity",
+      "targets": {
+        "groups": ["tierheim-media"],
+        "features": ["windows", "x64"]
+      },
+      "rings": {
+        "dev": "1.0.0",
+        "pilot": "1.0.0",
+        "broad": "1.0.0"
+      }
+    }
+  ]
+}

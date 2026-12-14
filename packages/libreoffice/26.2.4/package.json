@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "libreoffice",
+  "name": "LibreOffice",
+  "publisher": "",
+  "version": "26.2.4",
+  "revision": 1,
+  "description": "Office suite for forms, lists, letters, intake documents, and spreadsheet work.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 1800,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": true,
+    "category": "Tierheim",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "12-Tierheim/LibreOffice/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "MSI",
+    "installerFile": "LibreOffice_26.2.4_Win_x86-64.msi",
+    "sourceUrl": "https://www.libreoffice.org/download/",
+    "convertedAt": "2026-12-14T11:09:15"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

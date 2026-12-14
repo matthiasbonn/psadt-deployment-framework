@@ -1,7 +1,0 @@
-﻿Place installer source here:
-
-Bitwarden-Installer.exe
-
-Source:
-https://bitwarden.com/download/
-

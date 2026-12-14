@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "microsoftpowertoys",
+  "name": "MicrosoftPowerToys",
+  "publisher": "",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "Windows productivity utilities including PowerRename, Image Resizer, Text Extractor, Color Picker, and FancyZones.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 200,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": true,
+    "category": "Baseline",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "00-Baseline/MicrosoftPowerToys/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "EXE",
+    "installerFile": "PowerToysSetup-x64.exe",
+    "sourceUrl": "https://github.com/microsoft/PowerToys/releases",
+    "convertedAt": "2026-12-14T11:09:14"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

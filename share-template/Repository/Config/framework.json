@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "maintenanceWindows": [
+    { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "start": "12:00", "end": "13:00" },
+    { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "start": "18:00", "end": "23:59" },
+    { "days": ["Saturday", "Sunday"], "start": "00:00", "end": "23:59" }
+  ],
+  "retryHours": [2, 8, 24, 24],
+  "maxAttempts": 5,
+  "selfServiceRequestsPerHour": 10,
+  "cacheRetentionDays": 14,
+  "logMaxSizeKB": 2048,
+  "reboot": { "automatic": true, "onlyInMaintenanceWindow": true, "delayMinutes": 5 }
+}

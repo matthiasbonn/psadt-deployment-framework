@@ -1,7 +1,0 @@
-﻿Place installer source here:
-
-npp.x64.Installer.exe
-
-Source:
-https://notepad-plus-plus.org/downloads/
-

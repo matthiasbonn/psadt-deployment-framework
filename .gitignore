@@ -1,56 +1,59 @@
-# Installer binaries and downloaded payloads
+# SWDist – psadt-deployment-framework
 #
-# Keep PSADT scripts, metadata, detection scripts, documentation and placeholders
-# in Git. Keep the real installer payloads on the deployment share.
+# Im Repo: Code (src/), Tests, Doku, Share-Vorlage, PSADT-Bootstrap und alle
+# Paketdefinitionen (package.json, detect.ps1, Invoke-AppDeployToolkit.ps1,
+# SupportFiles-Skripte und -Configs).
+# Nicht im Repo: Installer-Binaries. Die liegen nur lokal bzw. auf dem Share
+# (Admin\Staging -> Repository\Packages).
 
-**/Files/**/*.exe
-**/Files/**/*.msi
-**/Files/**/*.msp
-**/Files/**/*.msu
-**/Files/**/*.appx
-**/Files/**/*.appxbundle
-**/Files/**/*.msix
-**/Files/**/*.msixbundle
-**/Files/**/*.cab
-**/Files/**/*.iso
-**/Files/**/*.zip
-**/Files/**/*.7z
-**/Files/**/*.rar
+# Installer und Payloads in packages/<id>/<version>/Source/Files
+packages/**/Files/**/*.exe
+packages/**/Files/**/*.msi
+packages/**/Files/**/*.msp
+packages/**/Files/**/*.msu
+packages/**/Files/**/*.mst
+packages/**/Files/**/*.appx
+packages/**/Files/**/*.appxbundle
+packages/**/Files/**/*.msix
+packages/**/Files/**/*.msixbundle
+packages/**/Files/**/*.cab
+packages/**/Files/**/*.iso
+packages/**/Files/**/*.zip
+packages/**/Files/**/*.7z
+packages/**/Files/**/*.rar
+packages/**/Files/**/*.wim
+packages/**/Files/**/*.esd
 
-# Download leftovers
-**/Files/**/*.crdownload
-**/Files/**/*.download
-**/Files/**/*.partial
-**/Files/**/*.tmp
+# Gleiche Binaries, falls sie in SupportFiles landen (Skripte/Configs bleiben drin)
+packages/**/SupportFiles/**/*.exe
+packages/**/SupportFiles/**/*.msi
+packages/**/SupportFiles/**/*.msp
+packages/**/SupportFiles/**/*.msu
+packages/**/SupportFiles/**/*.zip
+packages/**/SupportFiles/**/*.7z
 
-# Runtime output
-**/Framework/AdminWeb/Runtime/*
-!**/Framework/AdminWeb/Runtime/.gitkeep
-**/Framework/Runtime/*
-!**/Framework/Runtime/.gitkeep
-**/Framework/Logs/*
-!**/Framework/Logs/.gitkeep
-**/Framework/Reports/*.html
-!**/Framework/Reports/.gitkeep
-**/Framework/State/*.json
-!**/Framework/State/.gitkeep
+# Download-Reste
+*.crdownload
+*.download
+*.partial
+*.part
 
-# Local client overrides may contain machine-specific settings.
-**/Framework/Clients/*.json
-!**/Framework/Clients/.gitkeep
-
-# Backups created by AdminWeb JSON writes
+# Laufzeit- und Build-Ausgaben
+/out/
+/build/
+/releases/
+*.log
+TestResults*.xml
+testResults.xml
 *.bak
+*.tmp
 
-# Root-level generation scripts are local helpers and are not part of the repo.
-/*.ps1
-
-# Packages use a central PSADT bootstrap scaffold. Do not re-add per-package
-# toolkit copies. The repository-level Framework/Bootstrap/PackageScaffold is
-# intentionally versioned.
-[0-9][0-9]-*/*/*/Assets/
-[0-9][0-9]-*/*/*/Config/
-[0-9][0-9]-*/*/*/Strings/
-[0-9][0-9]-*/*/*/PSAppDeployToolkit/
-[0-9][0-9]-*/*/*/PSAppDeployToolkit.Extensions/
-[0-9][0-9]-*/*/*/Invoke-AppDeployToolkit.exe
+# Editor/OS
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

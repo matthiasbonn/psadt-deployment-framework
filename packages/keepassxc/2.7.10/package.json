@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "keepassxc",
+  "name": "KeePassXC",
+  "publisher": "",
+  "version": "2.7.10",
+  "revision": 1,
+  "description": "Password manager baseline package for shared shelter administration accounts and secure credential handling.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 240,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": true,
+    "category": "Baseline",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "00-Baseline/KeepassXC/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "MSI",
+    "installerFile": "KeePassXC-2.7.10-Win64.msi",
+    "sourceUrl": "https://keepassxc.org/",
+    "convertedAt": "2026-12-14T11:09:14"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}

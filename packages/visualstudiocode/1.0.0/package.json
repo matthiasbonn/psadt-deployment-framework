@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "visualstudiocode",
+  "name": "VisualStudioCode",
+  "publisher": "",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "Code and scripting editor for administration, package maintenance, and troubleshooting.",
+  "architecture": "x64",
+  "psadtVersion": null,
+  "install": {
+    "deploymentType": "Install",
+    "deployMode": "Silent"
+  },
+  "uninstall": {
+    "deploymentType": "Uninstall",
+    "deployMode": "Silent"
+  },
+  "repair": {
+    "deploymentType": "Repair",
+    "deployMode": "Silent"
+  },
+  "detection": {
+    "type": "Script"
+  },
+  "requirements": {
+    "minOsBuild": 19045,
+    "freeDiskMB": 200,
+    "architecture": [
+      "x64"
+    ]
+  },
+  "dependencies": [],
+  "supersedes": [],
+  "maxRuntimeMinutes": 60,
+  "catalog": {
+    "visible": true,
+    "category": "Baseline",
+    "icon": null
+  },
+  "origin": {
+    "framework": "Tierheim",
+    "path": "00-Baseline/VisualStudioCode/1.0.0",
+    "packageVersion": "1.0.0",
+    "installerType": "EXE",
+    "installerFile": "VSCodeSetup-x64.exe",
+    "sourceUrl": "https://code.visualstudio.com/Download",
+    "convertedAt": "2026-12-14T11:09:14"
+  },
+  "bootstrap": {
+    "id": "psadt-4.1.7"
+  }
+}
