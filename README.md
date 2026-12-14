@@ -8,10 +8,13 @@ Stand: **PoC 0.5.1** (14.12.2026), PowerShell 5.1, PSADT 4.1.8. Dieses Repositor
 
 **Tests:** 127 Funktionstests und 450 Konsistenzprüfungen des Paketbestands laufen überall. Dazu kommen 15 Windows-Tests ohne Mocks, davon ein Ende-zu-Ende-Lauf mit echtem PSADT und Signierung. Die CI führt alles unter Windows PowerShell 5.1 und PowerShell 7 aus. Auf einem echten Client mit SMB-Share ist der Code noch nicht gelaufen: siehe [VM-Testanleitung](docs/08-VM-Testanleitung.md) und [Testplan](docs/03-PoC-Testplan.md).
 
+> **Sie betreuen die IT ehrenamtlich, z. B. in einem Tierheim oder Verein, und kennen PSADT kaum?** Starten Sie mit dem **[Handbuch](docs/handbuch/README.md)**. Es erklärt die Begriffe in einfachen Worten, führt Schritt für Schritt durch die Einrichtung und enthält Rezepte für den Alltag. Die Abschnitte unten sind die technische Kurzfassung.
+
 ## Wo finde ich was?
 
 | Ich suche … | Datei |
 | --- | --- |
+| eine verständliche Anleitung für Einsteiger und Ehrenamtliche | [docs/handbuch/README.md](docs/handbuch/README.md) |
 | das Konzept | [docs/01-Architekturkonzept.md](docs/01-Architekturkonzept.md) (lebendes Original: [Claude Doc](https://claude.ai/artifact/97ux5nnTaqQNpdjK1Aqedc)) |
 | Entscheidungen, Abweichungen, Risiken | [docs/02-Entscheidungen.md](docs/02-Entscheidungen.md) |
 | den Testplan | [docs/03-PoC-Testplan.md](docs/03-PoC-Testplan.md) |
@@ -40,7 +43,7 @@ Stand: **PoC 0.5.1** (14.12.2026), PowerShell 5.1, PSADT 4.1.8. Dieses Repositor
 | `examples/packages/` | Beispiel-`package.json` (7-Zip) und PSADT-Konvention für Deadlines |
 | `tests/` | Pester-5-Tests, Start mit `tests/Invoke-SWDistTests.ps1` (`-E2E` in einer VM); `tests/Windows` = Tests ohne Mocks; `tests/fixtures` = Tierheim-Beispielpakete und das E2E-Testpaket |
 | `.github/workflows/ci.yml`, `PSScriptAnalyzerSettings.psd1` | CI: Analyse, Tests unter PS 5.1 und 7 (Windows) und Linux |
-| `docs/` | Konzept, Entscheidungen, Testplan, Review |
+| `docs/` | Konzept, Entscheidungen, Testplan, Review; `docs/handbuch/` = Handbuch für Einsteiger und Ehrenamtliche |
 
 ## Schnellstart im Testlabor
 

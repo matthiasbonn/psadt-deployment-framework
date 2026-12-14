@@ -1,5 +1,14 @@
 # Changelog
 
+## Unveröffentlicht
+
+**Neu**
+- **Handbuch für Ehrenamtliche** (`docs/handbuch/`): Doku für kleine NGOs ohne PSADT-Vorwissen. Grundbegriffe mit Alltagsvergleichen, Ersteinrichtung als Checkliste mit Erfolgskontrolle je Schritt, Rezepte für Alltagsaufgaben (Update verteilen, Notbremse, Software entfernen, Kategorien anpassen), Fehlerhilfe, Betriebsblatt-Vorlage für Übergaben, Ein-Seiten-Anleitung zum Software-Katalog für Mitarbeitende. README und `docs/README.md` verweisen darauf.
+
+**Behoben**
+- `packages/7zip/25.01`: `origin.installerFile` nannte `7z2301-x64.msi`, das Skript installiert `7z2501-x64.msi`. `Test-SWDistPackageReadiness` hätte den richtigen Installer als fehlend gemeldet, `New-SWDistPackageVersion` ihn unter falschem Namen abgelegt. Neuer Konsistenztest für alle Pakete.
+- `examples/packages/README.md` verwies auf eine nicht vorhandene Datei `Install-ADTDeployment.snippet.ps1`.
+
 ## 0.5.1 (14.12.2026)
 
 Deinstallation abgesichert.
