@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.5.1 (14.12.2026)
+
+Deinstallation abgesichert.
+
+**Geändert**
+- **Uninstall-Zuweisungen laufen über die Ringe:** `publishedAt` + `delayDays`, `ringOverrides` und die Notbremse (`Suspend-SWDistAssignment`) gelten jetzt auch für Deinstallationen. Bisher traf eine Uninstall-Zuweisung sofort alle Clients und ignorierte `halted`.
+  - Bis zur Freigabe im jeweiligen Ring gelten die übrigen Zuweisungen weiter, z. B. die bisherige Required-Zuweisung.
+  - `Add-SWDistAssignment -Intent Uninstall` setzt immer `publishedAt`. Uninstall-Zuweisungen ohne `publishedAt` (von Hand geschrieben) werden nicht mehr ausgeführt.
+  - Notfall: `-Immediate` bei `Add-`/`Set-SWDistAssignment` gibt eine Deinstallation sofort für alle Ringe frei. `halted` wirkt auch dann.
+  - Excluded und Client-Block wirken weiter sofort.
+
+**Neu**
+- **`uninstallDetection` für alle 70 Pakete:** versionsfrei, damit auch Versionen unter der Mindestversion entfernt werden und die Erfolgskontrolle nach der Deinstallation stimmt.
+  - Detection-Typ `UninstallEntry` kann `displayNameRegex` (regulärer Ausdruck) statt `displayName`.
+  - Detection-Typ `Script` kann über `file` ein eigenes Skript nutzen (z. B. `detect-uninstall.ps1`). `Publish-SWDistPackage` hasht und kopiert es mit.
+  - `Test-SWDistPackageDefinition` prüft `uninstallDetection` wie `detection`. `Publish-SWDistPackage` warnt bei Script-Detection ohne `uninstallDetection`.
+  - `New-SWDistPackage` legt eine versionsfreie `uninstallDetection` an.
+- Testplan B6 bis B9 für Deinstallationen.
+
+**Behoben**
+- `00-onboarding`: `detect.ps1` las `AgentVersion`, das Paket schreibt `Version`. Die Installation wurde nie erkannt. Außerdem gilt das Paket nach der Deinstallation (`Enabled = 0`) nicht mehr als installiert.
+
 ## 0.5.0 (14.12.2026)
 
 Vorbereitung auf den ersten echten Einsatz: Tests unter Windows, CI, Signierung, Paketbestand bereinigt.

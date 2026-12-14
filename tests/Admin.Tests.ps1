@@ -46,6 +46,32 @@ Describe 'Paket-Lifecycle' {
         Write-SWDistJson -Path (Join-Path $dir 'package.json') -InputObject $p
         { Publish-SWDistPackage -Path $dir } | Should -Throw '*productCode*'
     }
+    It 'veröffentlicht ein eigenes Uninstall-Detection-Skript mit Hash' {
+        $dir = New-FakeStagedPackage 'terminal' '1.0'
+        $p = Read-SWDistJson -Path (Join-Path $dir 'package.json')
+        $p.detection = [pscustomobject]@{ type = 'Script' }
+        $p.uninstallDetection = [pscustomobject]@{ type = 'Script'; file = 'detect-uninstall.ps1' }
+        Write-SWDistJson -Path (Join-Path $dir 'package.json') -InputObject $p
+        Set-Content -Path (Join-Path $dir 'detect.ps1') -Value 'exit 1'
+        { Publish-SWDistPackage -Path $dir 3>$null } | Should -Throw '*detect-uninstall.ps1 fehlt*'
+        Set-Content -Path (Join-Path $dir 'detect-uninstall.ps1') -Value 'exit 0'
+        Publish-SWDistPackage -Path $dir | Out-Null
+        $target = Join-Path $Share 'Repository/Packages/terminal/1.0-r1'
+        Join-Path $target 'detect.ps1' | Should -Exist
+        Join-Path $target 'detect-uninstall.ps1' | Should -Exist
+        $pub = Read-SWDistJson -Path (Join-Path $target 'package.json')
+        $pub.uninstallDetection.sha256 | Should -Be (Get-FileHash -LiteralPath (Join-Path $target 'detect-uninstall.ps1') -Algorithm SHA256).Hash
+        $pub.detection.sha256 | Should -Be (Get-FileHash -LiteralPath (Join-Path $target 'detect.ps1') -Algorithm SHA256).Hash
+    }
+    It 'prüft uninstallDetection wie detection' {
+        $p = [pscustomobject]@{ id = 'x'; version = '1'; revision = 1; detection = [pscustomobject]@{ type = 'File'; path = 'C:\x.exe' }
+            uninstallDetection = [pscustomobject]@{ type = 'UninstallEntry' } }
+        @(Test-SWDistPackageDefinition -Package $p) | Should -Contain 'uninstallDetection.displayName oder uninstallDetection.displayNameRegex fehlt'
+        $p.uninstallDetection = [pscustomobject]@{ type = 'Script'; file = '..\evil.ps1'; sha256 = 'x' }
+        @(Test-SWDistPackageDefinition -Package $p) | Should -Contain 'uninstallDetection.file ist kein gültiger Skriptname'
+        $p.uninstallDetection = [pscustomobject]@{ type = 'UninstallEntry'; displayNameRegex = '^X' }
+        @(Test-SWDistPackageDefinition -Package $p) | Should -BeNullOrEmpty
+    }
     It 'listet veröffentlichte Versionen' {
         @(Get-SWDistPackage -Id '7zip').Count | Should -Be 2
     }
@@ -95,6 +121,20 @@ Describe 'Zuweisungen und Vorschau' {
         $a.PSObject.Properties['ringOverrides'] | Should -BeNullOrEmpty
         $a.PSObject.Properties['deadline'] | Should -BeNullOrEmpty
         { Set-SWDistAssignment -Package 'gibtsnicht' -Category 'Alle' } | Should -Throw '*Keine passende*'
+    }
+    It 'Uninstall-Zuweisungen bekommen publishedAt und laufen über die Ringe' {
+        $u = Add-SWDistAssignment -Package 'winrar' -Category 'Alle' -Intent Uninstall -PublishedAt '2026-12-14'
+        $u.publishedAt | Should -Be '2026-12-14'
+        $u.PSObject.Properties['immediate'] | Should -BeNullOrEmpty
+        # PC-0142 steht in Ring 2 (delayDays 7)
+        @((Get-SWDistTargetPreview -Hostname 'PC-0142' -Date '2026-12-15').Desired | Where-Object Id -eq 'winrar').Count | Should -Be 0
+        ((Get-SWDistTargetPreview -Hostname 'PC-0142' -Date '2026-12-21').Desired | Where-Object Id -eq 'winrar').Intent | Should -Be 'Uninstall'
+        Set-SWDistAssignment -Package 'winrar' -Category 'Alle' -Intent Uninstall -Immediate | Out-Null
+        ((Get-SWDistTargetPreview -Hostname 'PC-0142' -Date '2026-12-15').Desired | Where-Object Id -eq 'winrar').Intent | Should -Be 'Uninstall'
+        Suspend-SWDistAssignment -Package 'winrar'
+        @((Get-SWDistTargetPreview -Hostname 'PC-0142' -Date '2026-12-15').Desired | Where-Object Id -eq 'winrar').Count | Should -Be 0
+        Remove-SWDistAssignment -Package 'winrar' -Category 'Alle' | Out-Null
+        { Add-SWDistAssignment -Package '7zip' -Version '24.09' -Category 'Alle' -Intent Available -Immediate } | Should -Throw '*nur für -Intent Uninstall*'
     }
     It 'sichert jede Config-Änderung in Admin\History' {
         @(Get-ChildItem (Join-Path $Share 'Admin/History') -Filter 'assignments_*.json').Count | Should -BeGreaterThan 1

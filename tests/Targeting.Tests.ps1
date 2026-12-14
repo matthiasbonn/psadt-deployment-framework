@@ -104,7 +104,13 @@ Describe 'Get-SWDistDesiredState' {
     { "package": "7zip", "version": "24.08", "revision": 1, "category": "Alle", "intent": "Required", "publishedAt": "2026-10-01" },
     { "package": "7zip", "version": "24.09", "revision": 1, "category": "Alle", "intent": "Required", "publishedAt": "2026-12-10", "deadline": "2026-12-20T18:00" },
     { "package": "gimp", "version": "3.0.4", "revision": 1, "category": "Marketing", "intent": "Available", "publishedAt": "2026-12-01" },
-    { "package": "winrar", "category": "Alle", "intent": "Uninstall" },
+    { "package": "winrar", "category": "Alle", "intent": "Uninstall", "publishedAt": "2026-12-10" },
+    { "package": "putty", "version": "0.81", "revision": 1, "category": "Alle", "intent": "Required", "publishedAt": "2026-11-01" },
+    { "package": "putty", "category": "Alle", "intent": "Uninstall", "publishedAt": "2026-12-10" },
+    { "package": "ccleaner", "category": "Alle", "intent": "Uninstall", "publishedAt": "2026-12-10", "halted": true },
+    { "package": "anydesk", "category": "Alle", "intent": "Uninstall", "publishedAt": "2026-12-10", "immediate": true },
+    { "package": "teamv-alt", "category": "Alle", "intent": "Uninstall", "publishedAt": "2026-12-10", "immediate": true, "halted": true },
+    { "package": "altlast", "category": "Alle", "intent": "Uninstall" },
     { "package": "teamviewer", "version": "15.0", "category": "Alle", "intent": "Required", "publishedAt": "2026-12-01" },
     { "package": "teamviewer", "category": "Kiosk", "intent": "Excluded" },
     { "package": "notepadpp", "version": "8.7", "category": "Alle", "intent": "Available", "publishedAt": "2026-12-01" },
@@ -132,10 +138,33 @@ Describe 'Get-SWDistDesiredState' {
     It 'Excluded schlägt Required' {
         (Get-Desired 0 @('Alle', 'Kiosk') '2026-12-12' | Where-Object Id -eq 'teamviewer').Intent | Should -Be 'Excluded'
     }
-    It 'Uninstall ohne Version wird übernommen' {
-        $w = Get-Desired 2 @('Alle') '2026-12-12' | Where-Object Id -eq 'winrar'
+    It 'Uninstall ohne Version wird übernommen, sobald der Ring freigegeben ist' {
+        $w = Get-Desired 0 @('Alle') '2026-12-10' | Where-Object Id -eq 'winrar'
         $w.Intent | Should -Be 'Uninstall'
         $w.Version | Should -BeNullOrEmpty
+        $w.Reason | Should -Match 'Ring 0 freigegeben'
+    }
+    It 'Uninstall läuft über die Ringe: Ring 2 erst nach delayDays' {
+        (Get-Desired 2 @('Alle') '2026-12-12' | Where-Object Id -eq 'winrar') | Should -BeNullOrEmpty
+        (Get-Desired 2 @('Alle') '2026-12-17' | Where-Object Id -eq 'winrar').Intent | Should -Be 'Uninstall'
+    }
+    It 'bis zur Uninstall-Freigabe gilt die bisherige Required-Zuweisung weiter' {
+        (Get-Desired 2 @('Alle') '2026-12-12' | Where-Object Id -eq 'putty').Intent | Should -Be 'Required'
+        (Get-Desired 0 @('Alle') '2026-12-12' | Where-Object Id -eq 'putty').Intent | Should -Be 'Uninstall'
+        (Get-Desired 2 @('Alle') '2026-12-17' | Where-Object Id -eq 'putty').Intent | Should -Be 'Uninstall'
+    }
+    It 'Ring 3 (manuell) deinstalliert nur mit Override' {
+        (Get-Desired 3 @('Alle') '2027-06-01' | Where-Object Id -eq 'winrar') | Should -BeNullOrEmpty
+    }
+    It 'Notbremse (halted) stoppt eine Deinstallation' {
+        (Get-Desired 0 @('Alle') '2026-12-12' | Where-Object Id -eq 'ccleaner') | Should -BeNullOrEmpty
+    }
+    It 'immediate gibt eine Deinstallation sofort für alle Ringe frei, halted gilt trotzdem' {
+        (Get-Desired 3 @('Alle') '2026-12-10' | Where-Object Id -eq 'anydesk').Intent | Should -Be 'Uninstall'
+        (Get-Desired 3 @('Alle') '2026-12-10' | Where-Object Id -eq 'teamv-alt') | Should -BeNullOrEmpty
+    }
+    It 'Uninstall ohne publishedAt wird nie freigegeben (Admin-Modul setzt es immer)' {
+        (Get-Desired 0 @('Alle') '2027-06-01' | Where-Object Id -eq 'altlast') | Should -BeNullOrEmpty
     }
     It 'Required schlägt Available, auch bei höherer Available-Version' {
         $n = Get-Desired 0 @('Alle', 'Buchhaltung') '2026-12-12' | Where-Object Id -eq 'notepadpp'

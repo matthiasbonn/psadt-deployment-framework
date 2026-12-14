@@ -86,7 +86,7 @@ function Test-SWDistVersionCondition {
 function Test-SWDistDetection {
     <#
         Führt die Detection-Regel aus package.json aus. $true = Zielversion installiert.
-        ScriptPath: lokaler Pfad zu detect.ps1 (nur für Typ Script, bereits per Hash geprüft).
+        ScriptPath: lokaler Pfad zum Detection-Skript (nur für Typ Script, bereits per Hash geprüft).
     #>
     [CmdletBinding()]
     param([Parameter(Mandatory)]$Detection, [string]$ScriptPath)
@@ -99,8 +99,13 @@ function Test-SWDistDetection {
             return (Test-SWDistVersionCondition -Detection $Detection -Actual $hit.DisplayVersion)
         }
         'UninstallEntry' {
-            $name = [string](Get-SWDistProperty $Detection 'displayName' '')
-            foreach ($e in (Get-SWDistUninstallEntries | Where-Object { $_.DisplayName -like $name })) {
+            # displayName = Wildcard (-like), displayNameRegex = regulärer Ausdruck (-match). Ohne version/minVersion
+            # zählt jede Version (typisch für uninstallDetection: auch ältere Versionen gelten als vorhanden).
+            $name  = [string](Get-SWDistProperty $Detection 'displayName' '')
+            $regex = [string](Get-SWDistProperty $Detection 'displayNameRegex' '')
+            $entries = if ($regex) { Get-SWDistUninstallEntries | Where-Object { $_.DisplayName -match $regex } }
+                       else { Get-SWDistUninstallEntries | Where-Object { $_.DisplayName -like $name } }
+            foreach ($e in $entries) {
                 if (Test-SWDistVersionCondition -Detection $Detection -Actual $e.DisplayVersion) { return $true }
             }
             return $false

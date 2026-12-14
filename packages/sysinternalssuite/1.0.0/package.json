@@ -23,6 +23,10 @@
   "detection": {
     "type": "Script"
   },
+  "uninstallDetection": {
+    "type": "File",
+    "path": "%ProgramFiles%\\Sysinternals Suite\\procexp64.exe"
+  },
   "requirements": {
     "minOsBuild": 19045,
     "freeDiskMB": 200,

@@ -35,7 +35,10 @@ Testpakete: 7-Zip (MSI, Required), Notepad++ (EXE, Available), ein Paket mit abs
 | B3 | `Suspend-SWDistAssignment` | keine weiteren Installationen; installierte Clients bleiben |
 | B4 | Kategorie Notebooks (Chassis `Laptop`; VMs melden `Virtual`) | nur echte Notebooks bekommen das Notebook-Paket |
 | B5 | Excluded für Kiosk + Required für Alle | Kiosk-Client installiert nicht und sieht es nicht im Katalog |
-| B6 | Uninstall-Zuweisung | Paket wird entfernt, Status `Removed` |
+| B6 | Uninstall-Zuweisung (`Add-SWDistAssignment -Intent Uninstall`) | Client A (Ring 0) entfernt sofort, Status `Removed`; Client B (Ring 2) erst nach 7 Tagen, vorher bleibt die Required-Zuweisung wirksam |
+| B7 | Uninstall-Zuweisung mit `Suspend-SWDistAssignment`, danach `Set-SWDistAssignment -Immediate` | angehalten: nichts wird entfernt; Immediate: auch Ring 2 entfernt im nächsten Lauf |
+| B8 | Ältere Version unter der Mindestversion installiert (z. B. 7-Zip 24.x), dann Uninstall-Zuweisung | wird trotzdem entfernt (`uninstallDetection` ist versionsfrei) |
+| B9 | Deinstallation je eines MSI-, EXE- und Store-Pakets aus `packages/` (z. B. 7zip, notepadplusplus, windowsterminal) und eines Config-Pakets (`clientconfig-*`) | Software bzw. Marker weg, Status `Removed`, kein `DetectionMismatch` |
 
 ## C: PSADT-Verhalten
 

@@ -10,6 +10,7 @@ Entscheidung vom 14.12.2026: SWDist ist der Kern, das Tierheim-Framework liefert
 | --- | --- | --- |
 | Paketordner `<Bereich>\<Paket>\<Version>` | `Admin\Staging\<id>\<version>` → `Repository\Packages` | `ConvertFrom-SWDistTierheimPackage` / `-Repository` |
 | `detection.ps1` | `detect.ps1`, Detection-Typ `Script` (Hash beim Veröffentlichen) | automatisch |
+| (fehlt im Tierheim) | `uninstallDetection` ohne Versionsprüfung | von Hand je Paket, für die 70 Pakete im Repo erledigt (siehe `packages/README.md`) |
 | `package.json.txt` | `package.json` (Name, Version, Beschreibung, Abhängigkeiten, Herkunft unter `origin`) | automatisch |
 | `Framework\Bootstrap\PackageScaffold` | `Repository\Bootstrap\<id>` (ZIP + Hash) | `Publish-SWDistBootstrap` |
 | `catalog.json`: Deployment Groups | Register-Kategorien | `Import-SWDistTierheimCatalog` |

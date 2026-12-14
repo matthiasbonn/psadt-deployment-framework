@@ -23,6 +23,12 @@
   "detection": {
     "type": "Script"
   },
+  "uninstallDetection": {
+    "type": "Registry",
+    "key": "HKLM:\\SOFTWARE\\Baseline.IT\\ClientConfig-USBStoragePolicy",
+    "valueName": "Version",
+    "operator": "Exists"
+  },
   "requirements": {
     "minOsBuild": 19045,
     "freeDiskMB": 200,

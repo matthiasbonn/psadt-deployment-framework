@@ -23,6 +23,13 @@
   "detection": {
     "type": "Script"
   },
+  "uninstallDetection": {
+    "type": "Registry",
+    "key": "HKLM:\\SOFTWARE\\TierheimRW\\PSADTAgent",
+    "valueName": "Enabled",
+    "operator": "Equals",
+    "value": "1"
+  },
   "requirements": {
     "minOsBuild": 19045,
     "freeDiskMB": 200,

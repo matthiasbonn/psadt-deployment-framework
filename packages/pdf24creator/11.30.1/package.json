@@ -23,6 +23,10 @@
   "detection": {
     "type": "Script"
   },
+  "uninstallDetection": {
+    "type": "UninstallEntry",
+    "displayNameRegex": "^PDF24"
+  },
   "requirements": {
     "minOsBuild": 19045,
     "freeDiskMB": 700,

@@ -23,6 +23,10 @@
   "detection": {
     "type": "Script"
   },
+  "uninstallDetection": {
+    "type": "Script",
+    "file": "detect-uninstall.ps1"
+  },
   "requirements": {
     "minOsBuild": 19045,
     "freeDiskMB": 200,

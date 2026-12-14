@@ -12,10 +12,17 @@ if (-not $agent)
     exit 1
 }
 
-$installedVersion = $null
-if ([version]::TryParse([string]$agent.AgentVersion, [ref]$installedVersion) -and $installedVersion -ge $minimumVersion)
+# Das Paket schreibt die Version als "Version" (nicht "AgentVersion"); die Deinstallation setzt Enabled = 0
+# und lässt den Schlüssel stehen. Installiert = Enabled 1 und Version >= Mindestversion.
+if ([int]$agent.Enabled -ne 1)
 {
-    Write-Output "Detected PSADT Agent Client Setup $($agent.AgentVersion)."
+    exit 1
+}
+
+$installedVersion = $null
+if ([version]::TryParse([string]$agent.Version, [ref]$installedVersion) -and $installedVersion -ge $minimumVersion)
+{
+    Write-Output "Detected PSADT Agent Client Setup $($agent.Version)."
     exit 0
 }
 

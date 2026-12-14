@@ -22,6 +22,7 @@ BeforeAll {
         New-Item -Path (Join-Path $dir 'Source/PSAppDeployToolkit') -ItemType Directory -Force | Out-Null
         $json = Read-SWDistJson -Path (Join-Path $dir 'package.json')
         $json.detection = [pscustomobject]@{ type = 'Registry'; key = "HKLM:\SOFTWARE\Test\$($p.Id)"; valueName = 'Version'; operator = 'Exists' }
+        $json.uninstallDetection = $json.detection
         if ($p.Id -eq 'app-required') { $json.dependencies = @('vcredist') }
         Write-SWDistJson -Path (Join-Path $dir 'package.json') -InputObject $json
         Publish-SWDistPackage -Path $dir | Out-Null

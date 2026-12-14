@@ -23,6 +23,10 @@
   "detection": {
     "type": "Script"
   },
+  "uninstallDetection": {
+    "type": "UninstallEntry",
+    "displayNameRegex": "^Bitwarden"
+  },
   "requirements": {
     "minOsBuild": 19045,
     "freeDiskMB": 200,

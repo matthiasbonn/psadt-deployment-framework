@@ -4,9 +4,9 @@
 
 Ein SMB-Share ist die einzige zentrale Komponente. Jeder Client holt sich per geplantem Task (SYSTEM) selbst ab, was für seinen Ring und seine Kategorien freigegeben ist, und installiert es mit PSADT v4. Kein AD, keine Datenbank, kein Server-Dienst.
 
-Stand: **PoC 0.5.0** (14.12.2026), PowerShell 5.1, PSADT 4.1.8. Dieses Repository ist der einzige gültige Stand: Code, Doku und alle 70 Pakete aus dem früheren Tierheim-Framework (alter Stand: Tag `tierheim-final`).
+Stand: **PoC 0.5.1** (14.12.2026), PowerShell 5.1, PSADT 4.1.8. Dieses Repository ist der einzige gültige Stand: Code, Doku und alle 70 Pakete aus dem früheren Tierheim-Framework (alter Stand: Tag `tierheim-final`).
 
-**Tests:** 112 Funktionstests und 379 Konsistenzprüfungen des Paketbestands laufen überall. Dazu kommen 15 Windows-Tests ohne Mocks, davon ein Ende-zu-Ende-Lauf mit echtem PSADT und Signierung. Die CI führt alles unter Windows PowerShell 5.1 und PowerShell 7 aus. Auf einem echten Client mit SMB-Share ist der Code noch nicht gelaufen: siehe [VM-Testanleitung](docs/08-VM-Testanleitung.md) und [Testplan](docs/03-PoC-Testplan.md).
+**Tests:** 127 Funktionstests und 450 Konsistenzprüfungen des Paketbestands laufen überall. Dazu kommen 15 Windows-Tests ohne Mocks, davon ein Ende-zu-Ende-Lauf mit echtem PSADT und Signierung. Die CI führt alles unter Windows PowerShell 5.1 und PowerShell 7 aus. Auf einem echten Client mit SMB-Share ist der Code noch nicht gelaufen: siehe [VM-Testanleitung](docs/08-VM-Testanleitung.md) und [Testplan](docs/03-PoC-Testplan.md).
 
 ## Wo finde ich was?
 

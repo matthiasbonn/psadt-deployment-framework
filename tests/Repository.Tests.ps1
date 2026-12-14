@@ -23,9 +23,19 @@ Describe 'Paket <Name>' -ForEach $Packages {
     It 'package.json ist gültig und passt zum Ordner' {
         $p = $Pkg.PSObject.Copy()
         if ($p.detection.type -eq 'Script') { $p.detection = [pscustomobject]@{ type = 'Script'; sha256 = 'x' } }
+        if ($p.uninstallDetection.type -eq 'Script') { $p.uninstallDetection = [pscustomobject]@{ type = 'Script'; file = $p.uninstallDetection.file; sha256 = 'x' } }
         @(Test-SWDistPackageDefinition -Package $p) | Should -BeNullOrEmpty
         $p.id | Should -Be (Split-Path (Split-Path $Path -Parent) -Leaf)
         $p.version | Should -Be (Split-Path $Path -Leaf)
+    }
+    It 'hat eine uninstallDetection, die jede Version erkennt' {
+        # Ohne eigene Regel prüft eine Uninstall-Zuweisung mit detect.ps1, und das erkennt Versionen unter der
+        # Mindestversion nicht: diese blieben installiert. Deshalb hat jedes Paket eine versionsfreie Regel.
+        $u = $Pkg.uninstallDetection
+        $u | Should -Not -BeNullOrEmpty
+        $u.PSObject.Properties.Name | Should -Not -Contain 'version'
+        $u.PSObject.Properties.Name | Should -Not -Contain 'minVersion'
+        if ($u.type -eq 'Script') { Join-Path $Path $u.file | Should -Exist }
     }
     It 'verweist auf einen Bootstrap aus bootstrap/' {
         $Bootstraps | Should -Contain $Pkg.bootstrap.id
@@ -39,7 +49,7 @@ Describe 'Paket <Name>' -ForEach $Packages {
         if ($text -match "AppVersion\s*=\s*'Current'") { $CurrentTemplates | Should -Contain $Pkg.id }
     }
     It 'PSADT-Skript und detect.ps1 sind fehlerfrei parsebar' {
-        foreach ($f in @('Source/Invoke-AppDeployToolkit.ps1', 'detect.ps1')) {
+        foreach ($f in @('Source/Invoke-AppDeployToolkit.ps1', 'detect.ps1', 'detect-uninstall.ps1')) {
             $file = Join-Path $Path $f
             if (-not (Test-Path $file)) { continue }
             $errors = $null

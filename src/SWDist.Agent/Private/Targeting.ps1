@@ -193,6 +193,11 @@ function Get-SWDistDesiredState {
         Berechnet den Sollzustand je Paket für einen Client.
         Konfliktregeln: Client-Block > Excluded > Uninstall > Required > Available.
         Je Intent gewinnt die höchste für den Ring freigegebene Version.
+        Uninstall läuft wie Required über die Ringe (publishedAt + delayDays, ringOverrides) und die
+        Notbremse (halted). "immediate": true gibt eine Deinstallation sofort für alle Ringe frei
+        (Notfall, z. B. Sicherheitslücke); halted gilt auch dann. Solange keine Uninstall-Zuweisung
+        für den Ring freigegeben ist, gelten die übrigen Zuweisungen weiter.
+        Excluded und Client-Block wirken sofort (sie installieren und entfernen nichts).
         Client-Pin (clients.json "pins": { "<id>": "<version>" }): nur diese Version kommt in Frage,
         unabhängig von der Ring-Freigabe; die Notbremse (halted) gilt weiterhin.
         Rückgabe: Liste von Objekten (Id, Intent, Version, Revision, Deadline, Reason).
@@ -230,14 +235,22 @@ function Get-SWDistDesiredState {
             continue
         }
         if ($intents -contains 'Uninstall') {
-            $u = @($list | Where-Object { (Get-SWDistProperty $_ 'intent') -eq 'Uninstall' })[0]
-            $result.Add([pscustomobject]@{
-                Id = $pkg; Intent = 'Uninstall'
-                Version  = Get-SWDistProperty $u 'version'
-                Revision = [int](Get-SWDistProperty $u 'revision' 0)
-                Deadline = $null; Reason = "Uninstall über Kategorie $(Get-SWDistProperty $u 'category')"
-            })
-            continue
+            $u = $null
+            $how = $null
+            foreach ($cand in @($list | Where-Object { (Get-SWDistProperty $_ 'intent') -eq 'Uninstall' })) {
+                if ([bool](Get-SWDistProperty $cand 'halted' $false)) { continue }
+                if ([bool](Get-SWDistProperty $cand 'immediate' $false)) { $u = $cand; $how = 'sofort (immediate)'; break }
+                if (Test-SWDistAssignmentReleased -Assignment $cand -Ring $Identity.Ring -Rings $Rings -Now $Now) { $u = $cand; $how = "Ring $($Identity.Ring) freigegeben"; break }
+            }
+            if ($u) {
+                $result.Add([pscustomobject]@{
+                    Id = $pkg; Intent = 'Uninstall'
+                    Version  = Get-SWDistProperty $u 'version'
+                    Revision = [int](Get-SWDistProperty $u 'revision' 0)
+                    Deadline = $null; Reason = "Uninstall über Kategorie $(Get-SWDistProperty $u 'category'), $how"
+                })
+                continue
+            }
         }
 
         $pin = $null

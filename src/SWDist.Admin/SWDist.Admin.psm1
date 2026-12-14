@@ -129,6 +129,8 @@ function New-SWDistPackage {
         uninstall = [ordered]@{ deploymentType = 'Uninstall'; deployMode = 'Silent' }
         repair    = [ordered]@{ deploymentType = 'Repair'; deployMode = 'Silent' }
         detection = [ordered]@{ type = 'UninstallEntry'; displayName = "$Name*"; minVersion = $Version }
+        # Für Uninstall-Zuweisungen: jede Version zählt als vorhanden (auch ältere als die Mindestversion).
+        uninstallDetection = [ordered]@{ type = 'UninstallEntry'; displayName = "$Name*" }
         requirements = [ordered]@{ minOsBuild = 19045; freeDiskMB = 200; architecture = @('x64') }
         dependencies = @()
         supersedes = @([ordered]@{ id = $Id; versionBelow = $Version; action = 'Upgrade' })
@@ -175,18 +177,27 @@ function Test-SWDistPackageDefinition {
     if (-not (Test-SWDistId $id)) { $errors.Add("id '$id' ungültig (nur a-z, 0-9, . _ -)") }
     if (-not (Get-SWDistProperty $Package 'version')) { $errors.Add('version fehlt') }
     if ([int](Get-SWDistProperty $Package 'revision' 0) -lt 1) { $errors.Add('revision muss >= 1 sein') }
-    $det = Get-SWDistProperty $Package 'detection'
     $types = @{
-        MsiProductCode = @('productCode'); UninstallEntry = @('displayName'); File = @('path')
+        MsiProductCode = @('productCode'); UninstallEntry = @(); File = @('path')
         Registry = @('key', 'valueName'); Script = @('sha256')
     }
-    $dt = [string](Get-SWDistProperty $det 'type' '')
-    if (-not $types.ContainsKey($dt)) {
-        $errors.Add("detection.type '$dt' unbekannt ($($types.Keys -join ', '))")
-    } else {
-        foreach ($f in $types[$dt]) { if (-not (Get-SWDistProperty $det $f)) { $errors.Add("detection.$f fehlt") } }
+    # detection ist Pflicht, uninstallDetection optional (gilt nur für Uninstall-Zuweisungen und deren Erfolgskontrolle).
+    foreach ($section in @('detection', 'uninstallDetection')) {
+        $det = Get-SWDistProperty $Package $section
+        if ($null -eq $det) {
+            if ($section -eq 'detection') { $errors.Add('detection fehlt') }
+            continue
+        }
+        $dt = [string](Get-SWDistProperty $det 'type' '')
+        if (-not $types.ContainsKey($dt)) {
+            $errors.Add("$section.type '$dt' unbekannt ($($types.Keys -join ', '))")
+            continue
+        }
+        foreach ($f in $types[$dt]) { if (-not (Get-SWDistProperty $det $f)) { $errors.Add("$section.$f fehlt") } }
+        if ($dt -eq 'UninstallEntry' -and -not (Get-SWDistProperty $det 'displayName') -and -not (Get-SWDistProperty $det 'displayNameRegex')) { $errors.Add("$section.displayName oder $section.displayNameRegex fehlt") }
+        if ($dt -eq 'MsiProductCode' -and [string](Get-SWDistProperty $det 'productCode') -notmatch '^\{[0-9A-Fa-f-]{36}\}$') { $errors.Add("$section.productCode ist keine GUID in {}") }
+        if ($dt -eq 'Script' -and [string](Get-SWDistProperty $det 'file' 'detect.ps1') -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.ps1$') { $errors.Add("$section.file ist kein gültiger Skriptname") }
     }
-    if ($dt -eq 'MsiProductCode' -and [string](Get-SWDistProperty $det 'productCode') -notmatch '^\{[0-9A-Fa-f-]{36}\}$') { $errors.Add('detection.productCode ist keine GUID in {}') }
     foreach ($section in @('install', 'uninstall', 'repair')) {
         $mode = [string](Get-SWDistProperty (Get-SWDistProperty $Package $section) 'deployMode' 'Auto')
         if ($mode -notin @('Auto', 'Interactive', 'NonInteractive', 'Silent')) { $errors.Add("$section.deployMode '$mode' ungültig") }
@@ -218,11 +229,20 @@ function Publish-SWDistPackage {
     $pkg = Read-SWDistJson -Path (Join-Path $Path 'package.json')
     if (-not $pkg) { throw "package.json in $Path fehlt." }
     if ($Revision) { $pkg.revision = $Revision }
-    # Detection-Skript: Hash vor der Prüfung eintragen (Test-SWDistPackageDefinition verlangt sha256 bei Typ Script).
-    if ([string](Get-SWDistProperty $pkg.detection 'type' '') -eq 'Script') {
-        $detect = Join-Path $Path 'detect.ps1'
-        if (-not (Test-Path -LiteralPath $detect)) { throw 'detect.ps1 fehlt.' }
-        $pkg.detection | Add-Member -NotePropertyName sha256 -NotePropertyValue (Get-FileHash -LiteralPath $detect -Algorithm SHA256).Hash -Force
+    # Detection-Skripte: Hash vor der Prüfung eintragen (Test-SWDistPackageDefinition verlangt sha256 bei Typ Script).
+    $scriptFiles = New-Object System.Collections.Generic.List[string]
+    foreach ($section in @('detection', 'uninstallDetection')) {
+        $rule = Get-SWDistProperty $pkg $section
+        if ([string](Get-SWDistProperty $rule 'type' '') -ne 'Script') { continue }
+        $file = [string](Get-SWDistProperty $rule 'file' 'detect.ps1')
+        if ($file -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.ps1$') { throw "$section.file '$file' ist kein gültiger Skriptname." }
+        $detect = Join-Path $Path $file
+        if (-not (Test-Path -LiteralPath $detect)) { throw "$file fehlt ($section)." }
+        $rule | Add-Member -NotePropertyName sha256 -NotePropertyValue (Get-FileHash -LiteralPath $detect -Algorithm SHA256).Hash -Force
+        if (-not $scriptFiles.Contains($file)) { $scriptFiles.Add($file) }
+    }
+    if ([string](Get-SWDistProperty $pkg.detection 'type' '') -eq 'Script' -and -not (Get-SWDistProperty $pkg 'uninstallDetection')) {
+        Write-Warning "$($pkg.id): Script-Detection ohne uninstallDetection. Prüft detect.ps1 eine Mindestversion, bleiben ältere Versionen bei einer Uninstall-Zuweisung unerkannt."
     }
     $errors = @(Test-SWDistPackageDefinition -Package $pkg)
     if ($errors.Count) { throw ("package.json ungültig:`n - " + ($errors -join "`n - ")) }
@@ -250,15 +270,13 @@ function Publish-SWDistPackage {
         Compress-Archive -Path (Join-Path $source '*') -DestinationPath $tmpZip -CompressionLevel Optimal
         $hash = (Get-FileHash -LiteralPath $tmpZip -Algorithm SHA256).Hash
 
-        $detection = $pkg.detection
-
         # Erst in einen temporären Ordner, dann umbenennen: Clients sehen nie eine halbe Version.
         $staging = "$target.publishing"
         New-Item -Path $staging -ItemType Directory -Force | Out-Null
         Copy-Item -LiteralPath $tmpZip -Destination (Join-Path $staging 'package.zip')
         if ((Get-FileHash -LiteralPath (Join-Path $staging 'package.zip') -Algorithm SHA256).Hash -ne $hash) { throw 'Hash nach dem Kopieren abweichend.' }
         [System.IO.File]::WriteAllText((Resolve-SWDistFsPath (Join-Path $staging 'package.zip.sha256')), $hash)
-        if ($detection.type -eq 'Script') { Copy-Item -LiteralPath (Join-Path $Path 'detect.ps1') -Destination $staging }
+        foreach ($file in $scriptFiles) { Copy-Item -LiteralPath (Join-Path $Path $file) -Destination $staging }
 
         $pkg | Add-Member -NotePropertyName sha256 -NotePropertyValue $hash -Force
         $pkg | Add-Member -NotePropertyName publishedAt -NotePropertyValue (Get-Date).ToString('s') -Force
@@ -385,10 +403,17 @@ function Add-SWDistAssignment {
     <#
     .SYNOPSIS
         Weist ein Paket einer Kategorie zu. publishedAt = heute startet die Ring-Uhr.
+    .DESCRIPTION
+        Required, Available und Uninstall laufen über die Ringe (publishedAt + delayDays) und die Notbremse
+        (Suspend-SWDistAssignment). Eine Deinstallation erreicht also zuerst Ring 0 und erst nach den
+        Ring-Verzögerungen alle Clients. -Immediate gibt eine Deinstallation sofort für alle Ringe frei
+        (Notfall); auch dann wirkt die Notbremse. Excluded wirkt immer sofort.
     .EXAMPLE
         Add-SWDistAssignment -Package 7zip -Version 24.09 -Category Alle -Intent Required -Deadline '2026-12-29T18:00'
     .EXAMPLE
         Add-SWDistAssignment -Package winrar -Category Alle -Intent Uninstall
+    .EXAMPLE
+        Add-SWDistAssignment -Package winrar -Category Alle -Intent Uninstall -Immediate
     #>
     [CmdletBinding()]
     param(
@@ -400,9 +425,12 @@ function Add-SWDistAssignment {
         [datetime]$PublishedAt = (Get-Date).Date,
         [datetime]$Deadline,
         [hashtable]$RingOverrides,
+        # Nur Uninstall: sofort für alle Ringe freigeben (die Notbremse gilt weiterhin).
+        [switch]$Immediate,
         [string]$Share
     )
     $s = Get-SWDistSharePath $Share
+    if ($Immediate -and $Intent -ne 'Uninstall') { throw '-Immediate gibt es nur für -Intent Uninstall.' }
     $categories = Get-SWDistConfigFile -Name categories -Share $s
     if (-not (ConvertTo-SWDistArray $categories.categories | Where-Object { $_.id -eq $Category })) { throw "Kategorie '$Category' existiert nicht in categories.json." }
     if ($Intent -in @('Required', 'Available')) {
@@ -420,7 +448,10 @@ function Add-SWDistAssignment {
         $list.Add($a)
     }
     $new = [ordered]@{ package = $Package; category = $Category; intent = $Intent }
-    if ($Version) { $new.version = $Version; $new.revision = $Revision; $new.publishedAt = $PublishedAt.ToString('yyyy-MM-dd') }
+    if ($Version) { $new.version = $Version; $new.revision = $Revision }
+    # Ring-Uhr: auch Uninstall braucht publishedAt, sonst würde die Deinstallation nie freigegeben.
+    if ($Version -or $Intent -eq 'Uninstall') { $new.publishedAt = $PublishedAt.ToString('yyyy-MM-dd') }
+    if ($Immediate) { $new.immediate = $true }
     if ($PSBoundParameters.ContainsKey('Deadline')) { $new.deadline = $Deadline.ToString('s') }
     if ($RingOverrides) {
         $ro = [ordered]@{}
@@ -457,6 +488,9 @@ function Set-SWDistAssignment {
         [hashtable]$RingOverrides,
         [switch]$ClearRingOverrides,
         [datetime]$PublishedAt,
+        # Nur Uninstall: sofort für alle Ringe freigeben bzw. diese Freigabe zurücknehmen.
+        [switch]$Immediate,
+        [switch]$ClearImmediate,
         [string]$Share
     )
     $s = Get-SWDistSharePath $Share
@@ -481,6 +515,10 @@ function Set-SWDistAssignment {
         $a | Add-Member -NotePropertyName ringOverrides -NotePropertyValue ([pscustomobject]$ro) -Force
     }
     if ($PSBoundParameters.ContainsKey('PublishedAt')) { $a | Add-Member -NotePropertyName publishedAt -NotePropertyValue $PublishedAt.ToString('yyyy-MM-dd') -Force }
+    if ($Immediate) {
+        if ($a.intent -ne 'Uninstall') { throw '-Immediate gibt es nur für Uninstall-Zuweisungen.' }
+        $a | Add-Member -NotePropertyName immediate -NotePropertyValue $true -Force
+    } elseif ($ClearImmediate) { $a.PSObject.Properties.Remove('immediate') }
 
     if ($PSCmdlet.ShouldProcess("$Package/$Category", 'Zuweisung ändern')) {
         Save-SWDistConfigFile -Name assignments -InputObject $cfg -Share $s

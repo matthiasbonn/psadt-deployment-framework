@@ -1,6 +1,6 @@
 ﻿@{
     RootModule        = 'SWDist.Admin.psm1'
-    ModuleVersion     = '0.5.0'
+    ModuleVersion     = '0.5.1'
     GUID              = 'c4e8a2f1-3b6d-4f1e-9a7c-2d5b8e0f6a22'
     Author            = 'SWDist PoC'
     Description       = 'SWDist Admin-Modul: Repository, Pakete, Zuweisungen, Client-Register, Reporting (PoC). Benötigt SWDist.Agent im Nachbarordner.'

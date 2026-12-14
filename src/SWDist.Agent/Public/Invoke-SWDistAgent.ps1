@@ -138,14 +138,17 @@ function Get-SWDistDetectionResult {
 
     $scriptPath = $null
     if ([string](Get-SWDistProperty $rule 'type') -eq 'Script') {
-        $scriptPath = Join-Path (Join-Path (Join-Path $Paths.Cache $Info.Id) $Info.Key) 'detect.ps1'
+        # "file": eigener Skriptname (z. B. detect-uninstall.ps1 für uninstallDetection), Standard detect.ps1.
+        $file = [string](Get-SWDistProperty $rule 'file' 'detect.ps1')
+        if ($file -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.ps1$') { throw "Detection-Skriptname '$file' ungültig." }
+        $scriptPath = Join-Path (Join-Path (Join-Path $Paths.Cache $Info.Id) $Info.Key) $file
         $expected = [string](Get-SWDistProperty $rule 'sha256' '')
-        if ($Info.Dir -and (Test-Path -LiteralPath (Join-Path $Info.Dir 'detect.ps1'))) {
+        if ($Info.Dir -and (Test-Path -LiteralPath (Join-Path $Info.Dir $file))) {
             New-Item -Path (Split-Path $scriptPath) -ItemType Directory -Force | Out-Null
-            Copy-Item -LiteralPath (Join-Path $Info.Dir 'detect.ps1') -Destination $scriptPath -Force
+            Copy-Item -LiteralPath (Join-Path $Info.Dir $file) -Destination $scriptPath -Force
         }
         if (-not (Test-Path -LiteralPath $scriptPath) -or (Get-FileHash -LiteralPath $scriptPath -Algorithm SHA256).Hash -ne $expected.ToUpperInvariant()) {
-            throw 'detect.ps1 fehlt oder SHA-256 stimmt nicht.'
+            throw "$file fehlt oder SHA-256 stimmt nicht."
         }
     }
     $installed = Test-SWDistDetection -Detection $rule -ScriptPath $scriptPath
